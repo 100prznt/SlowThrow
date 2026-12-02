@@ -35,7 +35,8 @@ flowchart TD
     REG -->|5 V| MCU[ATtiny85<br/>NmraDcc]
     REG -->|5 V Logik| DRV
     MCU -->|Step / Dir / Enable| DRV[Treibermodul<br/>A4988 / TMC2208]
-    MCU -->|LED| LED[Weichenlaterne /<br/>Status-LED]
+    MCU -->|LED| Q1[MOSFET<br/>2N7002K]
+    Q1 --> LED[Weichenlaterne /<br/>Status-LED]
     DRV --> MOT[Linear-<br/>Stepper]
     MOT -->|Federdraht| WEICHE[C-Gleis-<br/>Weiche]
 ```
