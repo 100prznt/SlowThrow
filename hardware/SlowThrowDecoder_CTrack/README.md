@@ -1,4 +1,9 @@
-# SlowThrowDecoder_CTrack
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/logo/slowthrow-logo-dark.svg">
+  <img src="../../docs/logo/slowthrow-logo.svg" alt="SlowThrow" height="64">
+</picture>
+
+# Decoder für C-Gleis Weichen
  
 DCC-Schrittmotor-Decoder für Märklin-C-Gleis-Standardweichen. Ein Decoder pro Weiche, Versorgung direkt aus dem Gleis.
  
@@ -24,7 +29,43 @@ Zählweise siehe [`hardware/README.md`](../README.md#versionierung).
 |---|---|---|
 | v1.0 | _in Entwicklung_ | Erste eigene Version, Weiterentwicklung des Prototyps [WeichenDecoder Rev B v2.1](../archiv/) |
  
+## Entwicklungsnotizen v1.0
+ 
+### Mikrocontroller: ATtiny1614 statt ATtiny85 (in Prüfung)
+ 
+Für v1.0 wird der Wechsel vom ATtiny85 auf den **ATtiny1614** (tinyAVR 1-Serie) geprüft.
+ 
+#### Gründe
+ 
+- **Mehr Pins:** 11 I/O statt 5 – Platz für Endlagensensor (z. B. Hall-Sensor am Schlitten), DIAG des Treibers, getrennte PROG- und DIR-Pins und eine Stellungsrückmeldung.
+- **Mehr Speicher:** 16 KB Flash / 2 KB RAM statt 8 KB / 512 B. Die bestehende Firmware belegt auf dem ATtiny85 rund 6,4 KB.
+- **UPDI statt ISP:** Programmierung über einen Pin, mit USB-Seriell-Adapter und Widerstand (SerialUPDI). Kalibrierter interner Oszillator, keine Takt-Fuses mehr.
+- **Preis:** ca. 0,65–0,80 € (DigiKey, RS, Mouser) gegenüber ca. 1,30–1,60 € für den ATtiny85.
+- **Zukunft:** Der ATtiny85 wird teils schon als „not recommended for new designs“ (NRND) geführt.
+#### Gehäuse
+ 
+| Chip | Gehäuse | mit Beinchen | Fläche |
+|---|---|---|---|
+| ATtiny85-20SU | SOIC-8 breit (208 mil) | 5,3 × 8,0 mm | ca. 42 mm² |
+| ATtiny1614-SSNR | SOIC-14 schmal (150 mil) | 8,65 × 6,0 mm | ca. 52 mm² |
+ 
+Rastermaß bei beiden 1,27 mm, gut von Hand lötbar.
+ 
+#### Verworfene Alternativen
+ 
+- ATtiny412 / 212 (SOIC-8 schmal): passen von den Pins, aber nur 4 KB bzw. 2 KB Flash – zu wenig für NmraDcc. Der 412 käme nur mit einer eigenen, schlanken DCC-Auswertung in Frage.
+- ATtiny45 / 25: pinkompatibel zum ATtiny85, aber 4 KB bzw. 2 KB Flash.
+- ATtiny1616 im VQFN-20 (3 × 3 mm): kleiner, aber nicht von Hand lötbar.
+#### Offene Punkte
+ 
+- [ ] NmraDcc-Unterstützung für den ATtiny1614 unter megaTinyCore prüfen (DCC-Eingang, Interrupt-Zuordnung)
+- [ ] Pinbelegung festlegen (DCC, STEP, DIR, ENABLE, LED, PROG, Endlagensensor, Rückmeldung)
+- [ ] Firmware von Hardis ATTiny_Mini_Stepper auf megaTinyCore portieren
+- [ ] Bezugsquelle festlegen – Reichelt führt den ATtiny1614 nicht (DigiKey, Mouser, RS, LCSC)
+- [ ] UPDI-Anschluss auf der Platine vorsehen (GND, VCC, UPDI)
 ## Stückliste (v1.0)
+ 
+> Stand: Bestückung des Prototyps (Rev B v2.1). Wird mit der Festlegung des Mikrocontrollers angepasst.
  
 | Bauteil | Wert | Gehäuse | Verwendeter Typ |
 |---|---|---|---|
