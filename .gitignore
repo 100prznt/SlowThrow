@@ -1,0 +1,55 @@
+# ------------------------------------------------------------
+# KiCad
+# ------------------------------------------------------------
+# Backups und Autosave
+*-backups/
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-bak
+*~
+_autosave-*
+\#auto_saved_files#
+~*.lck
+
+# Lokale Benutzereinstellungen (Fensterlage, sichtbare Lagen …)
+*.kicad_prl
+
+# Caches
+fp-info-cache
+*.cache
+
+# Temporäre Exporte (Produktionsdaten liegen in *_Gerber/ und werden eingecheckt)
+*.net
+*.dsn
+*.ses
+
+# ------------------------------------------------------------
+# Arduino / Firmware
+# ------------------------------------------------------------
+build/
+*.elf
+*.o
+*.d
+*.eep
+.vscode/
+.pio/
+
+# ------------------------------------------------------------
+# 3D-Druck
+# ------------------------------------------------------------
+# G-Code ist drucker-spezifisch – STL/3MF werden eingecheckt
+*.gcode
+*.bgcode
+
+# Fusion 360 Lock-/Temp-Dateien
+*.f3d.lck
+
+# ------------------------------------------------------------
+# Betriebssystem
+# ------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
