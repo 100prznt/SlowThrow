@@ -200,7 +200,7 @@ CV-Nummern und Wertebereiche sind _offen_.
 Zu klären:
 
 - **Programmiergleis:** Die Zentrale erwartet als Bestätigung einen Stromimpuls (ACK). NmraDcc ruft dafür `notifyCVAck()` auf; der Impuls könnte erzeugt werden, indem der Motor kurz bestromt wird. Ob das zuverlässig reicht, ist _offen_.
-- **Programmieren auf dem Hauptgleis (POM)** für Zubehördecoder: Unterstützung durch DCC-EX und iTrain prüfen.
+- **Programmieren auf dem Hauptgleis (POM):** DCC-EX (CommandStation-EX, master, Stand 12/2026) kann POM nur für Lokdecoder: `<w CAB CV WERT>` schreibt ein Byte, `<b CAB CV BIT WERT>` ein Bit. Echte POM-Befehle für Zubehördecoder sendet DCC-EX nicht; Lesen per `<r CAB CV>` geht nur mit RailCom. NmraDcc bietet dafür einen Umweg: Mit `initAccessoryDecoder(…, OpsModeAddressBaseCV)` nimmt der Zubehördecoder Lok-POM-Befehle an eine Ersatz-Lokadresse an, die in zwei CVs steht (z. B. CV 33/34). Damit funktioniert `<w CAB CV WERT>` mit dieser Adresse. Sie darf keiner echten Lok gehören. Nur Schreiben, kein Lesen. Unterstützung durch iTrain ist _offen_.
 - Das bisherige Anlernen der Adresse per PROG-Jumper kann zusätzlich erhalten bleiben.
 
 #### Löten
@@ -214,6 +214,7 @@ Das Exposed Pad muss mit GND verlötet sein. Mit dem Lötkolben geht das nur üb
 - [x] Standalone-Betrieb oder UART: UART
 - [ ] CV-Belegung für Decoder- und Treiber-Einstellungen festlegen
 - [ ] ACK auf dem Programmiergleis testen
+- [ ] POM über Ersatz-Lokadresse (NmraDcc `OpsModeAddressBaseCV`) mit DCC-EX testen
 - [ ] StallGuard mit dem Mini-Linear-Stepper testen
 - [ ] Footprint mit Durchkontaktierung unter dem Exposed Pad für Handlötung vorsehen
 - [ ] Preis und Verfügbarkeit prüfen
