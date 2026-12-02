@@ -4,7 +4,7 @@ Langsam stellender Weichenantrieb mit Schrittmotor und DCC-Zubehördecoder für 
  
 SlowThrow ersetzt den Magnetantrieb einer C-Gleis-Weiche durch einen Mini-Linear-Schrittmotor, der die Weichenzungen langsam und vorbildgerecht umstellt. Jede Weiche bekommt einen eigenen kleinen Decoder, der direkt aus dem Gleis versorgt wird und auf normale DCC-Weichenbefehle reagiert.
  
-> **Status:** In Arbeit – erste Prototyp-Platinen (Rev A) bestellt, Mechanik in Konstruktion.
+> **Status:** In Arbeit – erster Prototyp (Rev B v2.1, Layout-Anpassung von Hardis ATTiny Mini Stepper) bestellt, Mechanik in Konstruktion.
  
 ## Funktionen
  
@@ -21,6 +21,7 @@ SlowThrow ersetzt den Magnetantrieb einer C-Gleis-Weiche durch einen Mini-Linear
 |---|---|
 | [`mechanics/`](mechanics/) | 3D-Druck-Aufnahme für den Schrittmotor zum Einbau in C-Gleis-Weichen |
 | [`hardware/`](hardware/) | KiCad-Projekte der Decoder-Platinen und gemeinsame Bibliotheken |
+| [`hardware/archiv/`](hardware/archiv/) | Abgeschlossene Prototypen, u. a. der erste WeichenDecoder |
 | [`firmware/`](firmware/) | ATtiny85-Firmware (Arduino / NmraDcc) |
 | [`docs/`](docs/) | Dokumentation, Inbetriebnahme, Bilder |
  
@@ -56,6 +57,13 @@ flowchart TD
  
     style PCB fill:none,stroke-dasharray: 6 4
 ```
+ 
+## Entwicklungsstand
+ 
+| Stand | Beschreibung |
+|---|---|
+| [WeichenDecoder (Rev B v2.1)](hardware/archiv/) | Erster Prototyp: Hardis Eagle-Projekt in KiCad importiert, Schaltung unverändert, Layout an die Form der C-Gleis-Weiche angepasst |
+| [SlowThrowDecoder_CTrack](hardware/SlowThrowDecoder_CTrack/) | Weiterentwicklung als eigener SlowThrow-Decoder |
  
 ## Danksagung
  
