@@ -63,31 +63,6 @@ Rastermaß bei beiden 1,27 mm, gut von Hand lötbar.
 - [ ] Firmware von Hardis ATTiny_Mini_Stepper auf megaTinyCore portieren
 - [ ] Bezugsquelle festlegen – Reichelt führt den ATtiny1614 nicht (DigiKey, Mouser, RS, LCSC)
 - [ ] UPDI-Anschluss auf der Platine vorsehen (GND, VCC, UPDI)
-## Stückliste (v1.0)
- 
-> Stand: Bestückung des Prototyps (Rev B v2.1). Wird mit der Festlegung des Mikrocontrollers angepasst.
- 
-| Bauteil | Wert | Gehäuse | Verwendeter Typ |
-|---|---|---|---|
-| U1 | ATtiny85-20SU | SO-8 EIAJ (208 mil) | Microchip ATTINY85-20SU |
-| IC1 | LDO 5 V | SOT-223 | onsemi NCP1117ST50T3G (max. 20 V Eingang) |
-| B2 | Brückengleichrichter 1 A / 1000 V | DFS | Vishay DF10S |
-| Q1 | N-MOSFET | SOT-23 | onsemi 2N7002K |
-| C1, C2, C5 | 100 nF / 50 V X7R | 0805 | Samsung CL21B104KBCNNNC |
-| C3 | 33 µF / 35 V Tantal | 7343 (Bauform D) | AVX TPS-Serie |
-| C4 | 10 µF / 16 V Tantal | 3216 (Bauform A) auf 3528-Pads (Bauform B) | AVX TAJ-Serie |
-| R1 | 1 kΩ | _offen_ | |
-| R9 | 22 kΩ | _offen_ | |
-| U$5 | Schrittmotor-Treibermodul | StepStick | A4988 (Alternativen siehe unten) |
-| – | Buchsenleiste 1×8 | 2,54 mm | 2 Stück für das Treibermodul |
-| – | Stiftleiste + Jumper | 2,54 mm | MS1–MS3, PROG |
- 
-### Hinweise zur Bauteilwahl
- 
-- **IC1:** Der originale AMS1117 ist nur bis 15 V Eingangsspannung spezifiziert. Der NCP1117 (20 V) hat bei 18–20 V gleichgerichteter Gleisspannung mehr Reserve. Die tatsächliche Spannung an der eigenen Anlage messen.
-- **C3:** Im Original 47 µF / 25 V. Hier 35 V für mehr Spannungsreserve beim Tantal; 33 µF senken außerdem den Einschaltstrom, wenn viele Decoder am Gleis hängen.
-- **C4:** Die 1117-Regler brauchen am Ausgang einen Kondensator mit etwas ESR für stabilen Betrieb – Tantal verwenden, keinen Keramik-Kondensator.
-- **Q1:** SOT-23-Ersatz für den BS170 (TO-92). Pinbelegung SOT-23: 1 = Gate, 2 = Source, 3 = Drain.
 ## Schrittmotor-Treibermodule
  
 | | A4988 | DRV8825 | TMC2208 | TMC2209 |

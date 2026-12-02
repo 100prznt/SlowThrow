@@ -26,7 +26,7 @@ SlowThrow ersetzt den Magnetantrieb einer C-Gleis-Weiche durch einen Mini-Linear
 | [`mechanics/`](mechanics/) | 3D-Druck-Aufnahme für den Schrittmotor zum Einbau in C-Gleis-Weichen |
 | [`hardware/`](hardware/) | KiCad-Projekte der Decoder-Platinen und gemeinsame Bibliotheken |
 | [`hardware/archiv/`](hardware/archiv/) | Abgeschlossene Prototypen, u. a. der erste WeichenDecoder |
-| [`firmware/`](firmware/) | ATtiny85-Firmware (Arduino / NmraDcc) |
+| [`firmware/`](firmware/) | ATtiny-Firmware (Arduino / NmraDcc) |
 | [`docs/`](docs/) | Dokumentation, Inbetriebnahme, Bilder |
  
 ## Funktionsprinzip
@@ -38,7 +38,7 @@ flowchart TD
     subgraph PCB["SlowThrow-Decoder"]
         GR[Brücken-<br/>gleichrichter]
         REG[5-V-Regler<br/>NCP1117]
-        MCU[ATtiny85<br/>NmraDcc]
+        MCU[ATtiny<br/>NmraDcc]
         DRV[Treibermodul<br/>A4988 / TMC2208]
         Q1[MOSFET<br/>2N7002K]
     end

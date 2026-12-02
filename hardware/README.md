@@ -51,6 +51,7 @@ Die Prototypen im [`archiv/`](archiv/) folgen noch einer eigenen Zählweise (sie
 ## Werkzeuge
  
 - KiCad (Version siehe Projektdateien)
+- [Rca.KiCadLibs](https://github.com/100prznt/Rca.KiCadLibs) – allgemeine Symbol- und Footprint-Bibliotheken (`rca_*`), die die Decoder-Projekte zusätzlich zu `libs/` verwenden. Sie werden über die KiCad-Pfadvariable `${RCA_LIB}` eingebunden; wie man das Repo klont und die Variable anlegt, steht im README dort. Ohne die Variable meldet KiCad beim Öffnen fehlende Bibliotheken.
 ## Lizenz
  
 [GNU LGPL 2.1](../LICENSE) – abgeleitet vom ATTiny Mini Stepper (Platine 552) aus der [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu), © 2021 Hardi Stengelin.
