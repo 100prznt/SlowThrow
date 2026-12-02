@@ -25,7 +25,7 @@ Abgeleitet von [ATTiny_Mini_Stepper](https://github.com/Hardi-St/MobaLedLib_Docu
 | B.O.D. Level | B.O.D. Enabled (2.7 V) |
 | Programmer | Arduino as ISP |
 
-**Wichtig:** Einmal „Bootloader brennen“ ausführen, damit die Fuses (Takt, BOD, EEPROM erhalten) geschrieben werden. NmraDcc funktioniert nur, wenn der Takt in der IDE zu den Fuses passt.
+**Wichtig:** Einmal „Bootloader brennen“ ausführen, damit die Fuses (Takt, BOD, EEPROM erhalten) geschrieben werden – und zwar **vor** dem Hochladen des Sketches, denn „Bootloader brennen“ überschreibt den Sketch. NmraDcc funktioniert nur, wenn der Takt in der IDE zu den Fuses passt.
 
 Fuses: `lfuse = 0xE2`, `hfuse = 0xD5`
 
@@ -62,6 +62,8 @@ Einstellungen beim Kompilieren im Sketch:
 5. Weichenbefehl für den LED-Ausgang senden
    - Rot = normal, Grün = invertiert
    - Programmierung beendet
+
+Die PROG-Pins reagieren schon auf eine Berührung mit dem Finger. Nach dem Anlernen hilft ein Streifen Klebeband über den Pins gegen versehentliches Umprogrammieren.
 
 Wird nach Schritt 4 der Taster an PROG gedrückt, können Stepper und LED dieselbe Adresse verwenden (LED als Stellungsanzeige).
 

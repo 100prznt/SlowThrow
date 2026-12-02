@@ -65,8 +65,8 @@ Der Schaltplan enthält noch die Bauteilwerte aus Hardis Original. Für die Best
  
 ### Hinweise zur Bauteilwahl
 
-- **IC3:** Der originale AMS1117 ist nur bis 15 V Eingangsspannung spezifiziert. Der NCP1117 (20 V) hat bei 18–20 V gleichgerichteter Gleisspannung mehr Reserve. Die tatsächliche Spannung an der eigenen Anlage messen.
-- **C2:** Im Original 47 µF / 25 V. Hier 35 V für mehr Spannungsreserve beim Tantal; 33 µF senken außerdem den Einschaltstrom, wenn viele Decoder am Gleis hängen.
+- **IC3:** Der originale AMS1117 ist nur bis 15 V Eingangsspannung spezifiziert. Der NCP1117 (20 V) hat bei 18–20 V gleichgerichteter Gleisspannung mehr Reserve. Im Stummiforum wurde von 18 V Gleisspannung berichtet. Die tatsächliche Spannung an der eigenen Anlage messen.
+- **C2:** Im Original 47 µF / 25 V. Hier 35 V für mehr Spannungsreserve beim Tantal; 33 µF senken außerdem den Einschaltstrom, wenn viele Decoder am Gleis hängen. Keine 6,3-V-Keramikkondensatoren verwenden – die waren im Forum bei einer Charge unbrauchbar.
 - **C5:** Die 1117-Regler brauchen am Ausgang einen Kondensator mit etwas ESR für stabilen Betrieb – Tantal verwenden, keinen Keramik-Kondensator.
 - **Q1:** SOT-23-Ersatz für den BS170 (TO-92). Pinbelegung SOT-23: 1 = Gate, 2 = Source, 3 = Drain.
  

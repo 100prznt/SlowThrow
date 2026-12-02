@@ -16,7 +16,17 @@
 - Antrieb: 15-mm-Mini-Linear-Stepper mit M3-Spindel und Schlitten (selbsthemmend – hält die Stellung ohne Strom)
 - Einbau: _offen_ (im Antriebsschacht der C-Gleis-Weiche oder unter der Anlagenplatte)
 - Kopplung: Federdraht zwischen Schlitten und Stellschwelle – gleicht Toleranzen aus und drückt die Zunge an die Backenschiene
-- Endlagen: mechanisch; die Firmware fährt bei jedem Stellvorgang den vollen Weg
+- Endlagen: mechanisch; die Firmware fährt bei jedem Stellvorgang den vollen Weg. Im Forum wird berichtet, dass der Motor dabei hängen bleiben kann – eine Endlagenerkennung ist für die neue Platine in Prüfung.
+
+### Hinweise aus dem Stummiforum
+
+Erfahrungen anderer Nachbauer, Details in der [Auswertung der Stummiforum-Threads](../docs/stummiforum-threads.md):
+
+- **Motorqualität:** Etwa jeder zehnte Motor ist schon neu defekt, eine Charge hatte 52 % Ausschuss (verbogene Gehäuse, abgebrochene Kontakte, schwergängig). Motoren vor dem Einbau einzeln prüfen und Ersatz einplanen.
+- **Motordrähte:** Das Anlöten gilt als schwierigster Schritt. Die Aufnahme sollte die Anschlussdrähte zugentlasten.
+- **Kopplung:** Federstahldraht 0,5 mm war unter Last zu schwergängig; andere verwenden 0,5-mm-Messingdraht. Das Gestänge muss leichtgängig sein.
+- **Hub:** Für den vollen Hub wurde der Mitnehmer um ca. 1,5 mm gekürzt.
+- **Bauraum:** Bei der Linksweiche musste etwas Kunststoff weggefräst werden.
 
 ### Mini-Linear-Stepper
 
@@ -30,6 +40,7 @@ CAD-Daten: [`cad/MicroStepper.step`](cad/MicroStepper.step)
 |---|---|
 | Hub der Stellschwelle (C-Gleis) | _offen_ |
 | Hub des Steppers | _offen_ |
+| Lichte Höhe unter dem C-Gleis | ca. 6 mm (laut Stummiforum) |
 | Befestigungslöcher der Platine | siehe [`hardware/SlowThrowDecoder_CTrack`](../hardware/SlowThrowDecoder_CTrack/) |
 
 ## Druckeinstellungen
@@ -51,7 +62,7 @@ CAD-Daten: [`cad/MicroStepper.step`](cad/MicroStepper.step)
 |---|---|---|
 | 1 | Mini-Linear-Stepper 15 mm, M3-Spindel | |
 | 1 | Gedruckte Aufnahme | `print/` |
-| 1 | Federstahldraht | Durchmesser _offen_ |
+| 1 | Federstahl- oder Messingdraht | Durchmesser _offen_ (im Forum: 0,5 mm, Federstahl dabei teils zu steif) |
 | _offen_ | Schrauben | |
 
 ## Lizenz

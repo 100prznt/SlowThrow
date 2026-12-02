@@ -29,6 +29,10 @@ Basiert auf dem ATTiny Mini Stepper (Platine 552) aus dem Projekt [MobaLedLib](h
  
 ## Entwicklungsnotizen v1.0
  
+### Platinenform: eine Platine für linke und rechte Weiche
+
+Im Stummiforum wurde ein [PCB-Layout gezeigt, das in die linke und die rechte C-Gleis-Weiche passt](https://www.stummiforum.de/t195683f7-ATTiny-Mini-Stepper-Platine-fuer-MaeTrix-C-Weichen.html#msg2323034). Das ist eine gute Vorlage für v1.0: Eine gemeinsame Platinenform für beide Weichenrichtungen spart eine zweite Variante.
+
 ### Mikrocontroller: ATtiny1614 statt ATtiny85 (in Prüfung)
  
 Für v1.0 wird der Wechsel vom ATtiny85 auf den **ATtiny1614** (tinyAVR 1-Serie) geprüft.
@@ -37,7 +41,7 @@ Für v1.0 wird der Wechsel vom ATtiny85 auf den **ATtiny1614** (tinyAVR 1-Serie)
  
 - **Mehr Pins:** 11 I/O statt 5 – Platz für Endlagensensor (z. B. Hall-Sensor am Schlitten), DIAG des Treibers, getrennte PROG- und DIR-Pins und eine Stellungsrückmeldung.
 - **Mehr Speicher:** 16 KB Flash / 2 KB RAM statt 8 KB / 512 B. Die bestehende Firmware belegt auf dem ATtiny85 rund 6,4 KB.
-- **UPDI statt ISP:** Programmierung über einen Pin, mit USB-Seriell-Adapter und Widerstand (SerialUPDI). Kalibrierter interner Oszillator, keine Takt-Fuses mehr.
+- **UPDI statt ISP:** Programmierung über einen Pin, mit USB-Seriell-Adapter und Widerstand (SerialUPDI). Kalibrierter interner Oszillator, keine Takt-Fuses und kein Bootloader mehr – die Falle „Bootloader nach dem Sketch gebrannt“ fällt weg.
 - **Preis:** ca. 0,65–0,80 € (DigiKey, RS, Mouser) gegenüber ca. 1,30–1,60 € für den ATtiny85.
 - **Zukunft:** Der ATtiny85 wird teils schon als „not recommended for new designs“ (NRND) geführt.
 #### Gehäuse
@@ -61,6 +65,11 @@ Rastermaß bei beiden 1,27 mm, gut von Hand lötbar.
 - [ ] Firmware von Hardis ATTiny_Mini_Stepper auf megaTinyCore portieren
 - [ ] Bezugsquelle festlegen – Reichelt führt den ATtiny1614 nicht (DigiKey, Mouser, RS, LCSC)
 - [ ] UPDI-Anschluss auf der Platine vorsehen (GND, VCC, UPDI)
+- [ ] Endlagenerkennung: Im Forum wird berichtet, dass der Motor nach dem mechanischen Anschlag weiterläuft und manchmal hängen bleibt. Optionen: Hall-Sensor am Schlitten, DIAG-Ausgang des Treibers oder StallGuard beim TMC2209
+- [ ] PROG so platzieren, dass er nicht versehentlich ausgelöst wird (beim Prototyp reicht eine Berührung mit dem Finger), und in der Firmware nur einen eindeutigen Tastendruck auswerten
+
+Hintergrund zu diesen Punkten: [Auswertung der Stummiforum-Threads](../../docs/stummiforum-threads.md)
+
 ## Schrittmotor-Treibermodule
  
 | | A4988 | DRV8825 | TMC2208 | TMC2209 |
@@ -72,6 +81,7 @@ Rastermaß bei beiden 1,27 mm, gut von Hand lötbar.
 | Geräusch | hörbar | hörbar | sehr leise | sehr leise |
  
 - Vref immer **vor** dem Anschließen des Motors einstellen.
+- Beim A4988 sind je nach Motorcharge 0,22–0,26 V üblich. Fährt der Motor nur in eine Richtung, Vref schrittweise bis ca. 0,29 V erhöhen.
 - Motor nie unter Spannung an- oder abstecken.
 - Modul nach den Pinnamen (EN, VMOT …) ausrichten, nicht nach der Lage des Potis.
 - TMC-Module: Pinbelegung an den Positionen RESET/SLEEP/MS3 (PDN_UART, CLK) im Datenblatt des Herstellers prüfen.

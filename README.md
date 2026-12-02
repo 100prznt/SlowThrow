@@ -81,6 +81,8 @@ CAD-Daten: [`mechanics/cad/TemplateFreeSpace_CTrack_24611.step`](mechanics/cad/T
  
 Der Decoder basiert auf dem **ATTiny Mini Stepper** (Platine 552) von Hardi Stengelin und Dominik aus dem Projekt [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu). Vielen Dank für die Veröffentlichung von Schaltplan, Layout und Firmware.
  
+Über die beiden Stummiforum-Threads (siehe [Links](#links)) bin ich 2024 auf das Projekt aufmerksam geworden. Eine Auswertung der Threads mit den Erkenntnissen für SlowThrow steht in [`docs/stummiforum-threads.md`](docs/stummiforum-threads.md).
+ 
 ## Lizenz
  
 | Teil | Lizenz | Datei |
@@ -94,4 +96,6 @@ Firmware und Platine sind von Hardis ATTiny Mini Stepper abgeleitet, der im Repo
 ## Links
  
 - Baubericht: [100prznt.de](https://100prznt.de)
+- Stummiforum: [Langsamer Weichenantrieb für C-Gleis mit Schrittmotor und DCC Steuerung](https://www.stummiforum.de/t213531f7-Langsamer-Weichenantrieb-fuer-C-Gleis-mit-Schrittmotor-und-DCC-Steuerung.html)
+- Stummiforum: [ATTiny_Mini_Stepper Platine für MäTrix C-Weichen](https://www.stummiforum.de/t195683f7-ATTiny-Mini-Stepper-Platine-fuer-MaeTrix-C-Weichen.html)
  
