@@ -16,8 +16,8 @@ Basiert auf dem ATTiny Mini Stepper (Platine 552) aus dem Projekt [MobaLedLib](h
 | Versorgung | Brückengleichrichter am Gleis (DCC), Linearregler 5 V |
 | DCC-Eingang | Über 22-kΩ-Vorwiderstand direkt auf den ATtiny (ohne Optokoppler) |
 | Mikrocontroller | ATtiny (ATtiny85 oder ATtiny1614, siehe Entwicklungsnotizen), interner Oszillator |
-| Schrittmotor-Treiber | Treiber-IC im HTSSOP-28 (TMC2226 oder DRV8434A, siehe Entwicklungsnotizen) |
-| Mikroschritt | _offen_ (abhängig vom Treiber-IC) |
+| Schrittmotor-Treiber | TMC2226 im HTSSOP-28 (siehe Entwicklungsnotizen) |
+| Mikroschritt | Pins MS1/MS2 (1/8, 1/16, 1/32, 1/64) oder UART, _offen_ |
 | LED-Ausgang | N-MOSFET, für Weichenlaterne oder Status-LED |
 | Programmierung | ISP-Stecker, PROG-Jumper zum Anlernen der DCC-Adresse |
 
@@ -72,54 +72,113 @@ Rastermaß bei beiden 1,27 mm, gut von Hand lötbar.
 
 Hintergrund zu diesen Punkten: [Auswertung der Stummiforum-Threads](../../docs/stummiforum-threads.md)
 
-### Schrittmotor-Treiber: Treiber-IC statt Steckmodul (in Prüfung)
+### Schrittmotor-Treiber: TMC2226 statt Steckmodul
 
-Für v1.0 soll der Treiber fest auf der Platine sitzen statt als Steckmodul. In der engeren Wahl sind zwei ICs im HTSSOP-28-Gehäuse. Favorit ist der **TMC2226**.
+Für v1.0 sitzt der Treiber fest auf der Platine statt als Steckmodul. Verglichen wurden zwei ICs im HTSSOP-28-Gehäuse, die Wahl fällt auf den **TMC2226**. Datenblatt: [`TMC2226_datasheet_rev1.10.pdf`](../../docs/datenblaetter/TMC2226_datasheet_rev1.10.pdf)
 
 #### Vergleich
 
 | | TMC2226 | DRV8434A |
 |---|---|---|
 | Hersteller | ADI Trinamic | Texas Instruments |
-| Versorgungsspannung | 4,75–29 V | 4,5–48 V |
+| Versorgungsspannung | 5,5–29 V | 4,5–48 V |
 | Strommessung | externe Sense-Widerstände (oder intern) | integriert, Vollausschlag 2,5 A |
 | Geräusch | StealthChop2, praktisch lautlos | Smart Tune, leise, aber hörbar |
 | Konfiguration | Pins (Standalone) oder UART | Pins bzw. Widerstände |
 | Endlagenerkennung | StallGuard4, DIAG-Ausgang, Schwelle per UART | Stall Detection, Details im Datenblatt prüfen |
 | Gehäuse | HTSSOP-28 mit Exposed Pad | HTSSOP-28 mit Exposed Pad |
 
+Die Werte zum DRV8434A sind nicht am Datenblatt geprüft.
+
 #### Gründe für den TMC2226
 
-- **Kleiner Motorstrom:** Der Mini-Linear-Stepper läuft am A4988-Modul mit Vref 0,22 V, je nach Sense-Widerstand des Moduls (0,1 bzw. 0,068 Ω) also mit ca. 0,28–0,4 A. Der Nennstrom des Motors ist _offen_. Beim TMC2226 lassen sich die Sense-Widerstände passend zum Motor wählen, die Stromregelung nutzt dann ihre volle Auflösung. Beim DRV8434A läge der Strom bei etwa 11–16 % des festen Vollausschlags, Regelung und Mikroschritt-Kurve werden dort ungenauer.
+- **Kleiner Motorstrom:** Der Mini-Linear-Stepper läuft am A4988-Modul mit Vref 0,22 V, je nach Sense-Widerstand des Moduls (0,1 bzw. 0,068 Ω) also mit ca. 0,28–0,4 A. Der Nennstrom des Motors ist _offen_. Beim TMC2226 lassen sich die Sense-Widerstände passend zum Motor wählen, die Stromregelung nutzt dann ihre volle Auflösung. Beim DRV8434A läge der Strom bei etwa 11–16 % des festen Vollausschlags.
 - **Geräusch:** Der Antrieb sitzt direkt in der Weiche, die als Resonanzkörper wirkt. StealthChop passt zum langsamen, vorbildgerechten Umstellen.
-- **Endlagenerkennung:** StallGuard und DIAG-Ausgang sind eine der Optionen aus den offenen Punkten zum Mikrocontroller. Ob StallGuard bei diesem kleinen Motor und geringem Strom zuverlässig auslöst, ist _offen_ und muss am Prototyp getestet werden.
-- **Pins:** Für UART genügt eine Leitung (PDN_UART). Die USART des ATtiny1614 unterstützt einen One-Wire-Modus. Bibliotheken wie TMCStepper sind für 16 KB Flash zu groß; die wenigen benötigten Register (GCONF, IHOLD_IRUN, CHOPCONF, SGTHRS) werden direkt beschrieben.
+- **Endlagenerkennung:** StallGuard4 mit DIAG-Ausgang ist eine der Optionen aus den offenen Punkten zum Mikrocontroller.
+- **Pins:** Für UART genügt eine Leitung (PDN_UART). Bibliotheken wie TMCStepper sind für 16 KB Flash zu groß; die wenigen benötigten Register (GCONF, IHOLD_IRUN, CHOPCONF, SGTHRS, TCOOLTHRS) werden direkt beschrieben.
 
-#### Gründe für den DRV8434A
+Für den DRV8434A sprachen die höhere Spannungsreserve (48 V), die reine Pin-Konfiguration und der etwas niedrigere Preis.
 
-- **Spannungsreserve:** 48 V statt 29 V. Die gleichgerichtete Gleisspannung liegt bei ca. 18–22 V, Spitzen beim Ein- und Ausschalten oder bei Kurzschlüssen am Gleis können darüber liegen.
-- **Keine Konfiguration per Firmware:** Alle Einstellungen über Pins.
-- **Preis:** etwas günstiger.
+#### Wichtigste Daten TMC2226
+
+Aus dem Datenblatt Rev. 1.10 (2023-02-16):
+
+| Parameter | Wert |
+|---|---|
+| Gehäuse | HTSSOP-28, 9,7 × 6,4 mm über Pins, Raster 0,65 mm, Höhe max. 1,2 mm |
+| Exposed Pad | ca. 6,2 × 2,75 mm, ist GND |
+| Versorgung VS (Betrieb, interner 5-V-Regler) | 5,5–29 V |
+| VS absolut max. | 32 V mit induktiver Last, 33 V Brückenspannung |
+| I/O-Spannung VCC_IO | 3,0–5,25 V |
+| Interner Regler 5VOUT | max. 25 mA einschließlich Eigenbedarf (typ. 4,5 mA), max. 0,5 W Verlustleistung |
+| Motorstrom | 1,6 A RMS dauernd, 2,8 A Spitze |
+| Stromaufnahme Standby | typ. 160 µA (STDBY high) |
+| Mikroschritt per Pin | MS2/MS1: 00 = 1/8, 01 = 1/32, 10 = 1/64, 11 = 1/16; intern auf 1/256 interpoliert |
+| Mikroschritt per UART | Vollschritt bis 1/256 |
+| UART | Eindraht über PDN_UART, Baudrate automatisch, Adresse 0–3 über MS1/MS2 |
+| Übertemperatur | Abschaltung 143–157 °C, Vorwarnung 120 bzw. 143 °C (per UART einstellbar) |
+| Schutz | Kurzschluss, offene Last, Übertemperatur, Unterspannung |
+
+#### Beschaltung laut Datenblatt
+
+| Pin | Beschaltung |
+|---|---|
+| VS (3, 26) | Elko ≥ 47 µF und Keramik-Kondensator nah am IC |
+| CPO–CPI (7, 8) | 22 nF / 50 V |
+| VCP (9) | 100 nF nach VS |
+| 5VOUT (11) | 2,2–4,7 µF Keramik, kurzer Weg zum Exposed Pad |
+| BRA, BRB (27, 2) | je ein Sense-Widerstand nach GND, getrennte GND-Anbindung, low-inductance |
+| VREF (21) | Spannungsteiler von 5VOUT, PWM mit RC-Tiefpass oder offen (dann 73 %) |
+| CLK (17) | auf GND für internen Takt |
+| PDN_UART (18) | UART: TXD über 1 kΩ, RXD direkt; ohne UART: low = Stromabsenkung im Stillstand |
+| ENN (5) | high = Endstufe aus |
+| SPREAD (10) | low bzw. offen = StealthChop |
+| STDBY (24) | high = Standby, interner Pull-down |
+| Pin 13 | unbenutzt, darf auf GND |
+| Exposed Pad | auf GND-Fläche, möglichst viele Vias |
+
+#### Motorstrom einstellen
+
+Standalone (ohne UART, IRUN = 31): I_RMS = 0,325 V / (R_sense + 0,02 Ω) / √2 × V_VREF / 2,5 V
+
+| R_sense | I_RMS bei VREF ≥ 2,5 V |
+|---|---|
+| 1,0 Ω | 0,23 A |
+| 0,82 Ω | 0,27 A |
+| 0,75 Ω | 0,30 A |
+| 0,68 Ω | 0,33 A |
+| 0,47 Ω | 0,47 A |
+
+- Laut Datenblatt R_sense so wählen, dass der gewünschte Strom bei VREF 2–2,4 V erreicht wird. Unter ca. 0,5–1 V leidet die Genauigkeit.
+- Mit UART lässt sich der Strom über IRUN/IHOLD in 1/32-Schritten herunterskalieren. Für volle Mikroschritt-Auflösung IRUN im Bereich 16–31 halten.
+- Nach dem Einschalten fließt kurz der volle Strom (IRUN = 31), bis eine andere Einstellung per UART kommt. R_sense deshalb nicht zu klein wählen.
+- Interne Sense-Widerstände (OTP-Option) sind erst ab 200 mA RMS spezifiziert und etwas ungenauer. Bei 0,3 A daher externe Widerstände verwenden.
+
+#### StallGuard4
+
+- Funktioniert nur im StealthChop-Modus; DIAG pulst, wenn SG_RESULT unter 2 × SGTHRS fällt. Zusätzlich muss TCOOLTHRS passend zur Geschwindigkeit gesetzt sein.
+- SG_RESULT wird einmal pro Vollschritt aktualisiert.
+- Bei sehr kleinen Geschwindigkeiten (laut Datenblatt für viele Motoren deutlich unter einer Umdrehung pro Sekunde) ist die Messung instabil. Bei 1280 Vollschritten in 3 s sind es ca. 430 Vollschritte/s; die Schrittzahl pro Umdrehung des Motors ist _offen_.
+- Die Schwelle muss am realen Antrieb eingestellt werden: Motor mit normaler Geschwindigkeit fahren, SG_RESULT beobachten, Last bis zum Blockieren erhöhen, mit der Hälfte des kleinsten Werts als SGTHRS starten.
 
 #### Löten
 
-Bei beiden Gehäusen muss das Exposed Pad unter dem Chip mit GND verlötet sein. Mit dem Lötkolben geht das nur über eine große Durchkontaktierung unter dem Pad, durch die von der Rückseite Lot eingebracht wird. Sonst Heißluft oder Reflow-Platte.
+Das Exposed Pad muss mit GND verlötet sein. Mit dem Lötkolben geht das nur über eine große Durchkontaktierung unter dem Pad, durch die von der Rückseite Lot eingebracht wird. Sonst Heißluft oder Reflow-Platte.
 
 #### Offene Punkte
 
-- [ ] Datenblätter prüfen, vor allem Stall Detection und Stromgenauigkeit des DRV8434A bei kleinem Strom
-- [ ] Nennstrom des Motors ermitteln, danach Sense-Widerstände (TMC2226) bzw. VREF (DRV8434A) festlegen
-- [ ] Beim TMC2226: Überspannungsschutz am Gleiseingang (TVS-Diode, z. B. SMBJ24A) und ausreichende Kapazität hinter dem Gleichrichter vorsehen
-- [ ] Beim TMC2226: Standalone-Betrieb oder UART festlegen
-- [ ] StallGuard bzw. Stall Detection mit dem Mini-Linear-Stepper testen
+- [ ] Nennstrom und Schritte pro Umdrehung des Motors ermitteln, danach R_sense festlegen
+- [ ] Überspannungsschutz am Gleiseingang: TVS-Diode so wählen, dass die Klemmspannung unter 32 V bleibt, dazu ausreichend Kapazität hinter dem Gleichrichter
+- [ ] Standalone-Betrieb oder UART festlegen (UART nötig für StallGuard)
+- [ ] StallGuard mit dem Mini-Linear-Stepper testen
 - [ ] Footprint mit Durchkontaktierung unter dem Exposed Pad für Handlötung vorsehen
-- [ ] Preis und Verfügbarkeit beider ICs prüfen
+- [ ] Preis und Verfügbarkeit prüfen
 
 ## Inbetriebnahme
 
 1. Ohne Mikrocontroller: 15–18 V Gleichspannung an den Gleiseingang, V+ und 5 V prüfen
 2. ATtiny programmieren (Fuses + Firmware, siehe [`firmware/`](../../firmware/))
-3. Motorstrom einstellen (abhängig vom Treiber-IC, _offen_)
+3. Motorstrom prüfen (Sense-Widerstände, VREF bzw. IRUN per UART, _offen_)
 4. Ausschalten, Motor anschließen
 5. Ans Gleis anschließen und DCC-Adresse anlernen (siehe Firmware-README)
 
