@@ -95,7 +95,6 @@ Firmware und Platine sind von Hardis ATTiny Mini Stepper abgeleitet, der im Repo
  
 ## Links
  
-- Baubericht: [100prznt.de](https://100prznt.de)
 - Stummiforum: [Langsamer Weichenantrieb für C-Gleis mit Schrittmotor und DCC Steuerung](https://www.stummiforum.de/t213531f7-Langsamer-Weichenantrieb-fuer-C-Gleis-mit-Schrittmotor-und-DCC-Steuerung.html)
 - Stummiforum: [ATTiny_Mini_Stepper Platine für MäTrix C-Weichen](https://www.stummiforum.de/t195683f7-ATTiny-Mini-Stepper-Platine-fuer-MaeTrix-C-Weichen.html)
  
