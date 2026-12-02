@@ -74,30 +74,43 @@ Hintergrund zu diesen Punkten: [Auswertung der Stummiforum-Threads](../../docs/s
 
 ### Schrittmotor-Treiber: TMC2226 statt Steckmodul
 
-Für v1.0 sitzt der Treiber fest auf der Platine statt als Steckmodul. Verglichen wurden zwei ICs im HTSSOP-28-Gehäuse, die Wahl fällt auf den **TMC2226**. Datenblatt: [`TMC2226_datasheet_rev1.10.pdf`](../../docs/datenblaetter/TMC2226_datasheet_rev1.10.pdf)
+Für v1.0 sitzt der Treiber fest auf der Platine statt als Steckmodul. Verglichen wurden zwei ICs im HTSSOP-28-Gehäuse, die Wahl fällt auf den **TMC2226**.
+
+Datenblätter: [`TMC2226_datasheet_rev1.10.pdf`](../../docs/datenblaetter/TMC2226_datasheet_rev1.10.pdf), [`DRV8434A_datasheet_SLOSE48_2020-12.pdf`](../../docs/datenblaetter/DRV8434A_datasheet_SLOSE48_2020-12.pdf)
 
 #### Vergleich
 
 | | TMC2226 | DRV8434A |
 |---|---|---|
 | Hersteller | ADI Trinamic | Texas Instruments |
-| Versorgungsspannung | 5,5–29 V | 4,5–48 V |
-| Strommessung | externe Sense-Widerstände (oder intern) | integriert, Vollausschlag 2,5 A |
-| Geräusch | StealthChop2, praktisch lautlos | Smart Tune, leise, aber hörbar |
-| Konfiguration | Pins (Standalone) oder UART | Pins bzw. Widerstände |
-| Endlagenerkennung | StallGuard4, DIAG-Ausgang, Schwelle per UART | Stall Detection, Details im Datenblatt prüfen |
-| Gehäuse | HTSSOP-28 mit Exposed Pad | HTSSOP-28 mit Exposed Pad |
-
-Die Werte zum DRV8434A sind nicht am Datenblatt geprüft.
+| Bestellbezeichnung (HTSSOP-28) | TMC2226-SA | DRV8434APWPR |
+| Versorgungsspannung | 5,5–29 V (abs. max. 32 V) | 4,5–48 V (abs. max. 50 V) |
+| Strom | 1,6 A RMS, 2,8 A Spitze | 1,8 A RMS, 2,5 A Vollausschlag |
+| R_DS(on) High- + Low-Side | 0,34 Ω typ. | 0,33 Ω typ. |
+| Strommessung | externe Sense-Widerstände (oder intern über R_DS(on)) | intern über R_DS(on), I_FS = VREF / 1,32 V/A, VREF max. 3,3 V |
+| Stromgenauigkeit | ±5 % (interne Referenz), ±2 % (VREF 2 V), zzgl. Toleranz R_sense; unabhängig vom Strom, da R_sense zum Motor passt | ±4 % (1–2,5 A), ±6 % (0,5–1 A), ±12 % (0,25–0,5 A), darunter keine Angabe |
+| Chopper | StealthChop2 (geräuschlos) oder SpreadCycle | Smart Tune Ripple Control (nur Slow Decay) |
+| Mikroschritt per Pin | 1/8, 1/16, 1/32, 1/64 (intern auf 1/256 interpoliert) | Vollschritt bis 1/256 (M0 dreistufig, M1 vierstufig) |
+| Konfiguration | Pins oder Eindraht-UART | nur Pins |
+| Stall-Erkennung | StallGuard4, nur mit UART, Ausgang DIAG | über Pins: Lernmodus oder Schwelle als Spannung an TRQ_CNT/STL_TH, Ausgang STL_REP (Open Drain) |
+| Interner Regler | 5VOUT, max. 25 mA | DVDD, max. 2 mA |
+| Logikpegel | VCC_IO 3,0–5,25 V | 1,8 / 3,3 / 5 V, Eingänge max. 5,5 V |
+| Sleep/Standby | typ. 160 µA | typ. 2 µA |
+| Gehäuse | HTSSOP-28 mit Exposed Pad | HTSSOP-28 mit PowerPAD (alternativ VQFN-24) |
 
 #### Gründe für den TMC2226
 
-- **Kleiner Motorstrom:** Der Mini-Linear-Stepper läuft am A4988-Modul mit Vref 0,22 V, je nach Sense-Widerstand des Moduls (0,1 bzw. 0,068 Ω) also mit ca. 0,28–0,4 A. Der Nennstrom des Motors ist _offen_. Beim TMC2226 lassen sich die Sense-Widerstände passend zum Motor wählen, die Stromregelung nutzt dann ihre volle Auflösung. Beim DRV8434A läge der Strom bei etwa 11–16 % des festen Vollausschlags.
-- **Geräusch:** Der Antrieb sitzt direkt in der Weiche, die als Resonanzkörper wirkt. StealthChop passt zum langsamen, vorbildgerechten Umstellen.
+- **Kleiner Motorstrom:** Der Mini-Linear-Stepper läuft am A4988-Modul mit Vref 0,22 V, je nach Sense-Widerstand des Moduls (0,1 bzw. 0,068 Ω) also mit ca. 0,28–0,4 A. Der Nennstrom des Motors ist _offen_. Beim TMC2226 lassen sich die Sense-Widerstände passend zum Motor wählen, die Stromregelung arbeitet dann im empfohlenen VREF-Bereich von 2–2,4 V. Beim DRV8434A ist die Genauigkeit für 0,25–0,5 A nur mit ±12 % angegeben, darunter gar nicht – die kleinen Mikroschritt-Stufen liegen bei diesem Motor aber genau dort.
+- **Geräusch:** Der Antrieb sitzt direkt in der Weiche, die als Resonanzkörper wirkt. StealthChop ist laut Datenblatt bei kleinen Geschwindigkeiten geräuschlos. Für Smart Tune nennt das DRV8434A-Datenblatt nur „reduces audible noise“.
 - **Endlagenerkennung:** StallGuard4 mit DIAG-Ausgang ist eine der Optionen aus den offenen Punkten zum Mikrocontroller.
 - **Pins:** Für UART genügt eine Leitung (PDN_UART). Bibliotheken wie TMCStepper sind für 16 KB Flash zu groß; die wenigen benötigten Register (GCONF, IHOLD_IRUN, CHOPCONF, SGTHRS, TCOOLTHRS) werden direkt beschrieben.
 
-Für den DRV8434A sprachen die höhere Spannungsreserve (48 V), die reine Pin-Konfiguration und der etwas niedrigere Preis.
+#### Gründe für den DRV8434A
+
+- **Spannungsreserve:** 48 V Betrieb, 50 V absolut, gegenüber 29 V bzw. 32 V beim TMC2226. Bei 18–22 V gleichgerichteter Gleisspannung und Spitzen am Gleis ist das deutlich robuster.
+- **Stall-Erkennung ohne UART:** Schwelle per Lernmodus oder als Spannung, Meldung über den Open-Drain-Ausgang STL_REP. Laut Datenblatt kann ein hoher Wicklungswiderstand allerdings zu kleinen Torque-Count-Werten führen (Abhilfe: ENABLE auf Hi-Z skaliert ×8); bei sehr hohen oder niedrigen Drehzahlen kann das Lernen fehlschlagen. Der Wicklungswiderstand des Mini-Steppers ist _offen_.
+- **Einfache Konfiguration:** Alles über Pins, Mikroschritt bis 1/256 direkt einstellbar.
+- **Sleep:** 2 µA statt 160 µA.
 
 #### Wichtigste Daten TMC2226
 
