@@ -13,6 +13,9 @@ _autosave-*
 \#auto_saved_files#
 ~*.lck
 
+# Lokaler Verlauf von KiCad (wird pro Projektordner angelegt)
+.history/
+
 # Lokale Benutzereinstellungen (Fensterlage, sichtbare Lagen …)
 *.kicad_prl
 
