@@ -1,11 +1,11 @@
 # SlowThrowDecoder_CTrack
-
+ 
 DCC-Schrittmotor-Decoder für Märklin-C-Gleis-Standardweichen. Ein Decoder pro Weiche, Versorgung direkt aus dem Gleis.
-
+ 
 Basiert auf dem ATTiny Mini Stepper (Platine 552) aus dem Projekt [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu/tree/master/Platinen/552_MiniStepper).
-
+ 
 ## Schaltungsübersicht
-
+ 
 | Baugruppe | Umsetzung |
 |---|---|
 | Versorgung | Brückengleichrichter am Gleis (DCC), Linearregler 5 V |
@@ -15,15 +15,17 @@ Basiert auf dem ATTiny Mini Stepper (Platine 552) aus dem Projekt [MobaLedLib](h
 | Mikroschritt | Jumper MS1–MS3 |
 | LED-Ausgang | N-MOSFET, für Weichenlaterne oder Status-LED |
 | Programmierung | ISP-Stecker, PROG-Jumper zum Anlernen der DCC-Adresse |
-
-## Revisionen
-
-| Rev | Datum | Änderungen |
+ 
+## Versionen
+ 
+Zählweise siehe [`hardware/README.md`](../README.md#versionierung).
+ 
+| Version | Datum | Änderungen |
 |---|---|---|
-| A | 2026-12 | Erster Prototyp, angepasst von MobaLedLib-Platine 552 |
-
-## Stückliste (Rev A)
-
+| v1.0 | _in Entwicklung_ | Erste eigene Version, Weiterentwicklung des Prototyps [WeichenDecoder Rev B v2.1](../archiv/) |
+ 
+## Stückliste (v1.0)
+ 
 | Bauteil | Wert | Gehäuse | Verwendeter Typ |
 |---|---|---|---|
 | U1 | ATtiny85-20SU | SO-8 EIAJ (208 mil) | Microchip ATTINY85-20SU |
@@ -38,16 +40,15 @@ Basiert auf dem ATTiny Mini Stepper (Platine 552) aus dem Projekt [MobaLedLib](h
 | U$5 | Schrittmotor-Treibermodul | StepStick | A4988 (Alternativen siehe unten) |
 | – | Buchsenleiste 1×8 | 2,54 mm | 2 Stück für das Treibermodul |
 | – | Stiftleiste + Jumper | 2,54 mm | MS1–MS3, PROG |
-
+ 
 ### Hinweise zur Bauteilwahl
-
+ 
 - **IC1:** Der originale AMS1117 ist nur bis 15 V Eingangsspannung spezifiziert. Der NCP1117 (20 V) hat bei 18–20 V gleichgerichteter Gleisspannung mehr Reserve. Die tatsächliche Spannung an der eigenen Anlage messen.
 - **C3:** Im Original 47 µF / 25 V. Hier 35 V für mehr Spannungsreserve beim Tantal; 33 µF senken außerdem den Einschaltstrom, wenn viele Decoder am Gleis hängen.
 - **C4:** Die 1117-Regler brauchen am Ausgang einen Kondensator mit etwas ESR für stabilen Betrieb – Tantal verwenden, keinen Keramik-Kondensator.
 - **Q1:** SOT-23-Ersatz für den BS170 (TO-92). Pinbelegung SOT-23: 1 = Gate, 2 = Source, 3 = Drain.
-
 ## Schrittmotor-Treibermodule
-
+ 
 | | A4988 | DRV8825 | TMC2208 | TMC2209 |
 |---|---|---|---|---|
 | Motorspannung | 8–35 V | 8,2–45 V | 4,75–36 V | 4,75–29 V |
@@ -55,30 +56,29 @@ Basiert auf dem ATTiny Mini Stepper (Platine 552) aus dem Projekt [MobaLedLib](h
 | Strom aus Vref | Vref / (8 · R_sense) | ≈ Vref × 2 | I_rms ≈ Vref × 0,71 | I_rms ≈ Vref × 0,71 |
 | Start-Vref (Mini-Stepper) | 0,22 V | ≈ 0,15–0,2 V | ≈ 0,3 V | ≈ 0,3 V |
 | Geräusch | hörbar | hörbar | sehr leise | sehr leise |
-
+ 
 - Vref immer **vor** dem Anschließen des Motors einstellen.
 - Motor nie unter Spannung an- oder abstecken.
 - Modul nach den Pinnamen (EN, VMOT …) ausrichten, nicht nach der Lage des Potis.
 - TMC-Module: Pinbelegung an den Positionen RESET/SLEEP/MS3 (PDN_UART, CLK) im Datenblatt des Herstellers prüfen.
-
 ## Inbetriebnahme
-
+ 
 1. Ohne U1 und Treibermodul: 15–18 V Gleichspannung an den Gleiseingang, V+ und 5 V prüfen
 2. ATtiny programmieren (Fuses + Firmware, siehe [`firmware/`](../../firmware/))
 3. Treibermodul **ohne Motor** einsetzen, Vref einstellen
 4. Ausschalten, Motor anschließen
 5. Ans Gleis anschließen und DCC-Adresse anlernen (siehe Firmware-README)
-
 ## Fertigung
-
+ 
 Gerber-Dateien: [`SlowThrowDecoder_CTrack_Gerber/`](SlowThrowDecoder_CTrack_Gerber/)
-
+ 
 | Parameter | Wert |
 |---|---|
 | Platinengröße | _offen_ |
 | Lagen | _offen_ |
 | Dicke | _offen_ |
-
+ 
 ## Lizenz
-
+ 
 [GNU LGPL 2.1](../../LICENSE) – abgeleitet vom ATTiny Mini Stepper (Platine 552) aus der [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu), © 2021 Hardi Stengelin und Dominik.
+ 
