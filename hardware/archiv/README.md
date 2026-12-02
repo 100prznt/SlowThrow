@@ -71,6 +71,22 @@ Der Schaltplan enthält noch die Bauteilwerte aus Hardis Original. Für die Best
 - **C5:** Die 1117-Regler brauchen am Ausgang einen Kondensator mit etwas ESR für stabilen Betrieb – Tantal verwenden, keinen Keramik-Kondensator.
 - **Q1:** SOT-23-Ersatz für den BS170 (TO-92). Pinbelegung SOT-23: 1 = Gate, 2 = Source, 3 = Drain.
 
+### Schrittmotor-Treibermodule
+
+| | A4988 | DRV8825 | TMC2208 | TMC2209 |
+|---|---|---|---|---|
+| Motorspannung | 8–35 V | 8,2–45 V | 4,75–36 V | 4,75–29 V |
+| Jumper für 1/8-Schritt (`MODE 8`) | MS1 + MS2 | MS1 + MS2 | keine | keine |
+| Strom aus Vref | Vref / (8 · R_sense) | ≈ Vref × 2 | I_rms ≈ Vref × 0,71 | I_rms ≈ Vref × 0,71 |
+| Start-Vref (Mini-Stepper) | 0,22 V | ≈ 0,15–0,2 V | ≈ 0,3 V | ≈ 0,3 V |
+| Geräusch | hörbar | hörbar | sehr leise | sehr leise |
+
+- Vref immer **vor** dem Anschließen des Motors einstellen.
+- Beim A4988 sind je nach Motorcharge 0,22–0,26 V üblich. Fährt der Motor nur in eine Richtung, Vref schrittweise bis ca. 0,29 V erhöhen.
+- Motor nie unter Spannung an- oder abstecken.
+- Modul nach den Pinnamen (EN, VMOT …) ausrichten, nicht nach der Lage des Potis.
+- TMC-Module: Pinbelegung an den Positionen RESET/SLEEP/MS3 (PDN_UART, CLK) im Datenblatt des Herstellers prüfen.
+
 ### Lizenz
 
 [GNU LGPL 2.1](../../LICENSE) – abgeleitet vom ATTiny Mini Stepper (Platine 552) aus der [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu), © 2021 Dominik und Hardi Stengelin.
