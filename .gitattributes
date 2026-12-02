@@ -1,0 +1,15 @@
+# Zeilenenden: im Repository immer LF, beim Auschecken je nach Dateityp
+* text=auto
+
+# Markdown mit CRLF im Arbeitsverzeichnis
+*.md text eol=crlf
+
+# Binärdateien
+*.png binary
+*.pdf binary
+*.zip binary
+*.step binary
+*.stp binary
+*.stl binary
+*.3mf binary
+*.f3d binary
