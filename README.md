@@ -27,7 +27,7 @@ SlowThrow ersetzt den Magnetantrieb einer C-Gleis-Weiche durch einen Mini-Linear
 ## Funktionsprinzip
  
 ```mermaid
-flowchart LR
+flowchart TD
     GLEIS["Gleis<br/>(DCC)"] --> GR[Brücken-<br/>gleichrichter]
     GR -->|V+| REG[5-V-Regler<br/>NCP1117]
     GR -->|V+ Motor| DRV
