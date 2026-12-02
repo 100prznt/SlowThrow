@@ -62,6 +62,14 @@ flowchart TD
     style PCB fill:none,stroke-dasharray: 6 4
 ```
  
+## Einbauraum
+
+Um den exakt zur Verfügung stehenden Bauraum im Bett einer C-Gleis-Weiche zu bestimmen, habe ich verschiedene Templates gedruckt. Hier ein Beispiel passend für die linke Weiche 24611, mit eingezeichnetem Stellhebel:
+
+![Template für den freien Einbauraum in der linken C-Gleis-Weiche 24611](mechanics/cad/TemplateFreeSpace_CTrack_24611.png)
+
+CAD-Daten: [`mechanics/cad/TemplateFreeSpace_CTrack_24611.step`](mechanics/cad/TemplateFreeSpace_CTrack_24611.step)
+
 ## Entwicklungsstand
  
 | Stand | Beschreibung |
