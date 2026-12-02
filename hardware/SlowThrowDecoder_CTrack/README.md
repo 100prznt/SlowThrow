@@ -37,6 +37,7 @@ Für v1.0 wird der Wechsel vom ATtiny85 auf den **ATtiny1614** (tinyAVR 1-Serie)
 - **UPDI statt ISP:** Programmierung über einen Pin, mit USB-Seriell-Adapter und Widerstand (SerialUPDI). Kalibrierter interner Oszillator, keine Takt-Fuses mehr.
 - **Preis:** ca. 0,65–0,80 € (DigiKey, RS, Mouser) gegenüber ca. 1,30–1,60 € für den ATtiny85.
 - **Zukunft:** Der ATtiny85 wird teils schon als „not recommended for new designs“ (NRND) geführt.
+
 **Gehäuse**
  
 | Chip | Gehäuse | mit Beinchen | Fläche |
