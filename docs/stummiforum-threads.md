@@ -18,7 +18,7 @@ Beide Threads sind noch aktiv, die Entwicklung steht aber seit 2021 weitgehend s
 
 ## Erkenntnisse für SlowThrow
 
-### 1. Die Motoren sind der Schwachpunkt
+### 1. Schwachpunkt Motoren
 
 - Hardi hatte bei einer Charge von 12 Antrieben 52 % Ausschuss: verbogene Gehäuse, abgebrochene Kontakte, schwergängige Antriebe. Eine neue Charge lief bisher ohne Ausfall.
 - fbstr hat 13 Antriebe im Einsatz, ohne Ausfall im Betrieb; er schätzt, dass etwa jeder zehnte Motor schon neu defekt ist.
