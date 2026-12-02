@@ -15,7 +15,7 @@ Basiert auf dem ATTiny Mini Stepper (Platine 552) aus dem Projekt [MobaLedLib](h
 |---|---|
 | Versorgung | Brückengleichrichter am Gleis (DCC), Linearregler 5 V |
 | DCC-Eingang | Über 22-kΩ-Vorwiderstand direkt auf den ATtiny (ohne Optokoppler) |
-| Mikrocontroller | ATtiny85, interner Oszillator 8 MHz |
+| Mikrocontroller | ATtiny (ATtiny85 oder ATtiny1614, siehe Entwicklungsnotizen), interner Oszillator |
 | Schrittmotor-Treiber | Steckmodul im StepStick-/Pololu-Format |
 | Mikroschritt | Jumper MS1–MS3 |
 | LED-Ausgang | N-MOSFET, für Weichenlaterne oder Status-LED |
@@ -79,7 +79,7 @@ Rastermaß bei beiden 1,27 mm, gut von Hand lötbar.
 - TMC-Module: Pinbelegung an den Positionen RESET/SLEEP/MS3 (PDN_UART, CLK) im Datenblatt des Herstellers prüfen.
 ## Inbetriebnahme
  
-1. Ohne U1 und Treibermodul: 15–18 V Gleichspannung an den Gleiseingang, V+ und 5 V prüfen
+1. Ohne Mikrocontroller und Treibermodul: 15–18 V Gleichspannung an den Gleiseingang, V+ und 5 V prüfen
 2. ATtiny programmieren (Fuses + Firmware, siehe [`firmware/`](../../firmware/))
 3. Treibermodul **ohne Motor** einsetzen, Vref einstellen
 4. Ausschalten, Motor anschließen
