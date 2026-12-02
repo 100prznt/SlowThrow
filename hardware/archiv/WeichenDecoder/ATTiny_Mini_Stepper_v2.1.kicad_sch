@@ -1,0 +1,9557 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "58c3d4fa-f459-40c4-9756-43cb6566a8ab")
+	(paper "User" 298.45 217.3224)
+	(title_block
+		(title "ATTiny Mini Stepper")
+		(date "2026-12-01")
+		(rev "B v2.1")
+		(comment 1 "Original von Dominik und Hardi")
+	)
+	(lib_symbols
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:+5V"
+			(power global)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#P+"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at -2.54 -5.08 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "SUPPLY SYMBOL"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+5V_1_0"
+				(polyline
+					(pts
+						(xy 0 0) (xy -1.27 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.905) (xy 0 0)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin power_in line
+					(at 0 -2.54 90)
+					(length 2.54)
+					(name "+5V"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:ATTINY45TINY85-20-SMT"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -12.7 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "Tiny85-20-SMT"
+				(at -12.7 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:SO08-EIAJ"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Atmel 8-pin 2/4/8kB flash uC"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "PROD_ID" "IC-09092"
+				(at 0 -11.684 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "ATTINY45TINY85-20-SMT_1_0"
+				(polyline
+					(pts
+						(xy -12.7 10.16) (xy 10.16 10.16)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -12.7 -7.62) (xy -12.7 10.16)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 10.16 10.16) (xy 10.16 -7.62)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 10.16 -7.62) (xy -12.7 -7.62)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 -5.08 180)
+					(length 2.54)
+					(name "PB5(NRES)"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name "PB3(ADC3)"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name "PB4(ADC2)"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -15.24 -5.08 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 7.62 180)
+					(length 2.54)
+					(name "PB0(MOSI)"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 5.08 180)
+					(length 2.54)
+					(name "PB1(MISO)"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "PB2(SCK/ADC1)"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -15.24 7.62 0)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:BOARD_A4988"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" ""
+				(at -7.62 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 2.54 2.159)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:BOARD_A4988"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BOARD_A4988_1_0"
+				(polyline
+					(pts
+						(xy -15.24 12.7) (xy -15.24 -15.24)
+					)
+					(stroke
+						(width 0.3048)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -15.24 -15.24) (xy 15.24 -15.24)
+					)
+					(stroke
+						(width 0.3048)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 15.24 12.7) (xy -15.24 12.7)
+					)
+					(stroke
+						(width 0.3048)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 15.24 -15.24) (xy 15.24 12.7)
+					)
+					(stroke
+						(width 0.3048)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(text "A4988 BOARD"
+					(at -12.7 10.16 0)
+					(effects
+						(font
+							(size 2.54 2.159)
+						)
+						(justify left bottom)
+					)
+				)
+				(pin power_in line
+					(at 20.32 -7.62 180)
+					(length 5.08)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "+5V"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 -10.16 0)
+					(length 5.08)
+					(name "DIR"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "DIR"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 7.62 0)
+					(length 5.08)
+					(name "~{ENABLE}"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "ENABLE"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 20.32 -10.16 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "GND"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 20.32 5.08 180)
+					(length 5.08)
+					(name "GNDMOT"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "GNDMOT"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 20.32 -2.54 180)
+					(length 5.08)
+					(name "1A"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "M1A"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 20.32 -5.08 180)
+					(length 5.08)
+					(name "1B"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "M1B"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 20.32 0 180)
+					(length 5.08)
+					(name "2A"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "M2A"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 20.32 2.54 180)
+					(length 5.08)
+					(name "2B"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "M2AB"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 5.08 0)
+					(length 5.08)
+					(name "MS1"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "MS1"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 2.54 0)
+					(length 5.08)
+					(name "MS2"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "MS2"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 0 0)
+					(length 5.08)
+					(name "MS3"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "MS3"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 -2.54 0)
+					(length 5.08)
+					(name "~{RESET}"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "RESET"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 -5.08 0)
+					(length 5.08)
+					(name "~{SLEEP}"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "SLEEP"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 -7.62 0)
+					(length 5.08)
+					(name "STEP"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "STEP"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 20.32 7.62 180)
+					(length 5.08)
+					(name "VMOT"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "VMOT"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:BSS123"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 2.54 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" ""
+				(at 2.54 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:SOT23"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "N-CHANNEL MOS FET"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "POPULARITY" "21"
+				(at 2.54 -4.064 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BSS123_1_0"
+				(polyline
+					(pts
+						(xy -2.54 2.54) (xy -2.54 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -2.032 1.27)
+					(end -1.524 2.54)
+					(stroke
+						(width -0.0001)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -2.032 -0.762)
+					(end -1.524 0.762)
+					(stroke
+						(width -0.0001)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -2.032 -2.54)
+					(end -1.524 -1.27)
+					(stroke
+						(width -0.0001)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 2.032) (xy 0 2.032)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -2.032) (xy 0 -2.032)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0) (xy -1.016 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0) (xy -0.254 0.381)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 0) (xy -0.889 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 0) (xy -0.381 -0.254)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.889 0) (xy 0 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.381 0.254) (xy -0.889 0)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.381 -0.254) (xy -0.381 0.254)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.254 0.381) (xy -0.254 -0.381)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.254 -0.381) (xy -1.27 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 3.048)
+					(radius 0.3592)
+					(stroke
+						(width -0.0001)
+						(type solid)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 3.048) (xy 1.27 3.048)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.032) (xy 0 2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -2.032)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.032) (xy 0 -2.794)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -2.032)
+					(radius 0.3592)
+					(stroke
+						(width -0.0001)
+						(type solid)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 0 -2.794)
+					(radius 0.3592)
+					(stroke
+						(width -0.0001)
+						(type solid)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0) (xy 1.27 0.762)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0.127) (xy 1.524 0.127)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 3.048) (xy 1.27 0.762)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0.762) (xy 1.27 0.508)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0.762) (xy 1.778 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0.508) (xy 1.016 0.127)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0.508) (xy 1.27 -2.794)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -2.794) (xy 0 -2.794)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.524 0.127) (xy 1.27 0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.778 0.762) (xy 0.762 0.762)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.778 0) (xy 0.762 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:C-EUC0805"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 1.524 0.381 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" ""
+				(at 1.524 -4.699 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:C0805"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "CAPACITOR, European symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C-EUC0805_1_0"
+				(rectangle
+					(start -2.032 -1.016)
+					(end 2.032 -0.508)
+					(stroke
+						(width -0.0001)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -2.032 -2.032)
+					(end 2.032 -1.524)
+					(stroke
+						(width -0.0001)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -0.508)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54) (xy 0 -2.032)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 2.54 270)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:CPOL-EUB/3528-21R"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 1.143 0.4826 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" ""
+				(at 1.143 -4.5974 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:B_3528-21R"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "POLARIZED CAPACITOR, European symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "POPULARITY" "1"
+				(at 1.143 -6.1214 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "SPICEPREFIX" "C"
+				(at 1.143 -7.6454 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "CPOL-EUB/3528-21R_1_0"
+				(rectangle
+					(start -1.651 -2.54)
+					(end 1.651 -1.651)
+					(stroke
+						(width -0.0001)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 0) (xy -1.524 -0.889)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 0) (xy 1.524 0)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -0.889) (xy 1.524 -0.889)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.524 -0.889) (xy 1.524 0)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(text "+"
+					(at -0.5842 0.4064 900)
+					(effects
+						(font
+							(size 1.27 1.0795)
+						)
+						(justify left bottom)
+					)
+				)
+				(pin passive line
+					(at 0 2.54 270)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "+"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "-"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:CPOL-EUCT7343"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 1.143 0.4826 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" ""
+				(at 1.143 -4.5974 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:CT7343"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "POLARIZED CAPACITOR, European symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "POPULARITY" "1"
+				(at 1.143 -6.1214 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "SPICEPREFIX" "C"
+				(at 1.143 -7.6454 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "CPOL-EUCT7343_1_0"
+				(rectangle
+					(start -1.651 -2.54)
+					(end 1.651 -1.651)
+					(stroke
+						(width -0.0001)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 0) (xy -1.524 -0.889)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 0) (xy 1.524 0)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -0.889) (xy 1.524 -0.889)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.524 -0.889) (xy 1.524 0)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(text "+"
+					(at -0.5842 0.4064 900)
+					(effects
+						(font
+							(size 1.27 1.0795)
+						)
+						(justify left bottom)
+					)
+				)
+				(pin passive line
+					(at 0 2.54 270)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "+"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "-"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:DB?GS107"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "B"
+				(at 5.08 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" ""
+				(at 5.08 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:DBS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Single Phase 1.0 AMP Glass Passivated Bridge Rectifier\n\nTaiwan Semiconductor Co.,Ltd. - TSC\nSource: http://www.taiwansemi.com/TSCbig5/ezcatfiles/cust/img/img/db101g.pdf\nhttp://www.ts.com.tw/db/pictures/modules/PDT/PDT060207001/DBLS201G.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "POPULARITY" "0"
+				(at 5.08 -6.604 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "DB?GS107_1_0"
+				(polyline
+					(pts
+						(xy -5.08 0) (xy -3.2766 1.8034)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -4.064 2.794) (xy -2.286 1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -4.064 -2.794) (xy -2.286 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.2766 -1.8034) (xy -5.08 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.7178 4.0386) (xy -1.0668 2.3876)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.7178 -4.0386) (xy -0.9398 -2.2606)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 3.175) (xy -4.064 2.794)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 3.175) (xy -2.286 1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 3.175) (xy 0 5.08)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 -3.175) (xy -4.064 -2.794)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 -3.175) (xy -2.286 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 5.08) (xy 1.8034 3.2766)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -5.08) (xy -1.905 -3.175)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -5.08) (xy 1.8034 -3.2766)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 2.286) (xy 2.794 4.064)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 -2.286) (xy 2.794 -4.064)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.3622 1.016) (xy 4.1402 2.794)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.3622 -1.0668) (xy 4.1402 -2.8448)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.175 1.905) (xy 1.016 2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.175 1.905) (xy 2.794 4.064)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.175 1.905) (xy 5.08 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.175 -1.905) (xy 1.016 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.175 -1.905) (xy 2.794 -4.064)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 0) (xy 3.175 -1.905)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 0)
+					(name "+"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "+"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 0)
+					(name "-"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "-"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 5.08 270)
+					(length 0)
+					(name "AC1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "AC1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 0)
+					(name "AC2"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "AC2"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:GND"
+			(power global)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#GND"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at -2.54 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "SUPPLY SYMBOL"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_1_0"
+				(polyline
+					(pts
+						(xy -1.905 0) (xy 1.905 0)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin power_in line
+					(at 0 2.54 270)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:LED-STEP2"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:LED-STEP2"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LED-STEP2_1_0"
+				(polyline
+					(pts
+						(xy -7.62 5.08) (xy 2.54 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -7.62 -2.54) (xy -7.62 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 5.08) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy -7.62 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin bidirectional line
+					(at -5.08 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "GND"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -2.54 -5.08 90)
+					(length 2.54)
+					(name "LED"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "L-"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "VCC2"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "V2"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:MINI-STEPPERV1"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:STEP4P"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MINI-STEPPERV1_1_0"
+				(polyline
+					(pts
+						(xy -2.54 10.16) (xy 5.08 10.16)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -2.54) (xy -2.54 10.16)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 10.16) (xy 5.08 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 -2.54) (xy -2.54 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin bidirectional line
+					(at -5.08 2.54 0)
+					(length 2.54)
+					(name "1A"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "1A"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1B"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "1B"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -5.08 5.08 0)
+					(length 2.54)
+					(name "2A"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "2A"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -5.08 7.62 0)
+					(length 2.54)
+					(name "2B"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "2B"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:PROG_JMP"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:PROG_127"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PROG_JMP_1_0"
+				(polyline
+					(pts
+						(xy 0 5.08) (xy 10.16 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54) (xy 0 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 10.16 5.08) (xy 10.16 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 10.16 -2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin bidirectional line
+					(at -2.54 0 0)
+					(length 2.54)
+					(name "P_GND"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "GND"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -2.54 2.54 0)
+					(length 2.54)
+					(name "PROG"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "PRG"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:RCL_R-EU_M0805"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at -3.81 1.4986 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" ""
+				(at -3.81 -3.302 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:RCL_M0805"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "RESISTOR, European symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "SPICEPREFIX" "R"
+				(at 0 -4.826 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "RCL_R-EU_M0805_1_0"
+				(polyline
+					(pts
+						(xy -2.54 -0.889) (xy -2.54 0.889)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -0.889) (xy 2.54 -0.889)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0.889) (xy -2.54 0.889)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -0.889) (xy 2.54 0.889)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:RCL_R-EU_R0805"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at -3.81 1.4986 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" ""
+				(at -3.81 -3.302 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:RCL_R0805"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "RESISTOR, European symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "SPICEPREFIX" "R"
+				(at 0 -4.826 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "RCL_R-EU_R0805_1_0"
+				(polyline
+					(pts
+						(xy -2.54 -0.889) (xy -2.54 0.889)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -0.889) (xy 2.54 -0.889)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0.889) (xy -2.54 0.889)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -0.889) (xy 2.54 0.889)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:REG1117"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "IC"
+				(at -7.62 5.715 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" ""
+				(at -5.08 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:SOT223"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "800mA and 1A Low Dropout (LDO) Positive Regulator\n\n1.8V, 2.5V, 2.85V, 3.3V, 5V, and Adj"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "REG1117"
+				(at 0 -1.524 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "OC_FARNELL" "1097566"
+				(at 0 -3.048 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "OC_NEWARK" "14P6981"
+				(at 0 -4.572 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "POPULARITY" "49"
+				(at 0 -6.096 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "REG1117_1_0"
+				(polyline
+					(pts
+						(xy -7.62 5.08) (xy -7.62 -7.62)
+					)
+					(stroke
+						(width 0.4064)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -7.62 -7.62) (xy 7.62 -7.62)
+					)
+					(stroke
+						(width 0.4064)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 7.62 5.08) (xy -7.62 5.08)
+					)
+					(stroke
+						(width 0.4064)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 7.62 -7.62) (xy 7.62 5.08)
+					)
+					(stroke
+						(width 0.4064)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin power_in line
+					(at 0 -12.7 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 0 180)
+					(length 5.08)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 0 0)
+					(length 5.08)
+					(name "VIN"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:SMD5"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "PAD"
+				(at -1.143 1.8542 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" ""
+				(at -1.143 -3.302 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:SMD2,54-5,08"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "SMD PAD"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "POPULARITY" "21"
+				(at 0 -4.826 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SMD5_1_0"
+				(polyline
+					(pts
+						(xy -1.016 1.016) (xy 1.016 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 -1.016) (xy 1.016 1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 2.54)
+					(name "P"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:SOLDERJUMPERNO"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SJ"
+				(at -2.54 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" ""
+				(at -2.54 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:SJ_2S-NO"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Solder Jumper Standard SMD solder jumper. Used to automate production. Two varients : Normally Open and Normally Closed are the same, but have different paste layers. NC will have a large amount of paste and should jumper during reflow."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SOLDERJUMPERNO_1_0"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy -1.651 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.381 -0.635)
+					(mid -1.0159 0.0001)
+					(end -0.3808 0.635)
+					(stroke
+						(width 1.27)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0.381 0.635)
+					(mid 1.0159 -0.0001)
+					(end 0.3808 -0.635)
+					(stroke
+						(width 1.27)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0) (xy 1.651 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:TINA-ISP"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:TINA-ISP"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TINA-ISP_1_0"
+				(polyline
+					(pts
+						(xy -1.27 5.08) (xy 1.27 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -5.08) (xy -1.27 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 5.08) (xy 1.27 -5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -5.08) (xy -1.27 -5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin bidirectional line
+					(at -3.81 3.81 0)
+					(length 2.54)
+					(name "P$1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 3.81 3.81 180)
+					(length 2.54)
+					(name "P$2"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -3.81 1.27 0)
+					(length 2.54)
+					(name "P$3"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 3.81 1.27 180)
+					(length 2.54)
+					(name "P$4"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -3.81 -1.27 0)
+					(length 2.54)
+					(name "P$5"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 3.81 -1.27 180)
+					(length 2.54)
+					(name "P$6"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -3.81 -3.81 0)
+					(length 2.54)
+					(name "P$7"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 3.81 -3.81 180)
+					(length 2.54)
+					(name "P$8"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:V+"
+			(power global)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#SUPPLY"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at -1.27 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.778 1.5113)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "SUPPLY SYMBOL"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "V+_1_0"
+				(polyline
+					(pts
+						(xy 0 0) (xy -1.27 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.905) (xy 0 0)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin power_in line
+					(at 0 -2.54 90)
+					(length 2.54)
+					(name "V+"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0 0)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ATTiny_Mini_Stepper_Ver100-eagle-import:WEICHEN"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "ATTiny_Mini_Stepper_Ver100:C-WEICHE"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "WEICHEN_1_0"
+				(polyline
+					(pts
+						(xy -2.54 2.54) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -2.54) (xy -2.54 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy -2.54 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(text "W"
+					(at -2.54 2.54 0)
+					(effects
+						(font
+							(size 5.08 4.318)
+						)
+						(justify left bottom)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "Mini-Stepper"
+		(exclude_from_sim no)
+		(at 269.24 91.44 90)
+		(effects
+			(font
+				(size 1.778 1.5113)
+			)
+			(justify left bottom)
+		)
+		(uuid "2404e906-9cca-4aee-b94c-9c0a60e0b2d2")
+	)
+	(text "LED-OUT"
+		(exclude_from_sim no)
+		(at 261.62 149.86 0)
+		(effects
+			(font
+				(size 1.778 1.5113)
+			)
+			(justify left bottom)
+		)
+		(uuid "2a903b01-fd57-43a7-b8e5-db2c9711c55e")
+	)
+	(text "Bei 100K fließt 0.2mA@20V,\nallerdings ist das DCC-Signal nicht erkennbar.\nDann reichen die Schutzdioden im ATTiny.\nAktuell wird ein 22K verwendet."
+		(exclude_from_sim no)
+		(at 29.21 90.17 0)
+		(effects
+			(font
+				(size 1.778 1.5113)
+			)
+			(justify left bottom)
+		)
+		(uuid "402e017a-7cbe-4b6c-8c83-7d6888acc8fb")
+	)
+	(text "TCM2208:\nNC\nPDN_UART\nCLK"
+		(exclude_from_sim no)
+		(at 193.04 130.302 0)
+		(effects
+			(font
+				(size 1.27 1.0795)
+			)
+			(justify left bottom)
+		)
+		(uuid "44c9fa16-e827-448a-a0d7-c07a1d5e0893")
+	)
+	(text "ToDo:\n- MS1 & MS2 immer schließen\n- Lötpad für (Reset) Taster. Sollten aber auch noch die Löcher für Draht haben\n- Widerstand in Prog. Leitung\n- Optokoppler für Ferntaster?\n- Optokoppler für Rückmelder?\n- Zusatzplatine für Weichenlaterne LED\n- Interne LED für Statusanzeige\n- Mini Stepper Stecker kann weg\n- Prog. Stecker mit leicht versetzten Pins\n- Beschriftungen auf Unterseite\n- Prog Pins\n- Feld zum eintgagen der DCC Adressen\n- ..."
+		(exclude_from_sim no)
+		(at 19.05 196.85 0)
+		(effects
+			(font
+				(size 1.778 1.5113)
+			)
+			(justify left bottom)
+		)
+		(uuid "486a5f80-58c0-4b33-8dba-3b4d50485857")
+	)
+	(text "Wenn die LED bereits einen Widerstand\nbesitzt, dann wird Q1 bestückt und V+ verwendet.\nHat die LED keinen Widerstand, dann\nwird R1 bestückt und die LED mit +5V verbunden."
+		(exclude_from_sim no)
+		(at 98.806 189.738 0)
+		(effects
+			(font
+				(size 1.778 1.5113)
+			)
+			(justify left bottom)
+		)
+		(uuid "5e459777-d61c-4bb5-8bbf-81262e3900a3")
+	)
+	(text "DCC\nInput"
+		(exclude_from_sim no)
+		(at 17.78 123.19 0)
+		(effects
+			(font
+				(size 1.778 1.5113)
+			)
+			(justify left bottom)
+		)
+		(uuid "74ed6a9a-2353-47d8-9a22-c390f9618648")
+	)
+	(text "Zum Prog. der DCC Addressen\nbeim einschalten verbinden."
+		(exclude_from_sim no)
+		(at 123.19 143.51 0)
+		(effects
+			(font
+				(size 1.778 1.5113)
+			)
+			(justify left bottom)
+		)
+		(uuid "93a92d48-7083-4f0f-9eb8-21baf189be7b")
+	)
+	(text "Achtung:\n- Strom vor Anschluss des Steppers einstellen\n- Einbaurichtung beachten.\nDas Poti ist unten"
+		(exclude_from_sim no)
+		(at 179.07 151.13 0)
+		(effects
+			(font
+				(size 1.778 1.5113)
+			)
+			(justify left bottom)
+		)
+		(uuid "9a462f40-c6ad-4af4-9a25-d61727a655ed")
+	)
+	(text "Programmier Stecker für Tiny_UniProg.\nPins sollen leicht versetzt sein damit\nder Pfostenstecker ohne zu löten eingesteckt\nwerden kann.\nBauteil auf der Unterseite der Platine plazieren.\nZum Anschluss an den Tiny_UniProg\nwird die 8-Pol Adapterplatine verwendet.\nDer 8-Pol Stecker auf der \"Tina\" kann\nnur verwendet werden wenn die Umschalt-\nkontakte der Relais überbrückt werden."
+		(exclude_from_sim no)
+		(at 29.718 53.594 0)
+		(effects
+			(font
+				(size 1.778 1.5113)
+			)
+			(justify left bottom)
+		)
+		(uuid "c7f3448b-85fd-439d-b404-ee31453a3e44")
+	)
+	(text "AMS1117 5.0V"
+		(exclude_from_sim no)
+		(at 64.77 105.41 0)
+		(effects
+			(font
+				(size 1.778 1.5113)
+			)
+			(justify left bottom)
+		)
+		(uuid "cd02a547-e41b-4270-bdec-fe8dbddaeb38")
+	)
+	(text "Revisionen:\n2021-07-27 V10\n~ changed C3 from 10µf to 47µF and another package\n2021-07-26 V09\n~ changed R9 from 100K to 22K\n~ Board: changed position of SV1 and IDC4 for simultany use at debuging\n2021-06-30 V08\n- first order of prototyp-pcb"
+		(exclude_from_sim no)
+		(at 173.99 55.88 0)
+		(effects
+			(font
+				(size 1.778 1.5113)
+			)
+			(justify left bottom)
+		)
+		(uuid "d8c075dc-1b8d-46c0-8414-e47ae3b0d3d0")
+	)
+	(junction
+		(at 83.82 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "02c0bff0-c4e7-4f86-8291-a6d176fcd1c3")
+	)
+	(junction
+		(at 119.38 152.4)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "09d31483-2ecd-4f99-9ef2-391910d78061")
+	)
+	(junction
+		(at 68.58 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "10de1fd2-e091-4173-afdc-ad273f962881")
+	)
+	(junction
+		(at 160.02 106.68)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "17d14c9c-b8d5-4841-aa3b-e07586c23417")
+	)
+	(junction
+		(at 160.02 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "23c947eb-fff3-4847-b527-ec49737820c1")
+	)
+	(junction
+		(at 68.58 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "30946c11-a7ec-4f90-8da1-020f150ebcb6")
+	)
+	(junction
+		(at 99.06 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "461e71a7-f5a6-4018-84a5-81b39a5f86fb")
+	)
+	(junction
+		(at 129.54 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4810c6e8-ec23-4fcf-8955-803de9d95dcb")
+	)
+	(junction
+		(at 119.38 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "659cbbe8-c745-42fd-8b1e-7bed5389bade")
+	)
+	(junction
+		(at 142.24 157.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "72ec2ce6-622c-43da-93d6-f8affd0ad1c3")
+	)
+	(junction
+		(at 106.68 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "814f073b-bc32-475e-a490-ffcc5d7ad147")
+	)
+	(junction
+		(at 60.96 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a1da34ad-088b-4318-ada2-b667d33f6513")
+	)
+	(junction
+		(at 119.38 86.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "aa82a034-baaf-4cf7-b94c-8f6bd64b0968")
+	)
+	(junction
+		(at 60.96 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b4f83f72-b867-4f7f-b2d4-218b0bf1b42f")
+	)
+	(junction
+		(at 45.72 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b5b8aa1b-3322-4bd5-97f1-995c8ddaa957")
+	)
+	(junction
+		(at 99.06 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bbdb188b-89d6-4be4-b068-36be1a927d6d")
+	)
+	(junction
+		(at 50.8 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dee6994a-8463-420d-9270-f6d640771043")
+	)
+	(junction
+		(at 124.46 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e3052c20-b06c-4463-9c40-34ed280443ac")
+	)
+	(junction
+		(at 127 78.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e415593c-2a36-4589-97d9-fdc1735afea7")
+	)
+	(junction
+		(at 106.68 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "edbb6f5d-e68b-40e4-8e78-a04f1ad67b8e")
+	)
+	(wire
+		(pts
+			(xy 134.62 170.18) (xy 134.62 167.64)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "00a39107-1e95-48b9-8246-7d1d66735eec")
+	)
+	(wire
+		(pts
+			(xy 68.58 114.3) (xy 71.12 114.3)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "060ccb7c-2447-4f2c-a6ad-97f5e12b0caa")
+	)
+	(wire
+		(pts
+			(xy 99.06 134.62) (xy 99.06 127)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "0838e3f6-6aa8-4109-a105-333766ab0daf")
+	)
+	(wire
+		(pts
+			(xy 177.8 116.84) (xy 170.18 116.84)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "0f3a3a01-515a-42bb-b7b8-cd251ec919db")
+	)
+	(wire
+		(pts
+			(xy 96.52 114.3) (xy 99.06 114.3)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "0fa35d9a-7a02-43cc-ad38-71bd225db8b6")
+	)
+	(wire
+		(pts
+			(xy 218.44 137.16) (xy 218.44 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "110adc5a-55ea-47f6-bcbf-e6b08f446285")
+	)
+	(wire
+		(pts
+			(xy 152.4 124.46) (xy 152.4 119.38)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "159cffaa-914a-4c55-aa50-1c5a7e7db452")
+	)
+	(wire
+		(pts
+			(xy 132.08 81.28) (xy 119.38 81.28)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "195a56ce-37d9-4949-aba0-dbdf8387081e")
+	)
+	(wire
+		(pts
+			(xy 160.02 142.24) (xy 160.02 147.32)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "1d9bf5ec-7194-4a5a-9fac-3cb807c10dff")
+	)
+	(wire
+		(pts
+			(xy 142.24 152.4) (xy 142.24 157.48)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "1e070145-21e7-4280-aaa3-098090c2add6")
+	)
+	(wire
+		(pts
+			(xy 50.8 134.62) (xy 50.8 129.54)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "1e7aaaff-d528-45db-8390-502d2c24e1f2")
+	)
+	(wire
+		(pts
+			(xy 167.64 119.38) (xy 177.8 119.38)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "1f4a87dc-2ae3-4610-9cfd-18d9f363cc43")
+	)
+	(wire
+		(pts
+			(xy 124.46 76.2) (xy 124.46 58.42)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "201dcff3-1a8b-40e8-97fa-9b09f81bd907")
+	)
+	(wire
+		(pts
+			(xy 238.76 81.28) (xy 238.76 121.92)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "20d38fc7-e0c6-41ff-b770-1d0abc53ab2b")
+	)
+	(wire
+		(pts
+			(xy 162.56 76.2) (xy 162.56 71.12)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "21b158ab-56b2-4b75-b81c-dc721907932a")
+	)
+	(wire
+		(pts
+			(xy 162.56 88.9) (xy 162.56 91.44)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "22be2949-7ecd-4509-8d8e-2add6406f4a8")
+	)
+	(wire
+		(pts
+			(xy 129.54 83.82) (xy 93.98 83.82)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "2394a22a-3258-4c66-902c-939a1e957084")
+	)
+	(wire
+		(pts
+			(xy 96.52 55.88) (xy 105.41 55.88)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "2bbff0c9-70e6-48cf-b9b3-a1adeca13824")
+	)
+	(wire
+		(pts
+			(xy 119.38 81.28) (xy 106.68 81.28)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "2f1d113d-91ed-4c77-8607-56e711acb354")
+	)
+	(wire
+		(pts
+			(xy 218.44 124.46) (xy 241.3 124.46)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "300b8d21-4084-4e98-8b7a-1effc6a19190")
+	)
+	(wire
+		(pts
+			(xy 256.54 154.94) (xy 261.62 154.94)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "324903eb-1281-465f-b05d-5a2560c75213")
+	)
+	(wire
+		(pts
+			(xy 119.38 152.4) (xy 119.38 86.36)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "346a1dd3-e611-4a10-85d0-f692e92d6485")
+	)
+	(wire
+		(pts
+			(xy 152.4 106.68) (xy 160.02 106.68)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "3578b18c-f6e4-4c5d-8d40-fbb4edb15304")
+	)
+	(wire
+		(pts
+			(xy 160.02 142.24) (xy 165.1 142.24)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "35857a46-617c-40d6-b0f9-2dbea8a3fe3f")
+	)
+	(wire
+		(pts
+			(xy 45.72 96.52) (xy 45.72 116.84)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "3650c938-4f6f-4f4c-84ce-75c17c138895")
+	)
+	(wire
+		(pts
+			(xy 114.3 134.62) (xy 106.68 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "3a07172c-da0f-48db-9991-996a8795fda0")
+	)
+	(wire
+		(pts
+			(xy 256.54 83.82) (xy 241.3 83.82)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "3d848cea-49b0-45e0-b1f2-292b7b9657f5")
+	)
+	(wire
+		(pts
+			(xy 172.72 129.54) (xy 172.72 127)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "4698f3d7-2c4e-455e-9771-6ca0ae7dcccd")
+	)
+	(wire
+		(pts
+			(xy 116.84 48.26) (xy 116.84 50.8)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "4aca0efc-204f-4a1a-90f3-2997f7c5d821")
+	)
+	(wire
+		(pts
+			(xy 142.24 157.48) (xy 261.62 157.48)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "4cc109fb-d49f-4ad4-ac33-c15b08133897")
+	)
+	(wire
+		(pts
+			(xy 127 132.08) (xy 127 78.74)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "4ce1627f-bd9f-4e00-8729-25e7e3f3ab0d")
+	)
+	(wire
+		(pts
+			(xy 129.54 99.06) (xy 170.18 99.06)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "4dd1e524-af74-4881-831e-bff290a8ac5d")
+	)
+	(wire
+		(pts
+			(xy 30.48 116.84) (xy 45.72 116.84)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "4e5a4aae-dedf-4fb3-81cf-fd8610d5de88")
+	)
+	(wire
+		(pts
+			(xy 68.58 119.38) (xy 68.58 114.3)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "4f110f23-db1d-4a9d-9551-b05cd4535e6e")
+	)
+	(wire
+		(pts
+			(xy 124.46 134.62) (xy 124.46 76.2)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "4f3a9575-c1ee-46e8-a8cf-8a01e064a4b7")
+	)
+	(wire
+		(pts
+			(xy 50.8 114.3) (xy 60.96 114.3)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "4f71469d-4e12-4d5a-b65a-425980f96a05")
+	)
+	(wire
+		(pts
+			(xy 127 78.74) (xy 132.08 78.74)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "53179f20-e190-4648-af84-b3ed5c38ac91")
+	)
+	(wire
+		(pts
+			(xy 106.68 114.3) (xy 99.06 114.3)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "53582efe-1455-490c-b84b-c9b47682397e")
+	)
+	(wire
+		(pts
+			(xy 218.44 132.08) (xy 220.98 132.08)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "53705b70-0afa-4664-a7ae-efb8135ddd9d")
+	)
+	(wire
+		(pts
+			(xy 132.08 86.36) (xy 119.38 86.36)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "537d617d-c8b5-4722-992e-006ec9286f79")
+	)
+	(wire
+		(pts
+			(xy 114.3 127) (xy 114.3 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "538f907e-99ba-455a-832e-41c36be05ed5")
+	)
+	(wire
+		(pts
+			(xy 106.68 96.52) (xy 55.88 96.52)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "566639bd-605c-421b-b97c-a3d6bbcea731")
+	)
+	(wire
+		(pts
+			(xy 45.72 124.46) (xy 30.48 124.46)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "573e7de3-694b-42df-8087-c5bf5fc2c482")
+	)
+	(wire
+		(pts
+			(xy 165.1 139.7) (xy 160.02 139.7)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "591f57eb-6fde-49a3-8aea-721d66fbf993")
+	)
+	(wire
+		(pts
+			(xy 177.8 132.08) (xy 127 132.08)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "5d0cc154-d010-4860-a50d-ac3deb648bed")
+	)
+	(wire
+		(pts
+			(xy 134.62 157.48) (xy 142.24 157.48)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "5ebfcabd-1b85-4b46-bbb6-171bd2ea99ce")
+	)
+	(wire
+		(pts
+			(xy 119.38 165.1) (xy 119.38 152.4)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "5fd4732f-5eb8-43c4-882c-143a7f6f645f")
+	)
+	(wire
+		(pts
+			(xy 106.68 81.28) (xy 106.68 96.52)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "60eb1d9f-ff4f-4453-8b3a-912ac5bae1d0")
+	)
+	(wire
+		(pts
+			(xy 218.44 129.54) (xy 246.38 129.54)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "626d985a-db55-4fbf-adab-f366a9ef90ab")
+	)
+	(wire
+		(pts
+			(xy 119.38 86.36) (xy 96.52 86.36)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "6453cfd3-8185-4704-8939-57de16d8f371")
+	)
+	(wire
+		(pts
+			(xy 93.98 83.82) (xy 93.98 53.34)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "6d0e6b46-9bf2-4435-84c9-dbc4432a32c0")
+	)
+	(wire
+		(pts
+			(xy 50.8 119.38) (xy 50.8 114.3)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "6ee9e845-474b-46a6-b890-8d61c8a55a79")
+	)
+	(wire
+		(pts
+			(xy 129.54 165.1) (xy 119.38 165.1)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "702e520c-0261-48db-894f-be95d51351c8")
+	)
+	(wire
+		(pts
+			(xy 243.84 86.36) (xy 243.84 127)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "71718754-95a5-4719-bcbb-f9c08736b5bb")
+	)
+	(wire
+		(pts
+			(xy 93.98 53.34) (xy 105.41 53.34)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "73300054-ef56-4648-b9f8-ed8aaa0d14c7")
+	)
+	(wire
+		(pts
+			(xy 50.8 111.76) (xy 50.8 114.3)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "76c3a034-cbfe-4390-8a67-911fdcfbf6f1")
+	)
+	(wire
+		(pts
+			(xy 132.08 83.82) (xy 129.54 83.82)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "783be88e-0ca8-4665-af6e-e3a271ab0f48")
+	)
+	(wire
+		(pts
+			(xy 60.96 134.62) (xy 68.58 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "795bddaa-7c90-4f45-9d6e-3602ee904019")
+	)
+	(wire
+		(pts
+			(xy 106.68 127) (xy 106.68 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "7a1c4701-8fca-4afc-adf6-1cfef876b307")
+	)
+	(wire
+		(pts
+			(xy 83.82 134.62) (xy 99.06 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "825575c7-d2a6-4c4e-911c-d5219641a110")
+	)
+	(wire
+		(pts
+			(xy 96.52 86.36) (xy 96.52 55.88)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "89048673-e8d9-43a7-a543-452e51e65793")
+	)
+	(wire
+		(pts
+			(xy 129.54 83.82) (xy 129.54 99.06)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "8c771545-f92e-46f8-bb81-926d0e9622e4")
+	)
+	(wire
+		(pts
+			(xy 256.54 88.9) (xy 246.38 88.9)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "8e0a7585-4592-4061-a01e-758097320503")
+	)
+	(wire
+		(pts
+			(xy 246.38 88.9) (xy 246.38 129.54)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "8f1de1ab-1aec-4e05-95c8-94a33fcfef96")
+	)
+	(wire
+		(pts
+			(xy 132.08 88.9) (xy 91.44 88.9)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "8f39adfc-2a5a-4b30-83f5-0ac131d8aee5")
+	)
+	(wire
+		(pts
+			(xy 256.54 81.28) (xy 238.76 81.28)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "956d4439-a8ce-48ad-bd16-96ebd0cc2154")
+	)
+	(wire
+		(pts
+			(xy 241.3 83.82) (xy 241.3 124.46)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "96f98c9d-4d93-4ace-ac96-8378511dc612")
+	)
+	(wire
+		(pts
+			(xy 60.96 114.3) (xy 68.58 114.3)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "980b9204-a2f4-414e-8f46-80f647a1ec89")
+	)
+	(wire
+		(pts
+			(xy 218.44 127) (xy 243.84 127)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "9b67ac2b-9505-4cad-abd4-88f8443bde72")
+	)
+	(wire
+		(pts
+			(xy 114.3 119.38) (xy 114.3 114.3)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "9c2e8b3d-459d-40eb-bcfa-32d3a4241723")
+	)
+	(wire
+		(pts
+			(xy 160.02 76.2) (xy 162.56 76.2)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "9d950039-0646-4c25-b117-9dd674b70a7a")
+	)
+	(wire
+		(pts
+			(xy 137.16 152.4) (xy 142.24 152.4)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "a526c1b1-bbcf-4877-a115-fada5e49700e")
+	)
+	(wire
+		(pts
+			(xy 116.84 50.8) (xy 113.03 50.8)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "a860313e-e771-48c1-a7b6-ea6012d77a49")
+	)
+	(wire
+		(pts
+			(xy 60.96 119.38) (xy 60.96 114.3)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "a9bcf88a-0813-40bd-9ca3-f0f008ed7aa2")
+	)
+	(wire
+		(pts
+			(xy 160.02 139.7) (xy 160.02 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "ac11eab0-9099-4938-919c-13a5208e3199")
+	)
+	(wire
+		(pts
+			(xy 160.02 88.9) (xy 162.56 88.9)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "b033ec47-f8e7-4985-a3b6-f6cecc1fcace")
+	)
+	(wire
+		(pts
+			(xy 160.02 106.68) (xy 167.64 106.68)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "b5343750-4370-495a-88a7-68e505d3fa2f")
+	)
+	(wire
+		(pts
+			(xy 99.06 119.38) (xy 99.06 114.3)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "b7942366-4c86-46b6-9f0f-8a0f13bcfbfd")
+	)
+	(wire
+		(pts
+			(xy 152.4 124.46) (xy 177.8 124.46)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "be4bc6f9-835f-4545-812c-3528e5492d38")
+	)
+	(wire
+		(pts
+			(xy 218.44 119.38) (xy 223.52 119.38)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "bf9defaf-0463-4c4c-8c31-2ea5ffe02679")
+	)
+	(wire
+		(pts
+			(xy 256.54 86.36) (xy 243.84 86.36)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "c1d8de91-b569-4676-8f0e-8d7ed2aff7e5")
+	)
+	(wire
+		(pts
+			(xy 256.54 160.02) (xy 261.62 160.02)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "c33171fd-6d56-4c14-9e7a-506be52a250c")
+	)
+	(wire
+		(pts
+			(xy 127 78.74) (xy 127 55.88)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "c3420682-2e81-4a14-93c2-e739fccb9245")
+	)
+	(wire
+		(pts
+			(xy 132.08 76.2) (xy 124.46 76.2)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "c540d2fd-b481-4e59-b966-697b877701f5")
+	)
+	(wire
+		(pts
+			(xy 152.4 109.22) (xy 152.4 106.68)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "c857c2b2-6b06-4e14-9130-082cc2b792d9")
+	)
+	(wire
+		(pts
+			(xy 160.02 109.22) (xy 160.02 106.68)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "c94e4b04-ffec-48cc-b2d5-fc0d6973f94e")
+	)
+	(wire
+		(pts
+			(xy 177.8 134.62) (xy 160.02 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "cabde4ba-434e-44b3-9f7c-37c9184ca12c")
+	)
+	(wire
+		(pts
+			(xy 68.58 134.62) (xy 83.82 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "ce97ae1a-1dee-4241-ba91-5f92913aa32d")
+	)
+	(wire
+		(pts
+			(xy 99.06 114.3) (xy 99.06 111.76)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "d1f49aee-3324-4a6d-a488-f0699ddd6ad9")
+	)
+	(wire
+		(pts
+			(xy 218.44 121.92) (xy 238.76 121.92)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "d34f1214-ef40-4f0e-9213-df276d03b114")
+	)
+	(wire
+		(pts
+			(xy 119.38 53.34) (xy 119.38 81.28)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "d447cbab-d56d-47bb-a21d-e75a7b9e4ce9")
+	)
+	(wire
+		(pts
+			(xy 68.58 127) (xy 68.58 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "d44c447b-c223-485d-8a9f-6317565dfaaf")
+	)
+	(wire
+		(pts
+			(xy 91.44 50.8) (xy 105.41 50.8)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "d663b669-9154-4e42-80c4-5fb8086845ac")
+	)
+	(wire
+		(pts
+			(xy 177.8 121.92) (xy 160.02 121.92)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "d6d5c8ab-111f-4644-a998-1dd28f127547")
+	)
+	(wire
+		(pts
+			(xy 113.03 55.88) (xy 127 55.88)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "d9985e1b-585e-4071-8b88-40e4716a6a35")
+	)
+	(wire
+		(pts
+			(xy 172.72 127) (xy 177.8 127)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "db2da22a-cb91-488b-bb42-83d11cf8f9de")
+	)
+	(wire
+		(pts
+			(xy 113.03 58.42) (xy 124.46 58.42)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "ddf2ade6-3a84-4b20-be29-bb8c3bbeb9cb")
+	)
+	(wire
+		(pts
+			(xy 83.82 127) (xy 83.82 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "e220c8d3-7719-48d1-b042-2cac2bf1b974")
+	)
+	(wire
+		(pts
+			(xy 160.02 134.62) (xy 124.46 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "e664f7dd-001c-429e-9cdf-dae5649b3c67")
+	)
+	(wire
+		(pts
+			(xy 218.44 116.84) (xy 218.44 100.33)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "e6f5febf-3a48-450f-b90b-7be1947ee313")
+	)
+	(wire
+		(pts
+			(xy 91.44 88.9) (xy 91.44 50.8)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "e7959675-3ca9-40bb-89da-b38d51e43465")
+	)
+	(wire
+		(pts
+			(xy 50.8 134.62) (xy 60.96 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "e8557dce-78e7-4238-8dd6-20bc6aaf9b07")
+	)
+	(wire
+		(pts
+			(xy 45.72 116.84) (xy 55.88 116.84)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "e87fcb27-eed8-4b22-8ac7-d09fa87a1c53")
+	)
+	(wire
+		(pts
+			(xy 127 152.4) (xy 119.38 152.4)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "e97e4c62-7e97-4d24-9bb7-cc839f1952da")
+	)
+	(wire
+		(pts
+			(xy 60.96 134.62) (xy 60.96 127)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "e998dfef-f745-4f16-a518-72fcf9285e40")
+	)
+	(wire
+		(pts
+			(xy 106.68 119.38) (xy 106.68 114.3)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "ec14e049-259f-4fc6-a307-ec278258bf19")
+	)
+	(wire
+		(pts
+			(xy 114.3 114.3) (xy 106.68 114.3)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "ef8ba383-2b89-4abb-afb1-bfee0ceb4873")
+	)
+	(wire
+		(pts
+			(xy 55.88 124.46) (xy 55.88 116.84)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "f1dca018-fd6d-4025-87a1-007accf6aa4b")
+	)
+	(wire
+		(pts
+			(xy 105.41 58.42) (xy 101.6 58.42)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "f309360f-a396-4d29-8be8-9cbd364f9c7c")
+	)
+	(wire
+		(pts
+			(xy 177.8 129.54) (xy 172.72 129.54)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "f500fd84-a725-43a3-b2a2-bfd8ddc6cdb8")
+	)
+	(wire
+		(pts
+			(xy 160.02 121.92) (xy 160.02 119.38)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "f898f050-a938-44cf-8bce-eead6ada7271")
+	)
+	(wire
+		(pts
+			(xy 106.68 134.62) (xy 99.06 134.62)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "f8dce507-4ff6-445b-8387-d430cb99fddd")
+	)
+	(wire
+		(pts
+			(xy 170.18 99.06) (xy 170.18 116.84)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "fafa3d5f-0650-43ca-9741-1c687eff27a7")
+	)
+	(wire
+		(pts
+			(xy 113.03 53.34) (xy 119.38 53.34)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "fd7cd32b-bc85-4967-9e7f-0d3e6a626828")
+	)
+	(wire
+		(pts
+			(xy 167.64 106.68) (xy 167.64 109.22)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "febd34b2-01ed-421f-9068-b1034d3c3332")
+	)
+	(global_label "DIR"
+		(shape bidirectional)
+		(at 165.1 134.62 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.2446 1.2446)
+			)
+			(justify left)
+		)
+		(uuid "07d952e9-8eb6-46fb-b7c2-422610ab8d91")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 172.1961 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "ST1"
+		(shape bidirectional)
+		(at 228.6 124.46 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.2446 1.2446)
+			)
+			(justify left)
+		)
+		(uuid "72b9e95f-d1ab-4a34-b4dc-7585c55cfea7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 235.9331 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "ST3"
+		(shape bidirectional)
+		(at 228.6 127 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.2446 1.2446)
+			)
+			(justify left)
+		)
+		(uuid "73077f72-7dc8-40d5-9277-8a363f09eba7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 235.9331 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "STEP"
+		(shape bidirectional)
+		(at 165.1 132.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.2446 1.2446)
+			)
+			(justify left)
+		)
+		(uuid "73360fee-b6bb-4f59-a83b-787a881218cd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 173.6185 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "DISABLE"
+		(shape bidirectional)
+		(at 134.62 99.06 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.2446 1.2446)
+			)
+			(justify left)
+		)
+		(uuid "94d2556b-5120-417e-9c10-090a0d7a0f5a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 146.1018 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "ST4"
+		(shape bidirectional)
+		(at 228.6 129.54 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.2446 1.2446)
+			)
+			(justify left)
+		)
+		(uuid "a627a742-1a54-486c-8aae-dc7540775e8d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 235.9331 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "DCC_SIG"
+		(shape bidirectional)
+		(at 88.9 96.52 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.2446 1.2446)
+			)
+			(justify left)
+		)
+		(uuid "af77d113-6ae7-4d36-82af-dd0c28902dd2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 100.6189 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "ST2"
+		(shape bidirectional)
+		(at 228.6 121.92 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.2446 1.2446)
+			)
+			(justify left)
+		)
+		(uuid "caeefc70-f29e-4450-bd17-d8560e939647")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 235.9331 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:GND")
+		(at 160.02 149.86 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "063b86ba-7d9d-41bd-b77d-e6358bf5f99f")
+		(property "Reference" "#GND4"
+			(at 160.02 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 162.56 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "52b8c20e-538f-4af4-9345-58d9eb13460f")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#GND4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:PROG_JMP")
+		(at 167.64 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "067110eb-e8e1-4fd0-86fb-dd2d608a5e41")
+		(property "Reference" "JP1"
+			(at 167.64 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PROG_JMP"
+			(at 167.64 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:PROG_127"
+			(at 167.64 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 167.64 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "GND"
+			(uuid "9887ed77-2203-439d-a966-3ecd0ee48c45")
+		)
+		(pin "PRG"
+			(uuid "6ad0a1eb-cdc0-4c3d-b441-d2c27110a317")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "JP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:RCL_R-EU_R0805")
+		(at 132.08 152.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "12b55c21-b97b-4ea6-8af3-b00cf7eb979b")
+		(property "Reference" "R1"
+			(at 134.62 154.7114 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "1K"
+			(at 129.54 150.622 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:RCL_R0805"
+			(at 132.08 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 132.08 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SPICEPREFIX" "R"
+			(at 132.08 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "8825e894-81ba-4721-b1bf-a3f2b4f3c5a7")
+		)
+		(pin "1"
+			(uuid "913e099c-3fc3-41eb-945c-97c59f965f36")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:V+")
+		(at 254 160.02 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "186ae62d-ed4c-49ea-9e8d-5fae9f0aecef")
+		(property "Reference" "#SUPPLY3"
+			(at 254 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "V+"
+			(at 252.73 161.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 254 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 254 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5c16a045-2fb2-468e-a8b6-8752164fd452")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#SUPPLY3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:GND")
+		(at 101.6 60.96 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1aeb197d-9d67-413a-9300-f3dca42f36fa")
+		(property "Reference" "#GND2"
+			(at 101.6 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 104.14 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 101.6 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 101.6 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e2de631c-8eef-4bad-813b-187f09cff61d")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#GND2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:GND")
+		(at 162.56 93.98 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1b7f8652-41d1-4b3b-957f-2b67eec5c3ca")
+		(property "Reference" "#GND1"
+			(at 162.56 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 165.1 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 162.56 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 162.56 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f99099c2-5d66-4268-a396-79b05c1a9452")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#GND1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:LED-STEP2")
+		(at 266.7 160.02 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "22f31991-ec88-40e0-84cb-51364ebad222")
+		(property "Reference" "X3"
+			(at 266.7 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED-STEP2"
+			(at 266.7 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:LED-STEP2"
+			(at 266.7 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 266.7 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 266.7 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "GND"
+			(uuid "52367294-8472-45f6-a759-63dc14967161")
+		)
+		(pin "V2"
+			(uuid "d3b7c52f-10c5-4b71-ac45-50027f8f183e")
+		)
+		(pin "L-"
+			(uuid "1b005c28-99e4-4fe9-a8b2-8f0f6233f331")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "X3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:+5V")
+		(at 160.02 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "42de0852-0163-49c8-ab8a-6bb722859d68")
+		(property "Reference" "#P+4"
+			(at 160.02 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 154.94 104.14 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a5328626-0d67-448f-83d4-3ef3eefebe84")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#P+4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:+5V")
+		(at 223.52 132.08 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4528ab9d-c289-4985-8305-9d31f199c741")
+		(property "Reference" "#P+6"
+			(at 223.52 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 223.52 132.08 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 223.52 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 223.52 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 223.52 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "35ebba52-c59d-4739-b850-099be47f2dc4")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#P+6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:BSS123")
+		(at 134.62 162.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "45fe063f-8035-4aea-bbcf-a3721840329a")
+		(property "Reference" "Q1"
+			(at 137.16 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "BS170"
+			(at 137.16 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:SOT23"
+			(at 134.62 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 134.62 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "POPULARITY" "21"
+			(at 137.16 168.148 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2fb97c9b-30f7-4fc5-9d3d-ee19a5ea618c")
+		)
+		(pin "2"
+			(uuid "6942a499-80a2-4ae4-bbd2-efb40c32411e")
+		)
+		(pin "3"
+			(uuid "4db13f0b-2ec5-42e7-b7c1-275f33f30e4d")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:C-EUC0805")
+		(at 106.68 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "46e3e3c0-a44b-4bf0-ac68-409c3df8e340")
+		(property "Reference" "C4"
+			(at 106.299 120.396 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "100nF"
+			(at 108.839 133.096 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:C0805"
+			(at 106.68 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 106.68 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "66f0f465-c406-46f4-8acb-34aff4d7cbb9")
+		)
+		(pin "2"
+			(uuid "46943e53-8af3-4547-b9cc-29f7fd800992")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:GND")
+		(at 226.06 119.38 90)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4846e7bb-13e8-43e3-8a7b-21fa229557ce")
+		(property "Reference" "#GND11"
+			(at 226.06 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 228.6 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 226.06 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 226.06 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "90f220ae-4824-40d3-a4a8-9fbdf12c85d1")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#GND11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:TINA-ISP")
+		(at 109.22 54.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4cb2273a-1913-4199-b11d-1497b92c5f24")
+		(property "Reference" "X4"
+			(at 109.22 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TINA-ISP"
+			(at 109.22 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:TINA-ISP"
+			(at 109.22 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 109.22 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "8"
+			(uuid "c873875d-2510-48f0-bf89-6892a1ec1de7")
+		)
+		(pin "1"
+			(uuid "d6d38eff-efdf-41c0-aa61-09a78c5ba331")
+		)
+		(pin "2"
+			(uuid "d80269bf-85fd-419d-a1e0-dd79b7043bbe")
+		)
+		(pin "7"
+			(uuid "7aa63aaf-15b2-4b02-80d1-e1fb50b790de")
+		)
+		(pin "5"
+			(uuid "7f4eba40-3ba8-41b3-8da5-94ce70d95618")
+		)
+		(pin "3"
+			(uuid "5e6bb1ae-07ec-4fdf-a23f-87b88a66bd7b")
+		)
+		(pin "4"
+			(uuid "4f988755-7396-4bdc-b674-2445f552c83a")
+		)
+		(pin "6"
+			(uuid "3e0471b6-5474-416a-bee5-928cbe01250e")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "X4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:SOLDERJUMPERNO")
+		(at 152.4 114.3 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "501b3aef-ced4-4d8e-abea-bd54977aa9a3")
+		(property "Reference" "MS3"
+			(at 148.59 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "SOLDERJUMPERNO"
+			(at 147.32 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:SJ_2S-NO"
+			(at 152.4 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0e917e6d-5187-4f48-91f5-9571d9c85eb2")
+		)
+		(pin "2"
+			(uuid "3c2b5244-e9e9-4a70-bd8f-46ecd907beae")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "MS3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:V+")
+		(at 218.44 97.79 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5957af96-e132-4ef0-bfd7-ffaa38db7f5a")
+		(property "Reference" "#SUPPLY2"
+			(at 218.44 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "V+"
+			(at 219.71 99.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 218.44 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 218.44 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 218.44 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "60a98e50-382e-4fb4-ada8-2a2d1176d700")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#SUPPLY2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:REG1117")
+		(at 83.82 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5d31c03c-489a-4ec1-84c9-c304241ee5aa")
+		(property "Reference" "IC3"
+			(at 76.2 108.585 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "REG1117"
+			(at 78.74 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:SOT223"
+			(at 83.82 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 83.82 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "REG1117"
+			(at 83.82 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "OC_FARNELL" "1097566"
+			(at 83.82 123.444 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "OC_NEWARK" "14P6981"
+			(at 83.82 124.968 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "POPULARITY" "49"
+			(at 83.82 126.492 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "ec43346d-cdca-4ce7-bacb-05560fee852c")
+		)
+		(pin "1"
+			(uuid "b48946b8-15c0-4252-9f64-6b755be5fedc")
+		)
+		(pin "3"
+			(uuid "f99e3f8b-8eac-42e4-9445-450d13e43051")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "IC3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:MINI-STEPPERV1")
+		(at 261.62 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5f7de703-f1a9-4c84-be3f-1a95416e8522")
+		(property "Reference" "X1"
+			(at 261.62 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MINI-STEPPERV1"
+			(at 261.62 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:STEP4P"
+			(at 261.62 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 261.62 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1B"
+			(uuid "2535ae03-2c97-4cb1-a6fc-b3392acafecc")
+		)
+		(pin "1A"
+			(uuid "93746a0e-211d-4d6d-b9eb-19c4734c8ba1")
+		)
+		(pin "2B"
+			(uuid "bb7d6a17-6e8c-4500-bd3d-7d03db793178")
+		)
+		(pin "2A"
+			(uuid "7c0829cc-5f3e-44a7-babe-399403c22213")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "X1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:SOLDERJUMPERNO")
+		(at 167.64 114.3 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "642af56e-9c14-4a1a-91f2-30876a38b0f1")
+		(property "Reference" "MS1"
+			(at 163.83 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "SOLDERJUMPERNO"
+			(at 162.56 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:SJ_2S-NO"
+			(at 167.64 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 167.64 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "92a0d274-5afa-4617-b04a-027d205dfb61")
+		)
+		(pin "2"
+			(uuid "f49680e7-f89c-4a0f-bec9-fd0f04c4dafb")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "MS1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:GND")
+		(at 134.62 172.72 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "651889e6-dae8-4664-a889-9004d4c2aea1")
+		(property "Reference" "#GND3"
+			(at 134.62 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 137.16 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 134.62 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 134.62 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "55e9df8c-ed8a-4fd5-8bdb-5c26eecfbc5e")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#GND3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:SMD5")
+		(at 27.94 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6be3515a-77a7-4016-8300-52e48aadd307")
+		(property "Reference" "TRACK2"
+			(at 26.797 122.6058 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "SMD5"
+			(at 26.797 127.762 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:SMD2,54-5,08"
+			(at 27.94 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 27.94 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 27.94 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "POPULARITY" "21"
+			(at 27.94 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "43b465fd-5a7a-4d8e-95c6-373b2bc9299e")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "TRACK2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:RCL_R-EU_M0805")
+		(at 50.8 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7370cd6f-e0f9-402d-a764-103dabe5c677")
+		(property "Reference" "R9"
+			(at 53.34 98.8314 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "22K"
+			(at 48.26 94.742 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:RCL_M0805"
+			(at 50.8 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SPICEPREFIX" "R"
+			(at 50.8 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "c500c450-e3a2-4e68-9c12-fff3f5c90349")
+		)
+		(pin "1"
+			(uuid "a82fdb96-a762-4203-ab70-6457b70f7077")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:C-EUC0805")
+		(at 99.06 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "78f13a9c-66e8-4e35-b255-2ba1fb15fedc")
+		(property "Reference" "C3"
+			(at 98.679 120.396 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "100nF"
+			(at 101.219 133.096 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:C0805"
+			(at 99.06 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "30c6fc4b-101e-4c59-a64d-91112ce39925")
+		)
+		(pin "1"
+			(uuid "d1921bee-ba92-49bc-9158-915f4be27925")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:SMD5")
+		(at 27.94 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7d614e2d-30c6-46fd-bafa-1093a7a47eb7")
+		(property "Reference" "TRACK1"
+			(at 26.797 114.9858 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "SMD5"
+			(at 26.797 120.142 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:SMD2,54-5,08"
+			(at 27.94 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 27.94 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 27.94 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "POPULARITY" "21"
+			(at 27.94 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "63bef149-ac88-4d7f-a663-c12200dd2073")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "TRACK1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:CPOL-EUCT7343")
+		(at 68.58 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7e58f519-8ea3-45ab-a47b-f8efb48d4d3b")
+		(property "Reference" "C2"
+			(at 69.723 121.4374 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "47µF/25V"
+			(at 71.9074 134.112 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:CT7343"
+			(at 68.58 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 68.58 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 68.58 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "POPULARITY" "1"
+			(at 69.723 131.0894 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SPICEPREFIX" "C"
+			(at 69.723 132.6134 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "+"
+			(uuid "20333c4c-b134-4c2a-b4eb-cd6379bd1197")
+		)
+		(pin "-"
+			(uuid "5ec3a086-2d89-40d3-81e1-69ecb71fb242")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:DB?GS107")
+		(at 50.8 124.46 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7fcc95c8-c41d-4536-9420-eabeda515f25")
+		(property "Reference" "B2"
+			(at 46.99 129.54 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "DB107S"
+			(at 53.34 137.16 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:DBS"
+			(at 50.8 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "POPULARITY" "0"
+			(at 55.88 132.588 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "+"
+			(uuid "698ccfa5-d5b7-4239-b3aa-493a6d1f52c7")
+		)
+		(pin "AC2"
+			(uuid "46966f2a-9544-4ef2-bafa-34afe67992a0")
+		)
+		(pin "AC1"
+			(uuid "4dcc08a6-e7ef-4307-80d8-f4cb7cf83d3a")
+		)
+		(pin "-"
+			(uuid "2fd87ff7-429c-4de2-a83e-75709edc9c3f")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "B2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:WEICHEN")
+		(at 170.18 190.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "82e593dc-8e75-4226-9db5-43b48268bb3a")
+		(property "Reference" "U$1"
+			(at 170.18 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "WEICHEN"
+			(at 170.18 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:C-WEICHE"
+			(at 170.18 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 170.18 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "U$1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:+5V")
+		(at 162.56 68.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8ab2f011-b1bc-4a0a-9a95-2d20ab7ca762")
+		(property "Reference" "#P+1"
+			(at 162.56 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 157.48 68.58 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 162.56 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 162.56 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b2df4a02-b03e-4f72-a608-c19774ef9046")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#P+1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:BOARD_A4988")
+		(at 198.12 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9576943a-8b3c-41af-b3de-13bb5cbb5304")
+		(property "Reference" "IC2"
+			(at 182.88 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 2.54 2.159)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "BOARD_A4988"
+			(at 198.12 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:BOARD_A4988"
+			(at 198.12 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 198.12 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 198.12 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "DIR"
+			(uuid "91fc123e-394a-4058-9a62-7fa0f94ec8d6")
+		)
+		(pin "M2A"
+			(uuid "a014d767-41ea-4f28-9585-1ee27a67e75f")
+		)
+		(pin "MS3"
+			(uuid "f6467a6b-ebaf-443b-83f8-2d7e5f8f5188")
+		)
+		(pin "+5V"
+			(uuid "49fa4430-ae4d-426e-afb5-fa7a72f7c87b")
+		)
+		(pin "ENABLE"
+			(uuid "9c6b0df8-b912-4871-aa14-1db61e3e17b6")
+		)
+		(pin "GND"
+			(uuid "a64c7adc-0082-4199-9d55-49c1e9b96603")
+		)
+		(pin "GNDMOT"
+			(uuid "b5501498-ef7e-4c43-ba59-4d48e9cc0304")
+		)
+		(pin "M1A"
+			(uuid "409845cc-c951-4c01-86d6-a6faf42d9ec1")
+		)
+		(pin "M1B"
+			(uuid "4305c83c-febc-473a-848a-bb41bf6c400e")
+		)
+		(pin "M2AB"
+			(uuid "3a45b267-0bdf-4483-9289-b28ca9596dd5")
+		)
+		(pin "MS1"
+			(uuid "4dc50d99-92a7-4f23-86b9-8137dcb3965a")
+		)
+		(pin "MS2"
+			(uuid "b98941ef-f675-4ca2-9a35-412641712cc7")
+		)
+		(pin "SLEEP"
+			(uuid "eeaed119-506a-47a5-9a69-194144a63a36")
+		)
+		(pin "RESET"
+			(uuid "12d895f0-0bb4-4301-bb1a-f427b18d9b56")
+		)
+		(pin "VMOT"
+			(uuid "f2730823-8b6b-4f10-a2c8-0044558234b8")
+		)
+		(pin "STEP"
+			(uuid "049e7035-77dc-4f89-8af8-3e781332b20a")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "IC2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:GND")
+		(at 99.06 137.16 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b39932ab-8da9-4a03-926d-a24a67b444cf")
+		(property "Reference" "#GND43"
+			(at 99.06 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 101.6 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 99.06 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3d72cd1e-9021-4113-b58e-40443f099a59")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#GND43")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:GND")
+		(at 218.44 139.7 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b3f9ec31-42e1-44bc-bfad-8b85b99b04cc")
+		(property "Reference" "#GND8"
+			(at 218.44 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 220.98 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 218.44 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 218.44 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 218.44 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a8b8b99f-e7c2-4826-b40f-d8e78b9315e0")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#GND8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:GND")
+		(at 254 154.94 270)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bc801203-5c18-4747-b3bf-6094abff81b9")
+		(property "Reference" "#GND5"
+			(at 254 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 251.46 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 254 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 254 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b111ced4-af18-408b-9eba-f2969eeda597")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#GND5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:+5V")
+		(at 99.06 109.22 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c8727bca-a584-476f-aa3a-946288e6974b")
+		(property "Reference" "#P+22"
+			(at 99.06 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 104.14 109.22 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 99.06 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8f72502e-cf9d-4855-9644-a5a81b20708d")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#P+22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:SOLDERJUMPERNO")
+		(at 160.02 114.3 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d95785fc-6737-42fd-a8c9-0ff9da0f82d9")
+		(property "Reference" "MS2"
+			(at 156.21 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "SOLDERJUMPERNO"
+			(at 154.94 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:SJ_2S-NO"
+			(at 160.02 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "924720b3-f708-48c0-8be6-c0edff5dac09")
+		)
+		(pin "2"
+			(uuid "03a5d9d7-5156-42d8-bd7c-fdb1bd664d6c")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "MS2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:CPOL-EUB/3528-21R")
+		(at 114.3 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d987f068-e02d-44af-9e46-1da6c08ef792")
+		(property "Reference" "C5"
+			(at 113.8174 120.142 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "10µF/16V"
+			(at 116.3574 136.017 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:B_3528-21R"
+			(at 114.3 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 114.3 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "POPULARITY" "1"
+			(at 115.443 131.0894 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SPICEPREFIX" "C"
+			(at 115.443 132.6134 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "+"
+			(uuid "54e99f49-5cba-426b-a0f7-068e0e1b2f98")
+		)
+		(pin "-"
+			(uuid "c70d50cc-5132-4878-bedd-095dfd6d4942")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:+5V")
+		(at 116.84 45.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "da752429-f959-4748-a4d4-7e410f0451e8")
+		(property "Reference" "#P+2"
+			(at 116.84 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 111.76 45.72 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 116.84 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b3fb5c3-e92b-4a4f-9607-8c1041443deb")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#P+2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:V+")
+		(at 50.8 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e7662a44-4cea-4f5c-9384-a8d92710a355")
+		(property "Reference" "#SUPPLY1"
+			(at 50.8 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "V+"
+			(at 49.53 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a3782a9c-f403-489c-baf1-914ac2e2d0c9")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "#SUPPLY1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:C-EUC0805")
+		(at 60.96 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e9d75072-2580-4bed-8b77-92a14090e666")
+		(property "Reference" "C1"
+			(at 60.579 120.396 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "100nF"
+			(at 60.579 133.096 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:C0805"
+			(at 60.96 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 60.96 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "16e4af09-98e3-45e3-a627-111ce471ffa0")
+		)
+		(pin "2"
+			(uuid "ffbd3287-a561-4c8e-ba41-f94cfaaffd30")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ATTiny_Mini_Stepper_Ver100-eagle-import:ATTINY45TINY85-20-SMT")
+		(at 144.78 83.82 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ea1ec839-db90-4943-b2bd-2ebea83a50b0")
+		(property "Reference" "IC1"
+			(at 157.48 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "Tiny85-20-SMT"
+			(at 157.48 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.778 1.5113)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "ATTiny_Mini_Stepper_Ver100:SO08-EIAJ"
+			(at 144.78 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 144.78 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "IC-09092"
+			(at 144.78 97.028 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "99615a04-f8bd-414a-bf00-afd09a889232")
+		)
+		(pin "3"
+			(uuid "93853d08-15f0-488f-9340-eff362ae99fd")
+		)
+		(pin "1"
+			(uuid "eb9eb9da-2c83-4d3b-9d3e-b51be9fc8289")
+		)
+		(pin "2"
+			(uuid "52895120-b8b6-49ef-9f7f-73d39e44562f")
+		)
+		(pin "6"
+			(uuid "f4a1151d-b85b-4cc3-843e-4ad01c5c1248")
+		)
+		(pin "7"
+			(uuid "c98dc935-f6a4-4771-b55a-3efd57838e98")
+		)
+		(pin "5"
+			(uuid "92fe31e7-3a0f-43e2-9375-5457f3498a72")
+		)
+		(pin "8"
+			(uuid "3478772f-4d07-46cf-8a9a-4cd422a18615")
+		)
+		(instances
+			(project "ATTiny_Mini_Stepper_Ver100"
+				(path "/c4c6bffb-32f0-4af2-b617-84ab57242d99"
+					(reference "IC1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+	(embedded_files
+		(file
+			(name "rca_default.kicad_wks")
+			(type worksheet)
+			(data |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
+				KcNPpbRbt7JrlUqOih0+H+nvRCDPBOQwcic=|
+			)
+			(checksum "CCED24FCC3F3536F1CFF5930E4334B01")
+		)
+	)
+)

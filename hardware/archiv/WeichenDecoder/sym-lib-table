@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "ATTiny_Mini_Stepper_Ver100-eagle-import") (type "KiCad") (uri "${KIPRJMOD}/ATTiny_Mini_Stepper_Ver100-eagle-import.kicad_sym") (options "") (descr ""))
+)
