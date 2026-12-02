@@ -271,7 +271,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "v1.0"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -519,7 +519,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "RCA_Projektvorlage.kicad_pro",
+    "filename": "SlowThrowDecoder_CTrack.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -687,18 +687,18 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "RCA_Projektvorlage.kicad_sch",
-        "name": "Stammblatt",
+        "filename": "SlowThrowDecoder_CTrack.kicad_sch",
+        "name": "SlowThrowDecoder_CTrack",
         "uuid": "639cc71a-bc77-4099-b259-ce8e013ba53c"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#LOGO1,PCB1,#PWR1",
     "variants": []
   },
   "sheets": [
     [
       "639cc71a-bc77-4099-b259-ce8e013ba53c",
-      "Stammblatt"
+      "SlowThrowDecoder_CTrack"
     ]
   ],
   "text_variables": {
