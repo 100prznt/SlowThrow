@@ -18,6 +18,12 @@
 - Kopplung: Federdraht zwischen Schlitten und Stellschwelle – gleicht Toleranzen aus und drückt die Zunge an die Backenschiene
 - Endlagen: mechanisch; die Firmware fährt bei jedem Stellvorgang den vollen Weg
 
+### Mini-Linear-Stepper
+
+![CAD-Modell des Mini-Linear-Steppers](cad/MicroStepper.png)
+
+CAD-Daten: [`cad/MicroStepper.step`](cad/MicroStepper.step)
+
 ## Wichtige Maße
 
 | Parameter | Wert |
