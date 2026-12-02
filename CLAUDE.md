@@ -4,7 +4,8 @@
 
 - Alle Dokumentation ist auf Deutsch. Sachlich, knapp, keine Annahmen als Fakten.
 - Unbekannte Werte als `_offen_` kennzeichnen, nichts erfinden.
-- Markdown-Dateien haben CRLF-Zeilenenden – beim Bearbeiten beibehalten (Git-Bash-`sed -i` wandelt in LF um).
+- Zeilenenden regelt `.gitattributes`: im Repository LF, Markdown im Arbeitsverzeichnis CRLF. Beim Bearbeiten unter Windows CRLF beibehalten (Git-Bash-`sed -i` wandelt in LF um).
+- Leerzeilen ohne Leerzeichen, vor Überschriften immer eine Leerzeile.
 - Im Haupt-README den Mikrocontroller nur „ATtiny“ nennen (ATtiny85 vs. ATtiny1614 noch offen).
 - Danksagung/Herkunft: „Dominik & Hardi“, ATTiny Mini Stepper (Platine 552), MobaLedLib.
 
