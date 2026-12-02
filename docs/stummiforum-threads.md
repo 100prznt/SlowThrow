@@ -27,13 +27,13 @@ Beide Threads sind noch aktiv, die Entwicklung steht aber seit 2021 weitgehend s
 
 **Folgerung:** Motoren vor dem Einbau einzeln prüfen, Ersatz einplanen, Anschlussdrähte in der Motoraufnahme zugentlasten.
 
-### 2. Die Endlagen sind ungelöst
+### 2. Endlagen ungelöst
 
 Der Motor fährt nach dem mechanischen Anschlag weiter und bleibt manchmal hängen; zusätzlich wurden die Mikroschritt-Jumper vom Treiber nicht sauber gelesen (Siki, 12/2024).
 
 **Folgerung:** Endlagenerkennung vorsehen – Hall-Sensor am Schlitten, DIAG-Ausgang des Treibers oder beim TMC2209 die Lasterkennung StallGuard. Das spricht für den ATtiny1614 mit mehr freien Pins.
 
-### 3. Vref ist heikel
+### 3. Vref-Einstellung
 
 - Üblich sind 220–260 mV, je nach Charge der Motoren.
 - Bei einem Nachbauer fuhr der Motor nur in eine Richtung; erst mit 285 mV lief er zuverlässig.
@@ -55,7 +55,7 @@ Der Motor fährt nach dem mechanischen Anschlag weiter und bleibt manchmal häng
 - Ein Nachbauer brauchte für den Märklin-Magnetantrieb 18 V statt 15 V Gleisspannung. Der NCP1117 (bis 20 V) hat hier mehr Reserve als der AMS1117 (bis 15 V).
 - Am DCC-Eingang (22 kΩ an PB2) reichen laut Hardi die internen Schutzdioden.
 
-### 6. PROG-Pins lösen versehentlich aus
+### 6. Empfindliche PROG-Pins
 
 Schon eine Berührung mit dem Finger kann den Programmiermodus auslösen; als Abhilfe wurde Tesafilm über den Pins genannt.
 
