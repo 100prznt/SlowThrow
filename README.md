@@ -80,7 +80,7 @@ CAD-Daten: [`mechanics/cad/TemplateFreeSpace_CTrack_24611.step`](mechanics/cad/T
 
 ## Danksagung
 
-Der Decoder basiert auf dem **ATTiny Mini Stepper** (Platine 552) von Hardi Stengelin und Dominik aus dem Projekt [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu). Vielen Dank für die Veröffentlichung von Schaltplan, Layout und Firmware.
+Der Decoder basiert auf dem **ATTiny Mini Stepper** (Platine 552) von Dominik und Hardi Stengelin aus dem Projekt [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu). Vielen Dank für die Veröffentlichung von Schaltplan, Layout und Firmware.
 
 Über die beiden Stummiforum-Threads (siehe [Links](#links)) bin ich 2024 auf das Projekt aufmerksam geworden. Eine Auswertung der Threads mit den Erkenntnissen für SlowThrow steht in [`docs/stummiforum-threads.md`](docs/stummiforum-threads.md).
 

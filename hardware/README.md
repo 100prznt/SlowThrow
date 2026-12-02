@@ -43,5 +43,5 @@ Jede Decoder-Variante ist ein eigenes KiCad-Projekt. Die gemeinsamen Bibliotheke
 
 ## Lizenz
 
-[GNU LGPL 2.1](../LICENSE) – abgeleitet vom ATTiny Mini Stepper (Platine 552) aus der [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu), © 2021 Hardi Stengelin.
+[GNU LGPL 2.1](../LICENSE) – abgeleitet vom ATTiny Mini Stepper (Platine 552) aus der [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu), © 2021 Dominik und Hardi Stengelin.
 
