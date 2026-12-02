@@ -2,7 +2,7 @@
  
 Abgeschlossene Prototypen und ältere Entwicklungsstände. Die Projekte hier werden nicht mehr weiterentwickelt und dienen nur noch als Referenz. Aktuelle Decoder liegen direkt unter [`hardware/`](../).
  
-**Zählweise der Prototypen:** Die Revisionsbuchstaben schließen an Hardis Original an. Seine Platine 552 gilt als **Rev A**, der erste eigene Prototyp als zweite Ausführung davon als **Rev B**. Die Versionsnummer v2.1 wurde für den Prototyp frei vergeben. Die eigenen SlowThrow-Decoder beginnen unabhängig davon bei v1.0 (siehe [Versionierung](../README.md#versionierung)).
+**Zählweise der Prototypen:** Die Revisionsbuchstaben schließen an Hardis Original an. Seine Platine 552 gilt als **Rev A**, der erste eigene Prototyp als zweite Ausführung davon als **Rev B**. Die Versionsnummer v2.1 wurde für den Prototyp frei vergeben. Die eigenen SlowThrow-Decoder beginnen unabhängig davon bei v1.0.
  
 ## Übersicht
  

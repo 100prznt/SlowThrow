@@ -29,19 +29,6 @@ hardware/
  
 Jede Decoder-Variante ist ein eigenes KiCad-Projekt. Die gemeinsamen Bibliotheken in `libs/` werden in den projektspezifischen Symbol- und Footprint-Tabellen relativ zum Projektordner eingebunden: `${KIPRJMOD}/../libs/…`
  
-## Versionierung
- 
-Die Decoder werden mit **Hauptversion.Unterversion** gezählt und beginnen bei **v1.0**.
- 
-| Änderung | Zählt hoch | Beispiele |
-|---|---|---|
-| **Klein** – gleiche Funktion, Footprints aktiver Bauteile unverändert | Unterversion (v1.0 → v1.1) | Bauteile verschoben, Bauteil mit identischem Footprint getauscht, passive oder mechanische Bauteile mit gleicher Funktion ersetzt |
-| **Groß** – neue Funktion oder neuer Footprint eines aktiven Bauteils | Hauptversion (v1.x → v2.0) | Treiber-IC fest verbaut statt Steckmodul, anderer Mikrocontroller oder Spannungsregler mit anderem Gehäuse, zusätzliche Funktionen |
- 
-Die Version steht im Schriftfeld von Schaltplan und Platine, im Bestückungsdruck und in der Revisionstabelle der jeweiligen README.
- 
-Die Prototypen im [`archiv/`](archiv/) folgen noch einer eigenen Zählweise (siehe dort).
- 
 ## Neue Variante anlegen
  
 1. Ordner `SlowThrowDecoder_<Variante>/` anlegen

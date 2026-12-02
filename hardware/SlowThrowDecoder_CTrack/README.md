@@ -23,8 +23,6 @@ Basiert auf dem ATTiny Mini Stepper (Platine 552) aus dem Projekt [MobaLedLib](h
  
 ## Versionen
  
-Zählweise siehe [`hardware/README.md`](../README.md#versionierung).
- 
 | Version | Datum | Änderungen |
 |---|---|---|
 | v1.0 | _in Entwicklung_ | Erste eigene Version, Weiterentwicklung des Prototyps [WeichenDecoder Rev B v2.1](../archiv/) |
