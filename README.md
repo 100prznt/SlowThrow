@@ -28,17 +28,33 @@ SlowThrow ersetzt den Magnetantrieb einer C-Gleis-Weiche durch einen Mini-Linear
  
 ```mermaid
 flowchart TD
-    GLEIS["Gleis<br/>(DCC)"] --> GR[Brücken-<br/>gleichrichter]
-    GR -->|V+| REG[5-V-Regler<br/>NCP1117]
-    GR -->|V+ Motor| DRV
+    GLEIS["Gleis<br/>(DCC)"]
+ 
+    subgraph PCB["SlowThrow-Decoder"]
+        GR[Brücken-<br/>gleichrichter]
+        REG[5-V-Regler<br/>NCP1117]
+        MCU[ATtiny85<br/>NmraDcc]
+        DRV[Treibermodul<br/>A4988 / TMC2208]
+        Q1[MOSFET<br/>2N7002K]
+    end
+ 
+    LED[Weichenlaterne /<br/>Status-LED]
+    MOT[Linear-<br/>Stepper]
+    WEICHE[C-Gleis-<br/>Weiche]
+ 
+    GLEIS --> GR
     GLEIS -->|DCC-Signal| MCU
-    REG -->|5 V| MCU[ATtiny85<br/>NmraDcc]
+    GR -->|V+| REG
+    GR -->|V+ Motor| DRV
+    REG -->|5 V| MCU
     REG -->|5 V Logik| DRV
-    MCU -->|Step / Dir / Enable| DRV[Treibermodul<br/>A4988 / TMC2208]
-    MCU -->|LED| Q1[MOSFET<br/>2N7002K]
-    Q1 --> LED[Weichenlaterne /<br/>Status-LED]
-    DRV --> MOT[Linear-<br/>Stepper]
-    MOT -->|Federdraht| WEICHE[C-Gleis-<br/>Weiche]
+    MCU -->|Step / Dir / Enable| DRV
+    MCU -->|LED| Q1
+    Q1 --> LED
+    DRV --> MOT
+    MOT -->|Federdraht| WEICHE
+ 
+    style PCB fill:none,stroke-dasharray: 6 4
 ```
  
 ## Danksagung
