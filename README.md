@@ -8,7 +8,7 @@ Langsam stellender Weichenantrieb mit Schrittmotor und DCC-Zubehördecoder für 
  
 SlowThrow ersetzt den Magnetantrieb einer C-Gleis-Weiche durch einen Mini-Linear-Schrittmotor, der die Weichenzungen langsam und vorbildgerecht umstellt. Jede Weiche bekommt einen eigenen kleinen Decoder, der direkt aus dem Gleis versorgt wird und auf normale DCC-Weichenbefehle reagiert.
  
-> **Status:** In Arbeit – für erste Tests kommt das Schaltungsdesign von Dominik & Hardi zum Einsatz (Rev B v2.1 mit Layout-Anpassung [Prototyp im Archiv](hardware/archiv/)), dazu eigene 3D-gedruckte Motoraufnahmen. Parallel dazu läuft die Entwicklung einer [neuen Decoderplatine](hardware/SlowThrowDecoder_CTrack/).
+> **Status:** In Arbeit – für erste Tests kommt das Schaltungsdesign von Dominik & Hardi zum Einsatz (Rev B v2.1 mit Layout-Anpassung, siehe [Prototyp im Archiv](hardware/archiv/)), dazu eigene 3D-gedruckte Motoraufnahmen. Parallel dazu läuft die Entwicklung einer [neuen Decoderplatine](hardware/SlowThrowDecoder_CTrack/).
  
 ## Funktionen
  
