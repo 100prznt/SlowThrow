@@ -191,7 +191,7 @@ Die Treiber-Einstellungen könnten zusammen mit den übrigen Decoder-Einstellung
 |---|---|
 | Motorstrom Fahrt / Stillstand | IHOLD_IRUN |
 | Mikroschritt | CHOPCONF.MRES |
-| Chopper (StealthChop / SpreadCycle) | GCONF.en_spreadcycle |
+| Chopper (StealthChop / SpreadCycle) | GCONF.en_SpreadCycle |
 | StallGuard-Schwelle und Geschwindigkeitsgrenze | SGTHRS, TCOOLTHRS |
 | Stellzeit, Hub (Schritte) | keins – nur Firmware |
 
