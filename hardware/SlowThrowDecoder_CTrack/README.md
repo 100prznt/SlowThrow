@@ -17,7 +17,7 @@ Basiert auf dem ATTiny Mini Stepper (Platine 552) aus dem Projekt [MobaLedLib](h
 | DCC-Eingang | Über 22-kΩ-Vorwiderstand direkt auf den ATtiny (ohne Optokoppler) |
 | Mikrocontroller | ATtiny (ATtiny85 oder ATtiny1614, siehe Entwicklungsnotizen), interner Oszillator |
 | Schrittmotor-Treiber | TMC2226 im HTSSOP-28 (siehe Entwicklungsnotizen) |
-| Mikroschritt | Pins MS1/MS2 (1/8, 1/16, 1/32, 1/64) oder UART, _offen_ |
+| Mikroschritt | per UART vom ATtiny (Register CHOPCONF.MRES), keine Jumper |
 | LED-Ausgang | N-MOSFET, für Weichenlaterne oder Status-LED |
 | Programmierung | ISP-Stecker, PROG-Jumper zum Anlernen der DCC-Adresse |
 
@@ -63,7 +63,7 @@ Rastermaß bei beiden 1,27 mm, gut von Hand lötbar.
 #### Offene Punkte
 
 - [ ] NmraDcc-Unterstützung für den ATtiny1614 unter megaTinyCore prüfen (DCC-Eingang, Interrupt-Zuordnung)
-- [ ] Pinbelegung festlegen (DCC, STEP, DIR, ENABLE, LED, PROG, Endlagensensor, Rückmeldung)
+- [ ] Pinbelegung festlegen (DCC, STEP, DIR, ENABLE, UART zum TMC2226, DIAG, LED, PROG, Endlagensensor, Rückmeldung)
 - [ ] Firmware von Hardis ATTiny_Mini_Stepper auf megaTinyCore portieren
 - [ ] Bezugsquelle festlegen – Reichelt führt den ATtiny1614 nicht (DigiKey, Mouser, RS, LCSC)
 - [ ] UPDI-Anschluss auf der Platine vorsehen (GND, VCC, UPDI)
@@ -74,7 +74,7 @@ Hintergrund zu diesen Punkten: [Auswertung der Stummiforum-Threads](../../docs/s
 
 ### Schrittmotor-Treiber: TMC2226 statt Steckmodul
 
-Für v1.0 sitzt der Treiber fest auf der Platine statt als Steckmodul. Verglichen wurden zwei ICs im HTSSOP-28-Gehäuse, die Wahl fällt auf den **TMC2226**.
+Für v1.0 sitzt der Treiber fest auf der Platine statt als Steckmodul. Verglichen wurden zwei ICs im HTSSOP-28-Gehäuse, entschieden ist der **TMC2226**, angebunden per UART an den ATtiny.
 
 Datenblätter: [`TMC2226_datasheet_rev1.10.pdf`](../../docs/datenblaetter/TMC2226_datasheet_rev1.10.pdf), [`DRV8434A_datasheet_SLOSE48_2020-12.pdf`](../../docs/datenblaetter/DRV8434A_datasheet_SLOSE48_2020-12.pdf)
 
@@ -174,6 +174,35 @@ Standalone (ohne UART, IRUN = 31): I_RMS = 0,325 V / (R_sense + 0,02 Ω) / √2 
 - Bei sehr kleinen Geschwindigkeiten (laut Datenblatt für viele Motoren deutlich unter einer Umdrehung pro Sekunde) ist die Messung instabil. Bei 1280 Vollschritten in 3 s sind es ca. 430 Vollschritte/s; die Schrittzahl pro Umdrehung des Motors ist _offen_.
 - Die Schwelle muss am realen Antrieb eingestellt werden: Motor mit normaler Geschwindigkeit fahren, SG_RESULT beobachten, Last bis zum Blockieren erhöhen, mit der Hälfte des kleinsten Werts als SGTHRS starten.
 
+#### Konfiguration per UART
+
+Der TMC2226 wird vollständig vom ATtiny per UART konfiguriert. Jumper für Mikroschritt und das Poti für Vref entfallen.
+
+- MS1/MS2 fest auf GND: UART-Adresse 0. Die Pins wählen dann keinen Mikroschritt mehr, sobald `GCONF.mstep_reg_select = 1` gesetzt ist.
+- `GCONF.pdn_disable = 1` setzen, damit PDN_UART nur noch als UART arbeitet.
+- Bis die Konfiguration geschrieben ist, läuft der Treiber mit den Pin-Einstellungen und vollem Strom (IRUN = 31). ENN deshalb per Pull-up high halten und erst nach erfolgreicher Konfiguration freigeben.
+- Die Register lassen sich zurücklesen, damit kann die Firmware prüfen, ob der Treiber antwortet und die Werte übernommen hat.
+
+#### Parametrierung über CVs (Idee)
+
+Die Treiber-Einstellungen könnten zusammen mit den übrigen Decoder-Einstellungen als CVs im EEPROM des ATtiny liegen und beim Start per UART zum TMC2226 übertragen werden. Kandidaten:
+
+| Einstellung | Register TMC2226 |
+|---|---|
+| Motorstrom Fahrt / Stillstand | IHOLD_IRUN |
+| Mikroschritt | CHOPCONF.MRES |
+| Chopper (StealthChop / SpreadCycle) | GCONF.en_spreadcycle |
+| StallGuard-Schwelle und Geschwindigkeitsgrenze | SGTHRS, TCOOLTHRS |
+| Stellzeit, Hub (Schritte) | keins – nur Firmware |
+
+CV-Nummern und Wertebereiche sind _offen_.
+
+Zu klären:
+
+- **Programmiergleis:** Die Zentrale erwartet als Bestätigung einen Stromimpuls (ACK). NmraDcc ruft dafür `notifyCVAck()` auf; der Impuls könnte erzeugt werden, indem der Motor kurz bestromt wird. Ob das zuverlässig reicht, ist _offen_.
+- **Programmieren auf dem Hauptgleis (POM)** für Zubehördecoder: Unterstützung durch DCC-EX und iTrain prüfen.
+- Das bisherige Anlernen der Adresse per PROG-Jumper kann zusätzlich erhalten bleiben.
+
 #### Löten
 
 Das Exposed Pad muss mit GND verlötet sein. Mit dem Lötkolben geht das nur über eine große Durchkontaktierung unter dem Pad, durch die von der Rückseite Lot eingebracht wird. Sonst Heißluft oder Reflow-Platte.
@@ -182,7 +211,9 @@ Das Exposed Pad muss mit GND verlötet sein. Mit dem Lötkolben geht das nur üb
 
 - [ ] Nennstrom und Schritte pro Umdrehung des Motors ermitteln, danach R_sense festlegen
 - [ ] Überspannungsschutz am Gleiseingang: TVS-Diode so wählen, dass die Klemmspannung unter 32 V bleibt, dazu ausreichend Kapazität hinter dem Gleichrichter
-- [ ] Standalone-Betrieb oder UART festlegen (UART nötig für StallGuard)
+- [x] Standalone-Betrieb oder UART: UART
+- [ ] CV-Belegung für Decoder- und Treiber-Einstellungen festlegen
+- [ ] ACK auf dem Programmiergleis testen
 - [ ] StallGuard mit dem Mini-Linear-Stepper testen
 - [ ] Footprint mit Durchkontaktierung unter dem Exposed Pad für Handlötung vorsehen
 - [ ] Preis und Verfügbarkeit prüfen
