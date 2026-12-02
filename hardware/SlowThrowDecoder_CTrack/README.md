@@ -1,4 +1,8 @@
-# SlowThrow Decoder für C-Gleis Weichen
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/logo/slowthrow-logo-dark.svg">
+  <img src="../../docs/logo/slowthrow-logo.svg" alt="SlowThrow" height="64">
+</picture>
+# Decoder für C-Gleis Weichen
  
 DCC-Schrittmotor-Decoder für Märklin-C-Gleis-Standardweichen. Ein Decoder pro Weiche, Versorgung direkt aus dem Gleis.
  
