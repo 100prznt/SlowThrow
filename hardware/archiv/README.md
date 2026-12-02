@@ -1,41 +1,42 @@
 # Archiv
-
+ 
 Abgeschlossene Prototypen und ältere Entwicklungsstände. Die Projekte hier werden nicht mehr weiterentwickelt und dienen nur noch als Referenz. Aktuelle Decoder liegen direkt unter [`hardware/`](../).
-
+ 
+**Zählweise der Prototypen:** Die Revisionsbuchstaben schließen an Hardis Original an. Seine Platine 552 gilt als **Rev A**, der erste eigene Prototyp als zweite Ausführung davon als **Rev B**. Die Versionsnummer v2.1 wurde für den Prototyp frei vergeben. Die eigenen SlowThrow-Decoder beginnen unabhängig davon bei v1.0 (siehe [Versionierung](../README.md#versionierung)).
+ 
 ## Übersicht
-
+ 
 | Ordner | Beschreibung | Rev | Datum |
 |---|---|---|---|
 | [`WeichenDecoder`](WeichenDecoder/) | Erster Prototyp, Layout-Anpassung des ATTiny Mini Stepper | B v2.1 | 2026-12-01 |
-
+ 
 ---
-
+ 
 ## WeichenDecoder – erster Prototyp
-
-Erster eigener Prototyp des Weichendecoders. Er basiert direkt auf dem Eagle-Projekt **ATTiny Mini Stepper** (Platine 552, Ver. 1.0) von Dominik und Hardi aus der [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu/tree/master/Platinen/552_MiniStepper). Das Eagle-Projekt wurde in KiCad importiert; die Schaltung blieb nahezu unverändert, angepasst wurde im Wesentlichen das Layout.
-
+ 
+Erster eigener Prototyp des Weichendecoders. Er basiert direkt auf dem Eagle-Projekt **ATTiny Mini Stepper** (Platine 552, Ver. 1.0) von Dominik und Hardi aus der [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu/tree/master/Platinen/552_MiniStepper). Das Eagle-Projekt wurde in KiCad importiert; die Schaltung blieb unverändert, angepasst wurde im Wesentlichen das Layout.
+ 
 ![Oberseite](WeichenDecoder/ATTiny_Mini_Stepper_v2.1_TOP.png)
 ![Unterseite](WeichenDecoder/ATTiny_Mini_Stepper_v2.1_BOT.png)
-
+ 
 ### Änderungen gegenüber dem Original
-
-- Platinenumriss an die Form einer C-Gleis-Weiche angepasst, Radien an den Ecken ergänzt
+ 
+- Platinenumriss an die Form einer C-Gleis-Weiche angepasst, mit Befestigungslöchern
 - Bauteile neu platziert, Anschlüsse für Gleis (`TRACK 0/B`), Motor (`2B 2A 1A 1B`) und LED (`+ −`) als SMD-Lötpads am Rand
-- Mikroschritt-Einstellung MS1–MS3 auf der Unterseite, Bestückungsdruck optimiert
-- Jumper zum Anlernen der DCC-Adresse (`Teach Adr.`) auf der Unterseite, Bestückungsdruck optimiert
-- Beschriftungsfeld für die DCC-Adresse auf der Unterseite ergänzt
-
+- Mikroschritt-Einstellung MS1–MS3 als Lötbrücken auf der Unterseite
+- Jumper zum Anlernen der DCC-Adresse (`Teach Adr.`) auf der Unterseite
+- Beschriftungsfeld für die DCC-Adresse auf der Unterseite
 ### Platinendaten
-
+ 
 | Parameter | Wert |
 |---|---|
 | Größe | 68,85 × 26,97 mm |
 | Lagen | 2 |
 | Dicke | 0,84 mm (laut Board-Setup) |
 | Erstellt mit | KiCad 10.0.5 |
-
+ 
 ### Dateien
-
+ 
 | Datei | Inhalt |
 |---|---|
 | `ATTiny_Mini_Stepper_v2.1.kicad_pro/.kicad_sch/.kicad_pcb` | KiCad-Projekt |
@@ -44,11 +45,11 @@ Erster eigener Prototyp des Weichendecoders. Er basiert direkt auf dem Eagle-Pro
 | `ATTiny_Mini_Stepper_v2.1_TOP.png` / `_BOT.png` | 3D-Ansicht Ober- und Unterseite |
 | `Gerber/` | Fertigungsdaten (Gerber, Bohrdaten, Job-Datei, ZIP für den Fertiger) |
 | `ATTiny_Mini_Stepper_Ver100.kicad_pro` | Projektdatei aus dem Eagle-Import (Altlast) |
-
+ 
 ### Stückliste laut Schaltplan und tatsächliche Bestückung
-
+ 
 Der Schaltplan enthält noch die Bauteilwerte aus Hardis Original. Für die Bestückung der Prototypen wurden einige Bauteile durch Typen mit mehr Spannungsreserve oder bessere Verfügbarkeit ersetzt.
-
+ 
 | Bauteil | Laut Schaltplan | Gehäuse | Bestückt |
 |---|---|---|---|
 | IC1 | ATtiny85-20 | SO-8 EIAJ (208 mil) | Microchip ATTINY85-20SU |
@@ -61,9 +62,10 @@ Der Schaltplan enthält noch die Bauteilwerte aus Hardis Original. Für die Best
 | C5 | 10 µF / 16 V | 3528 (Bauform B) | AVX TAJ 10 µF / 16 V, Bauform A (3216) |
 | R1 | 1 kΩ | 0805 | |
 | R9 | 22 kΩ | 0805 (Eagle-Footprint `M0805`, MELF-Pads) | Chip-Widerstand 0805 passt |
-
+ 
 Gründe für die Abweichungen: siehe [`SlowThrowDecoder_CTrack/README.md`](../SlowThrowDecoder_CTrack/README.md#hinweise-zur-bauteilwahl).
-
+ 
 ### Lizenz
-
+ 
 [GNU LGPL 2.1](../../LICENSE) – abgeleitet vom ATTiny Mini Stepper (Platine 552) aus der [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu), © 2021 Dominik und Hardi Stengelin.
+ 
