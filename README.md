@@ -1,5 +1,9 @@
-# SlowThrow
- 
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/slowthrow-logo-dark.svg">
+    <img src="docs/logo/slowthrow-logo.svg" alt="SlowThrow" height="64">
+  </picture>
+</h1>
 Langsam stellender Weichenantrieb mit Schrittmotor und DCC-Zubehördecoder für Märklin C-Gleis (H0).
  
 SlowThrow ersetzt den Magnetantrieb einer C-Gleis-Weiche durch einen Mini-Linear-Schrittmotor, der die Weichenzungen langsam und vorbildgerecht umstellt. Jede Weiche bekommt einen eigenen kleinen Decoder, der direkt aus dem Gleis versorgt wird und auf normale DCC-Weichenbefehle reagiert.
