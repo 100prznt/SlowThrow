@@ -200,7 +200,12 @@ CV-Nummern und Wertebereiche sind _offen_.
 Zu klären:
 
 - **Programmiergleis:** Die Zentrale erwartet als Bestätigung einen Stromimpuls (ACK). NmraDcc ruft dafür `notifyCVAck()` auf; der Impuls könnte erzeugt werden, indem der Motor kurz bestromt wird. Ob das zuverlässig reicht, ist _offen_.
-- **Programmieren auf dem Hauptgleis (POM):** DCC-EX (CommandStation-EX, master, Stand 12/2026) kann POM nur für Lokdecoder: `<w CAB CV WERT>` schreibt ein Byte, `<b CAB CV BIT WERT>` ein Bit. Echte POM-Befehle für Zubehördecoder sendet DCC-EX nicht; Lesen per `<r CAB CV>` geht nur mit RailCom. NmraDcc bietet dafür einen Umweg: Mit `initAccessoryDecoder(…, OpsModeAddressBaseCV)` nimmt der Zubehördecoder Lok-POM-Befehle an eine Ersatz-Lokadresse an, die in zwei CVs steht (z. B. CV 33/34). Damit funktioniert `<w CAB CV WERT>` mit dieser Adresse. Sie darf keiner echten Lok gehören. Nur Schreiben, kein Lesen. Unterstützung durch iTrain ist _offen_.
+- **Programmieren auf dem Hauptgleis (POM)** – Stand 12/2026, aus Doku und Quellcode, nicht getestet:
+  - **DCC-EX, Release (`master`) und offizielle Doku:** POM nur für Lokdecoder (`<w CAB CV WERT>`, `<b CAB CV BIT WERT>`).
+  - **DCC-EX, Entwicklungszweig (`devel`) ab 5.9.3:** zusätzlich `<w A ADRESSE CV WERT>` (Basic Accessory) und `<w E ADRESSE CV WERT>` (Extended Accessory), lineare Adresse 1–2044, nur Byte schreiben, kein Lesen. Der Zweig unterstützt seit 5.9.0 keine AVR-Boards (Arduino Mega) mehr.
+  - **NmraDcc:** wertet Zubehör-POM aus (Byte und Bit schreiben, kein Lesen), aber nur mit Decoder-Adressierung (`1AAA0000`) oder im Extended-Format. Das von `<w A …>` gesendete Format mit Ausgangsadresse (`1AAA1AA0`) wird laut Quellcode verworfen; `<w E …>` passt.
+  - **JMRI:** erzeugt die Zubehör-POM-Pakete selbst und schickt sie über `<M …>` (Rohpaket) an DCC-EX – funktioniert damit auch mit dem DCC-EX-Release. Mit Adressierungsart „decoder“ entsteht das Format, das NmraDcc annimmt.
+  - **Ausweichlösung:** NmraDcc nimmt mit `initAccessoryDecoder(…, OpsModeAddressBaseCV)` Lok-POM-Befehle an eine Ersatz-Lokadresse an, die in zwei CVs steht (z. B. CV 33/34). Diese Adresse darf keiner echten Lok gehören.
 - Das bisherige Anlernen der Adresse per PROG-Jumper kann zusätzlich erhalten bleiben.
 
 #### Löten
@@ -214,7 +219,7 @@ Das Exposed Pad muss mit GND verlötet sein. Mit dem Lötkolben geht das nur üb
 - [x] Standalone-Betrieb oder UART: UART
 - [ ] CV-Belegung für Decoder- und Treiber-Einstellungen festlegen
 - [ ] ACK auf dem Programmiergleis testen
-- [ ] POM über Ersatz-Lokadresse (NmraDcc `OpsModeAddressBaseCV`) mit DCC-EX testen
+- [ ] Zubehör-POM mit JMRI über DCC-EX testen, als Ausweichlösung Ersatz-Lokadresse (NmraDcc `OpsModeAddressBaseCV`)
 - [ ] StallGuard mit dem Mini-Linear-Stepper testen
 - [ ] Footprint mit Durchkontaktierung unter dem Exposed Pad für Handlötung vorsehen
 - [ ] Preis und Verfügbarkeit prüfen
