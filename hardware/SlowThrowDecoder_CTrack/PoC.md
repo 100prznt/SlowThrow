@@ -92,7 +92,7 @@ Keine Bauteile, aber beim ersten Programmieren einzustellen:
 | BOD | **4,2 V**, Enabled/Enabled | Fuse BODCFG = `0xE5`; 20 MHz sind nur bei 4,5–5,5 V zulässig |
 | Save EEPROM | EEPROM retained | Fuse SYSCFG0 |
 
-BOD und EEPROM-Einstellung schreibt megaTinyCore nur bei „Bootloader brennen“. Deshalb einmal vor dem ersten Upload ausführen. Details in den [Firmware-Notizen](../../firmware/entwicklungsnotizen.md#fuses).
+BOD und EEPROM-Einstellung schreibt megaTinyCore nur bei „Bootloader brennen“. Deshalb einmal vor dem ersten Upload ausführen. Details in den [Firmware-Notizen](../../firmware/development-notes.md#fuses).
 
 ### DCC-Eingang mit wählbarem Widerstand
 

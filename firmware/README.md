@@ -4,7 +4,7 @@ ATtiny85-Firmware für den SlowThrow-Decoder: DCC-Zubehördecoder mit Step/Dir-A
 
 Abgeleitet von [ATTiny_Mini_Stepper](https://github.com/Hardi-St/MobaLedLib_Docu/tree/master/Quelldateien/ATTiny_Mini_Stepper) von Hardi Stengelin (MobaLedLib), Lizenz **GNU LGPL 2.1**.
 
-Notizen für die künftige Firmware v1.0 mit ATtiny1614 (Fuses, Core-Einstellungen, Timing): [entwicklungsnotizen.md](entwicklungsnotizen.md).
+Notizen für die künftige Firmware v1.0 mit ATtiny1614 (Fuses, Core-Einstellungen, Timing): [development-notes.md](development-notes.md).
 
 ## Voraussetzungen
 

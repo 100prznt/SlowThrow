@@ -26,7 +26,7 @@ Board-Paket [megaTinyCore](https://github.com/SpenceKonde/megaTinyCore), Board �
 | BODCFG (fuse1) | `0xE5` | LVL = 4,2 V (BODLEVEL7), ACTIVE = an, SLEEP = an, Abtastung 1 kHz | nur „Bootloader brennen“ |
 | SYSCFG0 (fuse5) | EESAVE = 1, RSTPINCFG = UPDI | EEPROM bleibt beim Löschen erhalten | „Bootloader brennen“; laut `platform.txt` beim Upload mit avrdude ebenfalls, mit SerialUPDI nicht |
 
-Herkunft der Werte: Fuse-Beschreibung im [Datenblatt](../docs/datenblaetter/ATtiny1614-16-17_datasheet_DS40002204A.pdf) (Kap. 6.10) und `boards.txt`/`platform.txt` von megaTinyCore (Git `0f883ad`). Der BODCFG-Wert setzt sich aus den Menüeinträgen zusammen (`bodlevbits` 111, `bodmodebits` 00101).
+Herkunft der Werte: Fuse-Beschreibung im [Datenblatt](../docs/datasheets/ATtiny1614-16-17_datasheet_DS40002204A.pdf) (Kap. 6.10) und `boards.txt`/`platform.txt` von megaTinyCore (Git `0f883ad`). Der BODCFG-Wert setzt sich aus den Menüeinträgen zusammen (`bodlevbits` 111, `bodmodebits` 00101).
 
 **Reihenfolge bei einem neuen Chip:**
 
@@ -44,9 +44,33 @@ Ausführlich mit Zahlen: [Laufzeit des DCC-Interrupts](../hardware/SlowThrowDeco
 - Kommt eine Flanke, während der DCC-Interrupt läuft, geht sie verloren (megaTinyCore löscht die Port-Flags am Ende).
 - **Kein SoftwareSerial während DCC-Empfang.** Es sperrt die Interrupts für ein ganzes Byte (≈ 87 µs bei 115200 Bd).
 - Eigene Interrupt-Routinen (z. B. für STEP-Erzeugung) kurz halten.
-- EEPROM-Schreibzugriffe: ob und wie lange sie Interrupts blockieren, ist _offen_. Bei NmraDcc nur nach CV-Änderung, nicht im Fahrbetrieb.
+- EEPROM-Schreibzugriffe sperren die Interrupts nur kurz, halten aber `loop()` auf, siehe [EEPROM](#eeprom).
 - Laufzeit am PoC messen: Testpin-Makros `SET_TP3`/`CLR_TP3` in NmraDcc auf einen freien Pin legen und mit dem Oszilloskop prüfen.
 - Idee: `attachInterrupt` Mode „Port A only“ spart den Verteiler für Port B, Auswirkung auf die Laufzeit _offen_.
+
+## EEPROM
+
+Frage: Blockiert das Schreiben ins EEPROM die Interrupts und damit den DCC-Empfang?
+
+**Datenblatt** (Kap. 9.3.2.4, Tab. 36-38):
+
+- Beim EEPROM läuft die CPU während Schreiben und Löschen weiter (Befehle WP, ER, ERWP). Beim Flash und beim Löschen des ganzen EEPROM (EEER) hält die CPU an.
+- Ein Erase-Write (ERWP) dauert typisch 4 ms. Geschrieben werden nur die Bytes, die im Page-Buffer geändert wurden.
+- Lebensdauer: 100.000 Schreib-/Löschzyklen.
+
+**megaTinyCore** (`EEPROM.h`, Git `0f883ad`):
+
+- `EEPROM.write()` wartet zuerst mit **freigegebenen** Interrupts, bis der vorherige Schreibvorgang fertig ist. Dann sperrt es die Interrupts für wenige Takte, schreibt das Byte in den Page-Buffer und startet ERWP.
+- Jedes Byte ist ein eigener ERWP-Vorgang. Ab dem zweiten Byte in Folge wartet `write()` also jeweils etwa 4 ms.
+- `EEPROM.update()` und `put()` schreiben nur geänderte Bytes.
+
+**Folgen für die Firmware:**
+
+- Der DCC-Interrupt läuft weiter, der Empfang ist nicht gefährdet.
+- `loop()` und damit `Dcc.process()` stehen bei mehreren Bytes in Folge je etwa 4 ms. NmraDcc hält nur ein empfangenes Paket vor, dabei können Pakete verloren gehen. Unkritisch, weil die Zentrale Befehle wiederholt, aber nicht während einer Fahrt des Motors schreiben, wenn die Schritte aus `loop()` erzeugt werden.
+- Kein EEPROM-Schreiben in Interrupt-Routinen. Laut Kommentar in megaTinyCore kann sonst die CPU angehalten werden.
+- Zustände wie die LED-Stellung nicht bei jedem Umschalten schreiben, sondern nur bei Änderung (`update()`) und wenn möglich verzögert. Bei 100.000 Zyklen reichen sonst z. B. 50 Schaltvorgänge pro Tag knapp 5,5 Jahre.
+- Nach dem Einschalten lehnt der NVM-Controller Schreibzugriffe kurz ab. Mit UPDI als Reset-Pin-Funktion ist diese Sperrzeit laut Datenblatt (Kap. 9.3.2.5) abgeschaltet.
 
 ## TMC2226 über UART
 
@@ -69,6 +93,6 @@ Siehe [Pinbelegung (Vorschlag)](../hardware/SlowThrowDecoder_CTrack/README.md#pi
 ## Offene Punkte
 
 - [ ] BOD-Modus festlegen (Enabled oder Sampled)
-- [ ] Prüfen, ob EEPROM-Schreibzugriffe Interrupts sperren
+- [x] Prüfen, ob EEPROM-Schreibzugriffe Interrupts sperren (siehe [EEPROM](#eeprom))
 - [ ] CV-Belegung für Adresse, Stellzeit und TMC-Register
 - [ ] Laufzeit des DCC-Interrupts am PoC messen

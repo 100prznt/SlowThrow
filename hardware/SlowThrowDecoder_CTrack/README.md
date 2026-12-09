@@ -61,7 +61,7 @@ Rastermaß bei beiden 1,27 mm, gut von Hand lötbar.
 - **20 MHz** vom internen Oszillator (OSC20M) ohne Vorteiler. Grund ist die Laufzeit des DCC-Interrupts, bei 16 MHz wird die Reserve zu klein (siehe [Laufzeit des DCC-Interrupts](#laufzeit-des-dcc-interrupts)).
 - Laut Datenblatt sind 0–20 MHz bei 4,5–5,5 V zulässig. Die Versorgung kommt mit 5 V vom Spannungsregler.
 - megaTinyCore: „Clock: 20 MHz internal“. Das Fuse OSCCFG (20 MHz) wird bei jedem Upload über UPDI mitgeschrieben (laut megaTinyCore-Doku).
-- Brown-out-Erkennung auf **4,2 V** (BODLEVEL7 laut Fuse-Tabelle im Datenblatt), da 20 MHz unter 4,5 V nicht spezifiziert sind. Das Fuse BODCFG schreibt megaTinyCore nur bei „Bootloader brennen“ (löscht auch den Flash). Also einmalig vor dem ersten Upload ausführen. Fuse-Werte und Einstellungen in den [Firmware-Notizen](../../firmware/entwicklungsnotizen.md).
+- Brown-out-Erkennung auf **4,2 V** (BODLEVEL7 laut Fuse-Tabelle im Datenblatt), da 20 MHz unter 4,5 V nicht spezifiziert sind. Das Fuse BODCFG schreibt megaTinyCore nur bei „Bootloader brennen“ (löscht auch den Flash). Also einmalig vor dem ersten Upload ausführen. Fuse-Werte und Einstellungen in den [Firmware-Notizen](../../firmware/development-notes.md).
 
 #### Verworfene Alternativen
 
@@ -71,7 +71,7 @@ Rastermaß bei beiden 1,27 mm, gut von Hand lötbar.
 
 #### Pinbelegung (Vorschlag)
 
-Geprüft am Datenblatt [`ATtiny1614-16-17_datasheet_DS40002204A.pdf`](../../docs/datenblaetter/ATtiny1614-16-17_datasheet_DS40002204A.pdf) (Kap. 4.1 Pinout, Tab. 5-1 I/O-Multiplexing).
+Geprüft am Datenblatt [`ATtiny1614-16-17_datasheet_DS40002204A.pdf`](../../docs/datasheets/ATtiny1614-16-17_datasheet_DS40002204A.pdf) (Kap. 4.1 Pinout, Tab. 5-1 I/O-Multiplexing).
 
 | Pin (SOIC-14) | Port | Funktion | Hinweis |
 |---|---|---|---|
@@ -175,7 +175,7 @@ Hintergrund zu diesen Punkten: [Auswertung der Stummiforum-Threads](../../docs/s
 
 Für v1.0 sitzt der Treiber fest auf der Platine statt als Steckmodul. Verglichen wurden zwei ICs im HTSSOP-28-Gehäuse, entschieden ist der **TMC2226**, angebunden per UART an den ATtiny.
 
-Datenblätter: [`TMC2226_datasheet_rev1.10.pdf`](../../docs/datenblaetter/TMC2226_datasheet_rev1.10.pdf), [`DRV8434A_datasheet_SLOSE48_2020-12.pdf`](../../docs/datenblaetter/DRV8434A_datasheet_SLOSE48_2020-12.pdf)
+Datenblätter: [`TMC2226_datasheet_rev1.10.pdf`](../../docs/datasheets/TMC2226_datasheet_rev1.10.pdf), [`DRV8434A_datasheet_SLOSE48_2020-12.pdf`](../../docs/datasheets/DRV8434A_datasheet_SLOSE48_2020-12.pdf)
 
 #### Vergleich
 
