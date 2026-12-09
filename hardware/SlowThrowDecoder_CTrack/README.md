@@ -101,7 +101,7 @@ Ohne Optokoppler fließt Strom über die internen Schutzdioden des Pins. Grenzwe
 
 - USART0 liegt standardmäßig auf PB2 (TxD) / PB3 (RxD), alternativ auf PA1 / PA2 (PORTMUX, Tab. 5-1).
 - Anschluss an den TMC2226 wie in dessen Datenblatt (Abb. 4.1): TxD über 1 kΩ, RxD direkt an PDN_UART.
-- Alternative mit einem Pin: One-Wire-Halbduplex mit LBME (USARTn.CTRLA) und Open-Drain ODME (USARTn.CTRLB), Datenblatt Kap. 24.3.3. Dann braucht die Leitung einen externen Pull-up. Würde PB3 freimachen.
+- Alternative mit einem Pin: One-Wire-Halbduplex mit LBME (USARTn.CTRLA) und Open-Drain ODME (USARTn.CTRLB), Datenblatt Kap. 24.3.1 und 24.3.3.2.6. Dann braucht die Leitung einen externen Pull-up. Würde PB3 freimachen.
 
 ##### Debugging
 
