@@ -80,7 +80,7 @@ Der ATtiny1614 wird über UPDI programmiert (ein Pin plus GND und VCC). Vorhande
 - **Segger J-Link:** unterstützt keine AVR-Controller.
 - **FTDI-Adapter:** als Ausweichlösung mit SerialUPDI (TX über Schottky-Diode oder 4,7 kΩ mit RX verbinden, RX an UPDI). Latency-Timer des Treibers von 16 auf 1 ms stellen, sonst ist es langsam. Ohne UPDI-Aufgabe gut als Debug-Schnittstelle nutzbar.
 
-Auf der Testplatine einen dreipoligen UPDI-Anschluss vorsehen (GND, VCC, UPDI) und einen Debug-Anschluss für Soft-Serial an PA1/PA2 (GND, TX, RX) für den FTDI-Adapter.
+Auf der Testplatine einen dreipoligen UPDI-Anschluss vorsehen (GND, VCC, UPDI) und einen Debug-Anschluss für Soft-Serial an PA1/PA2 (GND, TX, RX) für den FTDI-Adapter. Während DCC-Tests keine Soft-Serial-Ausgaben: SoftwareSerial sperrt beim Senden die Interrupts länger als ein DCC-Halbbit (siehe [README](README.md#debugging)).
 
 ### DCC-Eingang mit wählbarem Widerstand
 

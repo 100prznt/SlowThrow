@@ -105,23 +105,51 @@ Ohne Optokoppler fließt Strom über die internen Schutzdioden des Pins. Grenzwe
 
 ##### Debugging
 
-- **Soft-Serial auf PA1/PA2** für Debug-Ausgaben im PoC.
+- **Soft-Serial auf PA1/PA2** für Debug-Ausgaben im PoC. Achtung: SoftwareSerial sperrt beim Senden die Interrupts für die Dauer eines Bytes (≈ 87 µs bei 115200 Bd, ≈ 1 ms bei 9600 Bd). Das ist länger als ein DCC-Halbbit; während Debug-Ausgaben gehen DCC-Pakete verloren. Debug-Ausgaben daher nur außerhalb von DCC-Tests oder sparsam einsetzen. Alternativen: UPDI-Debugging oder die Hardware-USART nach der TMC-Konfiguration auf PA1/PA2 umschalten (_offen_).
 - **On-Chip-Debugging über UPDI:** Der ATtiny1614 hat laut Datenblatt (Kap. 8.5.8) einen eingebauten Debugger mit zwei Hardware-Haltepunkten sowie Software-Haltepunkten. Mit dem Atmel-ICE nutzbar über Microchip Studio oder MPLAB X; in der Arduino-IDE nicht, das Debug-Protokoll ist laut megaTinyCore nicht offengelegt. Ob sich das ELF aus dem Arduino-Build in Microchip Studio debuggen lässt, ist _offen_.
 
 ##### NmraDcc auf dem ATtiny1614
 
 NmraDcc hat keinen eigenen tinyAVR-Zweig (`architectures=*`), nutzt aber nur Arduino-Standardfunktionen. Laut Quellcode (NmraDcc 2.0.x):
 
-- DCC-Interrupt über `attachInterrupt()`; megaTinyCore unterstützt das an jedem Pin, allerdings langsamer als ein direkt geschriebener Interrupt. NmraDcc wechselt bei jeder Flanke die Flankenrichtung erneut per `attachInterrupt()`.
+- DCC-Interrupt über `attachInterrupt()`; megaTinyCore unterstützt das an jedem Pin, allerdings mit einem gemeinsamen Port-Interrupt, der die Flags abfragt und dann die Funktion aufruft. NmraDcc wechselt die Flankenrichtung per `attachInterrupt()` nur beim Zustandswechsel (Präambel, Startbit). Während der Suche nach dem Startbit reagiert es auf beide Flanken, also auf jedes Halbbit.
 - EEPROM über einen eigenen Zweig für `ARDUINO_ARCH_MEGAAVR` (Plattform von megaTinyCore).
 - Pegelprüfung im Interrupt per Port-Register oder `digitalRead()`.
 
-Sollte damit laufen; offiziell getestet ist der ATtiny1614 nicht.
+###### Laufzeit des DCC-Interrupts
+
+Geprüft durch statische Analyse, nicht auf Hardware. Grundlage: NmraDcc 2.0.17 und megaTinyCore (Stand Git `0f883ad`), kompiliert mit avr-gcc 7.3 für den ATtiny1614 (millis/micros über TCD0, `attachInterrupt` an allen Pins). Ein Testsketch mit Zubehördecoder an PA7 wurde disassembliert. Der längste Pfad wurde in Takten des AVRxt-Kerns (Befehlstabelle im Datenblatt) ausgezählt.
+
+| Abschnitt | Takte (Worst Case) |
+| --- | ---: |
+| Interrupt-Annahme, Vektor, Sicherung der Register (megaTinyCore) | ≈ 52 |
+| Flag-Abfrage über die Port-Pins bis zum Aufruf (PA7 = letztes Bit) | ≈ 67 |
+| `ExternalInterruptHandler()` inkl. `micros()`, `attachInterrupt()`, Multiplikation, Paket kopieren | 534 + Wartezeit TCD-Capture |
+| Wartezeit auf TCD0-Capture in `micros()` (Synchronisation, 3–10 Abfragen angenommen) | 12–54 |
+| Register zurückholen, `reti` | ≈ 48 |
+| **Summe** | **≈ 715–755** |
+
+| Takt | Dauer DCC-Interrupt | kürzestes Halbbit (52 µs) | Reserve |
+| --- | ---: | ---: | ---: |
+| 20 MHz | ≈ 36–38 µs | 1040 Takte | ≈ 14 µs |
+| 16 MHz | ≈ 45–47 µs | 832 Takte | ≈ 5 µs |
+
+Bewertung:
+
+- Maßgeblich ist das kürzeste Halbbit, weil NmraDcc bei der Startbit-Suche auf jede Flanke reagiert. Kommt die nächste Flanke, während der Interrupt noch läuft, geht sie verloren: megaTinyCore löscht am Ende die zu Beginn gelesenen Flags.
+- Bei **20 MHz** reicht es mit etwa 14 µs Reserve. Davon gehen andere Interrupts ab: der millis-Überlauf von TCD0 mit ≈ 70 Takten (3,5 µs) sowie die USART-Interrupts der TMC-Kommunikation. Bei 16 MHz bleiben nur etwa 5 µs, das ist zu knapp. → **Mit 20 MHz betreiben** (interner Oszillator, bei 5 V zulässig).
+- Die Analyse nimmt über alle Verzweigungen den längsten Weg, auch wenn dieser im Programm nie vorkommt. Der echte Worst Case ist also eher kürzer.
+- Die Wartezeit auf die TCD-Synchronisation nennt das Datenblatt nicht als Zahl; die 3–10 Abfragen sind eine Annahme.
+- Abschnitte mit gesperrten Interrupts im eigenen Code (z. B. SoftwareSerial, siehe Debugging) kommen zur Latenz hinzu und müssen deutlich unter ≈ 10 µs bleiben.
+- Die Zeitmessung über `micros()` hat bei 20 MHz eine Auflösung von 1,6 µs. Die Latenz bis zum Zeitstempel schwankt um wenige µs. Gegenüber den Grenzen in NmraDcc (Halbbit 35–82 µs, Vollbit „1“ 82–146 µs) ist das unkritisch.
+
+Ergebnis: Auf dem Papier funktioniert es bei 20 MHz. Ein Nachweis ist das nicht. Am PoC prüfen: Laufzeit über einen Testpin (`SET_TP3`/`CLR_TP3` in NmraDcc) mit dem Oszilloskop messen und Paketverluste zählen.
 
 #### Offene Punkte
 
 - [x] NmraDcc-Unterstützung für den ATtiny1614 im Quellcode prüfen (siehe oben)
-- [ ] NmraDcc auf dem ATtiny1614 am PoC testen
+- [x] Laufzeit des DCC-Interrupts statisch abschätzen (siehe oben)
+- [ ] NmraDcc auf dem ATtiny1614 am PoC testen, Interrupt-Laufzeit mit dem Oszilloskop messen
 - [ ] Pinbelegung am PoC prüfen (Vorschlag siehe oben)
 - [x] Verträglichkeit des DCC-Eingangs über 22 kΩ im Datenblatt prüfen (innerhalb ±1 mA, siehe oben)
 - [ ] DCC-Eingang am PoC mit 22 kΩ und 47 kΩ testen
