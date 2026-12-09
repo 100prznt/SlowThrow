@@ -72,7 +72,7 @@ Geprüft am Datenblatt [`ATtiny1614-16-17_datasheet_DS40002204A.pdf`](../../docs
 | 2 | PA4 | ENN zum TMC2226 | externer Pull-up 10 kΩ: Endstufe aus, bis die Firmware den Treiber konfiguriert hat |
 | 3 | PA5 | DIAG vom TMC2226 | Eingang, high bei Stall oder Treiberfehler |
 | 4 | PA6 | PROG-Taster | gegen GND, interner Pull-up, wird abgefragt (kein Interrupt) |
-| 5 | PA7 | DCC-Eingang | über 22 kΩ vom Gleis, synchroner Pin |
+| 5 | PA7 | DCC-Eingang | über 22 kΩ oder 47 kΩ vom Gleis (auf der PoC-Platine per Jumper wählbar), synchroner Pin |
 | 6 | PB3 | UART RX ← PDN_UART | USART0 RxD, Standardposition |
 | 7 | PB2 | UART TX → PDN_UART | USART0 TxD, Standardposition, über 1 kΩ |
 | 8 | PB1 | DIR | |
@@ -95,7 +95,7 @@ Ohne Optokoppler fließt Strom über die internen Schutzdioden des Pins. Grenzwe
 
 - Injektionsstrom je Pin: ±1 mA bei 4,9 V < VDD ≤ 5,5 V, ±15 mA bei VDD ≤ 4,9 V; Summe aller Pins ±45 mA.
 - Bei 20 V Gleisspannung und 22 kΩ: (20 V − 0,7 V − 5,6 V) / 22 kΩ ≈ 0,6 mA. Bei 24 V ≈ 0,8 mA. Innerhalb der Grenze, aber mit wenig Reserve.
-- Mit 47 kΩ halbiert sich der Strom. Eingangspegel: high ab 0,7 × VDD (3,5 V), Leckstrom < 0,05 µA – auch mit 47 kΩ unkritisch. Am PoC beide Werte testen.
+- Mit 47 kΩ halbiert sich der Strom. Eingangspegel: high ab 0,7 × VDD (3,5 V), Leckstrom < 0,05 µA – auch mit 47 kΩ unkritisch. Am PoC beide Werte testen; die Testplatine hat dafür einen Jumper (siehe [`PoC.md`](PoC.md)).
 
 ##### UART
 
