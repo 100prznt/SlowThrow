@@ -8,16 +8,16 @@ Abgeschlossene Prototypen und ältere Entwicklungsstände. Die Projekte hier wer
 
 | Ordner | Beschreibung | Rev | Datum |
 |---|---|---|---|
-| [`WeichenDecoder`](WeichenDecoder/) | Erster Prototyp, Layout-Anpassung des ATTiny Mini Stepper | B v2.1 | 2026-12-01 |
+| [`TurnoutDecoder`](TurnoutDecoder/) | Erster Prototyp, Layout-Anpassung des ATTiny Mini Stepper | B v2.1 | 2026-12-01 |
 
 ---
 
-## WeichenDecoder – erster Prototyp
+## TurnoutDecoder – erster Prototyp
 
 Erster eigener Prototyp des Weichendecoders. Er basiert direkt auf dem Eagle-Projekt **ATTiny Mini Stepper** (Platine 552, Ver. 1.0) von Dominik und Hardi aus der [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu/tree/master/Platinen/552_MiniStepper). Das Eagle-Projekt wurde in KiCad importiert; die Schaltung blieb unverändert, angepasst wurde im Wesentlichen das Layout.
 
-![Oberseite](WeichenDecoder/ATTiny_Mini_Stepper_v2.1_TOP.png)
-![Unterseite](WeichenDecoder/ATTiny_Mini_Stepper_v2.1_BOT.png)
+![Oberseite](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_TOP.png)
+![Unterseite](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_BOT.png)
 
 ### Änderungen gegenüber dem Original
 

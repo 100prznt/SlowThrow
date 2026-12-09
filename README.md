@@ -8,7 +8,7 @@ Langsam stellender Weichenantrieb mit Schrittmotor und DCC-Zubehördecoder für 
 
 SlowThrow ersetzt den Magnetantrieb einer C-Gleis-Weiche durch einen Mini-Linear-Schrittmotor, der die Weichenzungen langsam und vorbildgerecht umstellt. Jede Weiche bekommt einen eigenen kleinen Decoder, der direkt aus dem Gleis versorgt wird und auf normale DCC-Weichenbefehle reagiert.
 
-> **Status:** In Arbeit – für erste Tests kommt das Schaltungsdesign von Dominik & Hardi zum Einsatz (Rev B v2.1 mit Layout-Anpassung, siehe [Prototyp im Archiv](hardware/archiv/)), dazu eigene 3D-gedruckte Motoraufnahmen. Parallel dazu läuft die Entwicklung einer [neuen Decoderplatine](hardware/SlowThrowDecoder_CTrack/).
+> **Status:** In Arbeit – für erste Tests kommt das Schaltungsdesign von Dominik & Hardi zum Einsatz (Rev B v2.1 mit Layout-Anpassung, siehe [Prototyp im Archiv](hardware/archive/)), dazu eigene 3D-gedruckte Motoraufnahmen. Parallel dazu läuft die Entwicklung einer [neuen Decoderplatine](hardware/SlowThrowDecoder_CTrack/).
 
 ## Funktionen
 
@@ -26,7 +26,7 @@ SlowThrow ersetzt den Magnetantrieb einer C-Gleis-Weiche durch einen Mini-Linear
 |---|---|
 | [`mechanics/`](mechanics/) | 3D-Druck-Aufnahme für den Schrittmotor zum Einbau in C-Gleis-Weichen |
 | [`hardware/`](hardware/) | KiCad-Projekte der Decoder-Platinen und gemeinsame Bibliotheken |
-| [`hardware/archiv/`](hardware/archiv/) | Abgeschlossene Prototypen, u. a. der erste WeichenDecoder |
+| [`hardware/archive/`](hardware/archive/) | Abgeschlossene Prototypen, u. a. der erste Prototyp TurnoutDecoder |
 | [`firmware/`](firmware/) | ATtiny-Firmware (Arduino / NmraDcc) |
 | [`docs/`](docs/) | Dokumentation, Inbetriebnahme, Bilder |
 
@@ -75,7 +75,7 @@ CAD-Daten: [`mechanics/cad/TemplateFreeSpace_CTrack_24611.step`](mechanics/cad/T
 
 | Stand | Beschreibung |
 |---|---|
-| [WeichenDecoder (Rev B v2.1)](hardware/archiv/) | Erster Prototyp: Hardis Eagle-Projekt in KiCad importiert, Schaltung unverändert, Layout an die Form der C-Gleis-Weiche angepasst |
+| [TurnoutDecoder (Rev B v2.1)](hardware/archive/) | Erster Prototyp: Hardis Eagle-Projekt in KiCad importiert, Schaltung unverändert, Layout an die Form der C-Gleis-Weiche angepasst |
 | [SlowThrowDecoder_CTrack](hardware/SlowThrowDecoder_CTrack/) | Weiterentwicklung als eigener SlowThrow-Decoder |
 
 ## Danksagung

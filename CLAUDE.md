@@ -13,7 +13,7 @@
 ## Struktur
 
 - `hardware/SlowThrowDecoder_<Variante>/` – aktuelle Decoder, je ein KiCad-Projekt (KiCad 10).
-- `hardware/archiv/` – abgeschlossene Prototypen, nur Referenz. Die Namensschemata (z. B. `<Projekt>_Gerber/`) gelten nur außerhalb des Archivs.
+- `hardware/archive/` – abgeschlossene Prototypen, nur Referenz. Die Namensschemata (z. B. `<Projekt>_Gerber/`) gelten nur außerhalb des Archivs.
 - `hardware/libs/` – gemeinsame Bibliotheken, eingebunden über `${KIPRJMOD}/../libs/…`.
 - Allgemeine Bauteile kommen aus [Rca.KiCadLibs](https://github.com/100prznt/Rca.KiCadLibs) über die Pfadvariable `${RCA_LIB}`. Keine absoluten Pfade in Bibliothekstabellen.
 - `firmware/development-notes.md` – Notizen für die spätere Firmware (Core-Einstellungen, Fuses, Timing). Software-relevante Erkenntnisse dort ergänzen.
@@ -27,7 +27,7 @@ Nur hier festgehalten – bewusst **nicht** in den READMEs beschreiben.
 - **Unterversion** (v1.0 → v1.1): gleiche Funktion, Footprints aktiver Bauteile unverändert – z. B. Bauteile verschoben, Bauteil mit identischem Footprint getauscht, passive oder mechanische Bauteile mit gleicher Funktion ersetzt.
 - **Hauptversion** (v1.x → v2.0): neue Funktion oder neuer Footprint eines aktiven Bauteils – z. B. Treiber-IC fest verbaut statt Steckmodul, anderer Mikrocontroller oder Spannungsregler mit anderem Gehäuse, zusätzliche Funktionen.
 - Die Version steht im Schriftfeld von Schaltplan und Platine, im Bestückungsdruck und in der Versionstabelle der jeweiligen README.
-- Die Prototypen im Archiv haben eine eigene Zählweise (Rev A = Hardis Platine 552, Rev B v2.1 = erster eigener Prototyp), siehe `hardware/archiv/README.md`.
+- Die Prototypen im Archiv haben eine eigene Zählweise (Rev A = Hardis Platine 552, Rev B v2.1 = erster eigener Prototyp), siehe `hardware/archive/README.md`.
 
 ## Lizenzen
 

@@ -10,13 +10,13 @@ KiCad-Projekte der SlowThrow-DCC-Schrittmotor-Decoder.
 
 Geplant: Dreiwegweiche, Doppelkreuzungsweiche. Beide gelten als schwierig: Bei der schlanken DKW reicht der Ausschnitt für die Stellstange nicht, bei Dreiwegweichen wurden Kurzschlüsse und Kontaktprobleme berichtet (siehe [Auswertung der Stummiforum-Threads](../docs/stummiforum-threads.md#8-dreiwegweiche-und-dkw)). Sie werden erst nach der Standardweiche angegangen.
 
-Ältere Prototypen liegen im Ordner [`archiv/`](archiv/).
+Ältere Prototypen liegen im Ordner [`archive/`](archive/).
 
 ## Ordnerstruktur
 
 ```
 hardware/
-├── archiv/                     # abgeschlossene Prototypen
+├── archive/                    # abgeschlossene Prototypen
 ├── libs/                       # gemeinsame Symbole, Footprints, 3D-Modelle
 │                               #   (z. B. Platinenumriss C-Gleis-Weiche)
 └── SlowThrowDecoder_<Variante>/
