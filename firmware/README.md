@@ -29,6 +29,8 @@ Abgeleitet von [ATTiny_Mini_Stepper](https://github.com/Hardi-St/MobaLedLib_Docu
 
 Fuses: `lfuse = 0xE2`, `hfuse = 0xD5`
 
+Bei 8 MHz ist der DCC-Interrupt so lang wie ein DCC-Halbbit (statische Analyse, siehe [CTrack-Decoder, Laufzeit des DCC-Interrupts](../hardware/SlowThrowDecoder_CTrack/README.md#laufzeit-des-dcc-interrupts)). Gelegentlich verlorene DCC-Pakete sind daher möglich.
+
 ## Konfiguration
 
 Einstellungen beim Kompilieren im Sketch:

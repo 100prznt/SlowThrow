@@ -43,7 +43,7 @@ Für v1.0 wird der Wechsel vom ATtiny85 auf den **ATtiny1614** (tinyAVR 1-Serie)
 
 - **Mehr Pins:** 11 I/O statt 5 – Platz für Endlagensensor (z. B. Hall-Sensor am Schlitten), DIAG des Treibers, getrennte PROG- und DIR-Pins und eine Stellungsrückmeldung.
 - **Mehr Speicher:** 16 KB Flash / 2 KB RAM statt 8 KB / 512 B. Die bestehende Firmware belegt auf dem ATtiny85 rund 6,4 KB.
-- **UPDI statt ISP:** Programmierung über einen Pin, mit USB-Seriell-Adapter und Widerstand (SerialUPDI). Kalibrierter interner Oszillator, keine Takt-Fuses und kein Bootloader mehr – die Falle „Bootloader nach dem Sketch gebrannt“ fällt weg.
+- **UPDI statt ISP:** Programmierung über einen Pin, mit USB-Seriell-Adapter und Widerstand (SerialUPDI). Kalibrierter interner Oszillator. Das Takt-Fuse schreibt megaTinyCore bei jedem Upload über UPDI mit, einen Bootloader gibt es nicht. Die Falle „Bootloader nach dem Sketch gebrannt“ fällt weg.
 - **Preis:** ca. 0,65–0,80 € (DigiKey, RS, Mouser) gegenüber ca. 1,30–1,60 € für den ATtiny85.
 - **Zukunft:** Der ATtiny85 wird teils schon als „not recommended for new designs“ (NRND) geführt.
 
@@ -55,6 +55,13 @@ Für v1.0 wird der Wechsel vom ATtiny85 auf den **ATtiny1614** (tinyAVR 1-Serie)
 | ATtiny1614-SSNR | SOIC-14 schmal (150 mil) | 8,65 × 6,0 mm | ca. 52 mm² |
 
 Rastermaß bei beiden 1,27 mm, gut von Hand lötbar.
+
+#### Takt: 20 MHz
+
+- **20 MHz** vom internen Oszillator (OSC20M) ohne Vorteiler. Grund ist die Laufzeit des DCC-Interrupts, bei 16 MHz wird die Reserve zu klein (siehe [Laufzeit des DCC-Interrupts](#laufzeit-des-dcc-interrupts)).
+- Laut Datenblatt sind 0–20 MHz bei 4,5–5,5 V zulässig. Die Versorgung kommt mit 5 V vom Spannungsregler.
+- megaTinyCore: „Clock: 20 MHz internal“. Das Fuse OSCCFG (20 MHz) wird bei jedem Upload über UPDI mitgeschrieben (laut megaTinyCore-Doku).
+- Brown-out-Erkennung auf **4,2 V** (BODLEVEL7 laut Fuse-Tabelle im Datenblatt), da 20 MHz unter 4,5 V nicht spezifiziert sind. Das Fuse BODCFG schreibt megaTinyCore nur bei „Bootloader brennen“ (löscht auch den Flash). Also einmalig vor dem ersten Upload ausführen.
 
 #### Verworfene Alternativen
 
@@ -118,32 +125,35 @@ NmraDcc hat keinen eigenen tinyAVR-Zweig (`architectures=*`), nutzt aber nur Ard
 
 ###### Laufzeit des DCC-Interrupts
 
-Geprüft durch statische Analyse, nicht auf Hardware. Grundlage: NmraDcc 2.0.17 und megaTinyCore (Stand Git `0f883ad`), kompiliert mit avr-gcc 7.3 für den ATtiny1614 (millis/micros über TCD0, `attachInterrupt` an allen Pins). Ein Testsketch mit Zubehördecoder an PA7 wurde disassembliert. Der längste Pfad wurde in Takten des AVRxt-Kerns (Befehlstabelle im Datenblatt) ausgezählt.
+Geprüft durch statische Analyse, nicht auf Hardware. Grundlage ist NmraDcc 2.0.17, kompiliert mit avr-gcc 7.3:
 
-| Abschnitt | Takte (Worst Case) |
-| --- | ---: |
-| Interrupt-Annahme, Vektor, Sicherung der Register (megaTinyCore) | ≈ 52 |
-| Flag-Abfrage über die Port-Pins bis zum Aufruf (PA7 = letztes Bit) | ≈ 67 |
-| `ExternalInterruptHandler()` inkl. `micros()`, `attachInterrupt()`, Multiplikation, Paket kopieren | 534 + Wartezeit TCD-Capture |
-| Wartezeit auf TCD0-Capture in `micros()` (Synchronisation, 3–10 Abfragen angenommen) | 12–54 |
-| Register zurückholen, `reti` | ≈ 48 |
-| **Summe** | **≈ 715–755** |
+- **ATtiny1614:** megaTinyCore (Git `0f883ad`), millis/micros über TCD0, `attachInterrupt` an allen Pins, Testsketch mit Zubehördecoder an PA7.
+- **ATtiny85** zum Vergleich: [Hardis ATTiny_Mini_Stepper](https://github.com/Hardi-St/MobaLedLib_Docu/tree/master/Quelldateien/ATTiny_Mini_Stepper) mit ATTinyCore (Git `9e70249`), 8 MHz intern, DCC an INT0.
 
-| Takt | Dauer DCC-Interrupt | kürzestes Halbbit (52 µs) | Reserve |
+Der Maschinencode wurde disassembliert und der längste Pfad in Takten ausgezählt, mit den Befehlstabellen der Kerne (AVRxt beim ATtiny1614, AVRe beim ATtiny85). Für jeden Zustand der NmraDcc-Auswertung gibt es eine eigene Variante, die nur diesen Zustand zulässt. Gezählt ist alles von der Flanke bis zum `reti`: Interrupt-Annahme, Verteiler des Cores, `ExternalInterruptHandler()` mit `micros()`, `attachInterrupt()`, `digitalRead()`.
+
+| Fall | ATtiny85, 8 MHz | ATtiny1614, 20 MHz | ATtiny1614, 16 MHz |
 | --- | ---: | ---: | ---: |
-| 20 MHz | ≈ 36–38 µs | 1040 Takte | ≈ 14 µs |
-| 16 MHz | ≈ 45–47 µs | 832 Takte | ≈ 5 µs |
+| Startbit-Suche, Normalfall (Interrupt bei jedem Halbbit) | 395 Takte = 49,4 µs | 491 Takte = 24,6 µs | 30,7 µs |
+| Startbit-Suche mit Flankenwechsel oder Neusynchronisation | 447 Takte = 55,9 µs | 742 Takte = 37,1 µs | 46,4 µs |
+| längster Pfad über alle Zustände (z. B. Paketende) | 462 Takte = 57,8 µs | 759 Takte = 38,0 µs | 47,4 µs |
+| millis-Interrupt, kann davor liegen | 103 Takte = 12,9 µs | ≈ 71 Takte = 3,6 µs | 4,4 µs |
+| Auflösung `micros()` | 8 µs | 1,6 µs | 2 µs |
+
+Beim ATtiny1614 ist eine Wartezeit von bis zu 10 Abfragen für die TCD-Synchronisation in `micros()` angenommen. Das Datenblatt nennt dafür keine Zahl.
+
+Maßstab ist das kürzeste Halbbit von **52 µs** (Toleranz des Decoders laut NMRA, Zentralen senden typisch 58 µs). Während der Startbit-Suche reagiert NmraDcc auf jede Flanke, die nächste kommt also nach einem Halbbit. In den übrigen Zuständen nur auf eine Flanke pro Bit, also nach mindestens 104 µs.
 
 Bewertung:
 
-- Maßgeblich ist das kürzeste Halbbit, weil NmraDcc bei der Startbit-Suche auf jede Flanke reagiert. Kommt die nächste Flanke, während der Interrupt noch läuft, geht sie verloren: megaTinyCore löscht am Ende die zu Beginn gelesenen Flags.
-- Bei **20 MHz** reicht es mit etwa 14 µs Reserve. Davon gehen andere Interrupts ab: der millis-Überlauf von TCD0 mit ≈ 70 Takten (3,5 µs) sowie die USART-Interrupts der TMC-Kommunikation. Bei 16 MHz bleiben nur etwa 5 µs, das ist zu knapp. → **Mit 20 MHz betreiben** (interner Oszillator, bei 5 V zulässig).
-- Die Analyse nimmt über alle Verzweigungen den längsten Weg, auch wenn dieser im Programm nie vorkommt. Der echte Worst Case ist also eher kürzer.
-- Die Wartezeit auf die TCD-Synchronisation nennt das Datenblatt nicht als Zahl; die 3–10 Abfragen sind eine Annahme.
-- Abschnitte mit gesperrten Interrupts im eigenen Code (z. B. SoftwareSerial, siehe Debugging) kommen zur Latenz hinzu und müssen deutlich unter ≈ 10 µs bleiben.
-- Die Zeitmessung über `micros()` hat bei 20 MHz eine Auflösung von 1,6 µs. Die Latenz bis zum Zeitstempel schwankt um wenige µs. Gegenüber den Grenzen in NmraDcc (Halbbit 35–82 µs, Vollbit „1“ 82–146 µs) ist das unkritisch.
+- **ATtiny1614 mit 20 MHz:** Im Normalfall ist der Interrupt nach 25 µs fertig, also etwa 27 µs Reserve. Auch im ungünstigsten Pfad bleiben rund 14 µs. Das ist wichtig, weil megaTinyCore am Ende des Port-Interrupts die zu Beginn gelesenen Flags löscht: Eine Flanke, die während des Interrupts kommt, geht verloren.
+- **ATtiny1614 mit 16 MHz:** Im Normalfall reicht es noch, im ungünstigsten Pfad bleiben etwa 5 µs. Zusammen mit millis- und UART-Interrupts ist das zu knapp. → 20 MHz.
+- **ATtiny85 mit 8 MHz (Hardi-Firmware):** Schon im Normalfall braucht der Interrupt 49 µs. Bis zum kürzesten Halbbit bleiben knapp 3 µs, bis zum typischen Halbbit von 58 µs etwa 9 µs. Ein millis-Interrupt direkt davor (13 µs) reicht, um die nächste Flanke zu überholen. Der ungünstigste Pfad ist mit 56–58 µs so lang wie ein Halbbit.
+- Beim ATtiny85 geht eine solche Flanke nicht verloren: Das INT0-Flag bleibt gesetzt, der Interrupt läuft direkt danach noch einmal. Der Zeitstempel ist dann aber zu spät, das nächste Halbbit wird zu kurz gemessen. Bei 8 µs Auflösung und der Grenze von 24 µs Unterschied zwischen zwei Halbbits (`MAX_BITDIFF`) führt das vermutlich gelegentlich zur Neusynchronisation und damit zu verlorenen Paketen. Weil Zentralen Weichenbefehle wiederholen, fällt das im Betrieb kaum auf. Hardis Decoder laufen nachweislich, sie arbeiten aber ohne Zeitreserve.
+- Die Analyse nimmt über alle Verzweigungen den längsten Weg, auch wenn dieser im Programm nie vorkommt. Die echten Werte sind also eher kürzer.
+- Abschnitte mit gesperrten Interrupts im eigenen Code (z. B. SoftwareSerial, siehe Debugging) kommen zur Latenz hinzu.
 
-Ergebnis: Auf dem Papier funktioniert es bei 20 MHz. Ein Nachweis ist das nicht. Am PoC prüfen: Laufzeit über einen Testpin (`SET_TP3`/`CLR_TP3` in NmraDcc) mit dem Oszilloskop messen und Paketverluste zählen.
+Ergebnis: Der ATtiny1614 mit 20 MHz hat etwa die zehnfache Reserve des ATtiny85 mit 8 MHz. Ein Nachweis ist das nicht. Am PoC prüfen: Laufzeit über einen Testpin (`SET_TP3`/`CLR_TP3` in NmraDcc) mit dem Oszilloskop messen und Paketverluste zählen. Zum Vergleich dieselbe Messung an einem Rev-B-Prototyp mit ATtiny85.
 
 #### Offene Punkte
 
