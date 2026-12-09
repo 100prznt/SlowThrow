@@ -112,7 +112,7 @@ Ohne Optokoppler fließt Strom über die internen Schutzdioden des Pins. Grenzwe
 
 ##### Debugging
 
-- **Soft-Serial auf PA1/PA2** für Debug-Ausgaben im PoC. Achtung: SoftwareSerial sperrt beim Senden die Interrupts für die Dauer eines Bytes (≈ 87 µs bei 115200 Bd, ≈ 1 ms bei 9600 Bd). Das ist länger als ein DCC-Halbbit; während Debug-Ausgaben gehen DCC-Pakete verloren. Debug-Ausgaben daher nur außerhalb von DCC-Tests oder sparsam einsetzen. Alternativen: UPDI-Debugging oder die Hardware-USART nach der TMC-Konfiguration auf PA1/PA2 umschalten (_offen_).
+- **Soft-Serial auf PA1/PA2** für Debug-Ausgaben im PoC. Achtung: SoftwareSerial sperrt beim Senden die Interrupts für die Dauer eines Bytes (≈ 87 µs bei 115200 Bd, ≈ 1 ms bei 9600 Bd). Das ist länger als ein DCC-Halbbit; während Debug-Ausgaben gehen DCC-Pakete verloren. Debug-Ausgaben daher nur außerhalb von DCC-Tests oder sparsam einsetzen. Alternativen: UPDI-Debugging oder Textausgabe über die Hardware-USART auf der TMC-Leitung, siehe [Firmware-Notizen](../../firmware/development-notes.md#debug-ausgabe-über-die-tmc-uart).
 - **On-Chip-Debugging über UPDI:** Der ATtiny1614 hat laut Datenblatt (Kap. 8.5.8) einen eingebauten Debugger mit zwei Hardware-Haltepunkten sowie Software-Haltepunkten. Mit dem Atmel-ICE nutzbar über Microchip Studio oder MPLAB X; in der Arduino-IDE nicht, das Debug-Protokoll ist laut megaTinyCore nicht offengelegt. Ob sich das ELF aus dem Arduino-Build in Microchip Studio debuggen lässt, ist _offen_.
 
 ##### NmraDcc auf dem ATtiny1614

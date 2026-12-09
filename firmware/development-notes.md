@@ -79,6 +79,31 @@ Details: [Konfiguration per UART](../hardware/SlowThrowDecoder_CTrack/README.md#
 - Hardware-USART0 auf PB2 (TX) / PB3 (RX), TX über 1 kΩ an PDN_UART.
 - Nach dem Einschalten zuerst `GCONF.pdn_disable = 1` und `GCONF.mstep_reg_select = 1` setzen, sonst wirken PDN und die MS-Pins weiter.
 - Slave-Adresse 0 (MS1/MS2 auf GND).
+
+### UART im Betrieb
+
+Die Register des TMC2226 bleiben gesetzt, solange er versorgt ist. Die UART wird nur gebraucht:
+
+- **Beim Start:** komplette Konfiguration schreiben, über IFCNT prüfen.
+- **Nach einem Reset des TMC:** Er setzt alle Register zurück, wenn VS unter 3,5–4,6 V fällt (Datenblatt Kap. 17 und Tab. „Detector levels“). Erkennbar am Flag `GSTAT.reset`. Fällt VS so weit, ist vermutlich auch der ATtiny durch den BOD (4,2 V hinter dem 5-V-Regler) im Reset und konfiguriert neu. Darauf nicht verlassen: vor jeder Stellbewegung `GSTAT` lesen und bei `reset` neu konfigurieren.
+- **Optional zur Diagnose:** `GSTAT.drv_err`, `DRV_STATUS` (Übertemperatur, Kurzschluss, offene Last), `SG_RESULT` zum Einstellen von StallGuard.
+
+Nicht nötig im Betrieb: Stillstandsstrom (IHOLD, automatisch), Stall-Erkennung (über den DIAG-Pin). Die Leitung ist also fast immer frei.
+
+Die UART-Leitung muss in Ruhe High sein (Datenblatt Kap. 4.1). Wird USART0 per PORTMUX auf andere Pins gelegt, PB2 als Ausgang High setzen oder einen Pull-up vorsehen.
+
+### Debug-Ausgabe über die TMC-UART
+
+Möglich, nur als Ausgabe: FTDI-RX an die PDN_UART-Leitung, FTDI-TX nicht anschließen. Der Mikrocontroller sendet Text über dieselbe USART wie an den TMC.
+
+- **Sicher gegenüber dem TMC:** Er reagiert nur auf Datagramme mit gültigem Sync-Nibble, eigener Knotenadresse und CRC8 (Kap. 4.2). Die Knotenadresse 0 müsste als Byte `0x00` direkt nach dem Sync-Byte stehen. Reiner ASCII-Text enthält kein `0x00`, kann den TMC also nicht ansprechen. Keine Binärdaten ausgeben.
+- Falsche Daten behandelt der TMC als Fehler und wartet danach 12 Bitzeiten Ruhe ab (Kap. 4.1). Vor einem TMC-Zugriff deshalb den Debug-Puffer leeren (`Serial.flush()`) und eine kurze Pause einlegen.
+- Baudrate gemeinsam, 9000 Bd bis fCLK/16 (Kap. 4.1), z. B. 115200 Bd.
+- Im Eindraht-Betrieb empfängt die USART ihre eigenen Bytes. Vor dem Lesen einer TMC-Antwort den Empfangspuffer leeren.
+- Im Terminal erscheinen auch die TMC-Datagramme als Binärzeichen.
+- Die Hardware-USART sendet per Interrupt aus einem Puffer und sperrt die Interrupts nicht wie SoftwareSerial. Die Laufzeit des USART-Interrupts kommt aber zur Latenz des DCC-Interrupts dazu (nicht gemessen).
+
+Vorteil gegenüber Soft-Serial auf PA1/PA2: keine zusätzlichen Pins, PA1/PA2 bleiben frei für VS-Messung und Endlagensensor, und es geht auch auf der fertigen Platine über einen Messpunkt an der UART-Leitung.
 - Jede Schreibung über das Zählregister IFCNT bestätigen.
 - Mikroschritte über `CHOPCONF.MRES`, Strom über `IHOLD_IRUN`.
 
@@ -96,3 +121,4 @@ Siehe [Pinbelegung (Vorschlag)](../hardware/SlowThrowDecoder_CTrack/README.md#pi
 - [x] Prüfen, ob EEPROM-Schreibzugriffe Interrupts sperren (siehe [EEPROM](#eeprom))
 - [ ] CV-Belegung für Adresse, Stellzeit und TMC-Register
 - [ ] Laufzeit des DCC-Interrupts am PoC messen
+- [ ] Debug-Ausgabe über die TMC-UART am PoC testen (TMC-Konfiguration danach per IFCNT/Register zurücklesen prüfen)
