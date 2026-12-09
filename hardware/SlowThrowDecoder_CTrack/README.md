@@ -29,7 +29,7 @@ Basiert auf dem ATTiny Mini Stepper (Platine 552) aus dem Projekt [MobaLedLib](h
 
 ## Entwicklungsnotizen v1.0
 
-Stückliste für einen ersten Testaufbau: [`PoC.md`](../SlowThrowDecoder_PoC/PoC.md)
+Testplatine für einen ersten Aufbau: [`SlowThrowDecoder_PoC`](../SlowThrowDecoder_PoC/README.md), Stückliste in [`bom.md`](../SlowThrowDecoder_PoC/bom.md)
 
 ### Platinenform: eine Platine für linke und rechte Weiche
 
@@ -102,7 +102,7 @@ Ohne Optokoppler fließt Strom über die internen Schutzdioden des Pins. Grenzwe
 
 - Injektionsstrom je Pin: ±1 mA bei 4,9 V < VDD ≤ 5,5 V, ±15 mA bei VDD ≤ 4,9 V; Summe aller Pins ±45 mA.
 - Bei 20 V Gleisspannung und 22 kΩ: (20 V − 0,7 V − 5,6 V) / 22 kΩ ≈ 0,6 mA. Bei 24 V ≈ 0,8 mA. Innerhalb der Grenze, aber mit wenig Reserve.
-- Mit 47 kΩ halbiert sich der Strom. Eingangspegel: high ab 0,7 × VDD (3,5 V), Leckstrom < 0,05 µA – auch mit 47 kΩ unkritisch. Am PoC beide Werte testen; die Testplatine hat dafür einen Jumper (siehe [`PoC.md`](../SlowThrowDecoder_PoC/PoC.md)).
+- Mit 47 kΩ halbiert sich der Strom. Eingangspegel: high ab 0,7 × VDD (3,5 V), Leckstrom < 0,05 µA – auch mit 47 kΩ unkritisch. Am PoC beide Werte testen; die Testplatine hat dafür einen Jumper (siehe [PoC](../SlowThrowDecoder_PoC/README.md#dcc-eingang-mit-wählbarem-widerstand)).
 
 ##### UART
 

@@ -1,0 +1,50 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/logo/slowthrow-logo-dark.svg">
+  <img src="../../docs/logo/slowthrow-logo.svg" alt="SlowThrow" height="64">
+</picture>
+
+# PoC – Stückliste
+
+Bauteile für die Testplatine. Schaltplan, Ziele und Hinweise: [`README.md`](README.md).
+
+## Zu bestellen
+
+| Anz. | Bauteil | Typ | Gehäuse | Hinweis |
+|---|---|---|---|---|
+| 2 | Mikrocontroller | Microchip ATTINY1614-SSNR | SOIC-14 schmal | einer als Reserve |
+| 2 | Schrittmotor-Treiber | ADI Trinamic TMC2226-SA | HTSSOP-28 | einer als Reserve |
+| je 4 | Sense-Widerstand | 0,68 Ω / 0,75 Ω / 1,0 Ω, 1 %, Dickschicht, ≥ 0,25 W | 1206 | für ca. 0,33 / 0,30 / 0,23 A RMS; zwei pro Aufbau |
+| 2 | TVS-Diode | SMBJ18A (unidirektional) | SMB | Werte im Datenblatt prüfen, siehe [Hinweis](README.md#tvs-diode) |
+
+## Aus dem Prototyp oder vorhanden
+
+| Anz. | Bauteil | Typ | Hinweis |
+|---|---|---|---|
+| 1 | Brückengleichrichter | Vishay DF10S | wie Prototyp |
+| 1 | Spannungsregler 5 V | onsemi NCP1117ST50T3G | max. 20 V Eingang |
+| 1 | MOSFET LED-Ausgang | onsemi 2N7002K | |
+| 1 | Mini-Linear-Stepper | 15 mm, M3-Spindel | Nennstrom und Schritte/Umdrehung _offen_ |
+| 1 | Taster | beliebig | PROG |
+| 1 | LED mit Vorwiderstand | beliebig | Weichenlaterne / Status |
+
+## Kondensatoren und Widerstände
+
+Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alles an VS bzw. hinter dem Gleichrichter mindestens 35 V, besser 50 V.
+
+| Anz. | Wert | Spannung | Einsatz |
+|---|---|---|---|
+| 1 | 22 nF, X7R | 50 V | TMC2226 Ladungspumpe CPO–CPI |
+| 1 | 100 nF, X7R | 50 V | TMC2226 VCP nach VS |
+| 1 | 2,2–4,7 µF, X7R | ≥ 6,3 V | TMC2226 5VOUT |
+| 2 | 100 nF, X7R | 50 V | TMC2226 VS (Pin 3 und 26) |
+| 1 | ≥ 47 µF Elko oder Tantal | ≥ 35 V | VS bzw. hinter dem Gleichrichter |
+| 1 | 10 µF Tantal | ≥ 10 V | NCP1117 Ausgang (braucht etwas ESR, kein Keramik) |
+| 3 | 100 nF, X7R | ≥ 16 V | ATtiny1614 VCC, NCP1117 Eingang, TMC2226 VCC_IO |
+| 1 | 22 kΩ | – | DCC-Eingang zum ATtiny, Variante A |
+| 1 | 47 kΩ | – | DCC-Eingang zum ATtiny, Variante B |
+| 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | Auswahl des DCC-Eingangswiderstands |
+| 1 | 1 kΩ | – | UART: TXD des ATtiny zu PDN_UART |
+| 1 | 10 kΩ | – | Pull-up ENN (Endstufe aus bis zur Konfiguration) |
+| 2 | 10 kΩ | – | Spannungsteiler 5VOUT → VREF (ca. 2,5 V); nur nötig, wenn VREF genutzt wird (GCONF.I_scale_analog), sonst VREF auf GND – _offen_ |
+| 1 | 100 kΩ | – | Pull-down Gate 2N7002K (LED aus während Reset und Programmierung) |
+| 1 | 470 Ω | – | UPDI-Serienwiderstand am Programmieranschluss (optional, Empfehlung von megaTinyCore prüfen) |

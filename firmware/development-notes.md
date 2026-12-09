@@ -16,7 +16,7 @@ Board-Paket [megaTinyCore](https://github.com/SpenceKonde/megaTinyCore), Board �
 | BOD Mode | Enabled/Enabled | _offen_, ob „Sampled“ zum Stromsparen reicht |
 | Save EEPROM | EEPROM retained | CVs und Adressen bleiben beim Neuprogrammieren erhalten |
 | UPDI/Reset Pin Function | UPDI (Standard) | Sonst ist der Chip nur noch mit Hochvolt-UPDI programmierbar |
-| Programmer | Atmel-ICE (`atmelice_updi`) oder SerialUPDI | siehe [PoC](../hardware/SlowThrowDecoder_PoC/PoC.md#updi-programmierung) |
+| Programmer | Atmel-ICE (`atmelice_updi`) oder SerialUPDI | siehe [PoC](../hardware/SlowThrowDecoder_PoC/README.md#updi-programmierung) |
 
 ## Fuses
 
