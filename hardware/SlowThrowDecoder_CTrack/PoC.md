@@ -18,7 +18,6 @@ Erster Testaufbau für den CTrack-Decoder v1.0 mit ATtiny1614 und TMC2226 (siehe
 | 2 | Schrittmotor-Treiber | ADI Trinamic TMC2226-SA | HTSSOP-28 | einer als Reserve |
 | je 4 | Sense-Widerstand | 0,68 Ω / 0,75 Ω / 1,0 Ω, 1 %, Dickschicht, ≥ 0,25 W | 1206 | für ca. 0,33 / 0,30 / 0,23 A RMS; zwei pro Aufbau |
 | 2 | TVS-Diode | SMBJ18A (unidirektional) | SMB | Werte im Datenblatt prüfen, siehe Hinweis unten |
-| 1 | Schottky-Diode | z. B. 1N5819 oder BAT43 | – | für SerialUPDI mit FTDI-Adapter (alternativ 4,7 kΩ) |
 
 ## Aus dem Prototyp oder vorhanden
 
@@ -72,11 +71,12 @@ Bei 0,3 A RMS fallen in einem 0,75-Ω-Widerstand rechnerisch ca. 0,07 W an, bei 
 
 ### UPDI-Programmierung
 
-Der ATtiny1614 wird über UPDI programmiert (ein Pin plus GND und VCC). Möglichkeiten:
+Der ATtiny1614 wird über UPDI programmiert (ein Pin plus GND und VCC). Vorhanden:
 
-- **SerialUPDI mit FTDI-Adapter:** TX über Schottky-Diode (Kathode zu TX) oder 4,7 kΩ mit RX verbinden, RX an UPDI. Funktioniert mit FTDI-Adaptern; laut megaTinyCore sind sie mit der Standardeinstellung langsam, weil der Latency-Timer des Treibers auf 16 ms steht. Auf 1 ms stellen (Windows: Geräte-Manager → Anschluss → Erweitert).
-- **Microchip-Programmer mit UPDI:** z. B. Atmel-ICE, PICkit 4, MPLAB SNAP. Ältere Programmer ohne UPDI (AVRISP mkII, USBasp, AVR Dragon) gehen nicht.
-- **Segger J-Link:** unterstützt keine AVR-Controller und damit kein UPDI.
+- **Atmel-ICE:** unterstützt UPDI, in megaTinyCore bzw. avrdude als `atmelice_updi`. Anschluss über den AVR-Port; Belegung laut Atmel-ICE-Handbuch prüfen (nach meinem Stand Pin 2 GND, Pin 3 UPDI, Pin 4 VTG).
+- **AVRISP und STK500:** können kein UPDI, für den ATtiny1614 nicht nutzbar.
+- **Segger J-Link:** unterstützt keine AVR-Controller.
+- **FTDI-Adapter:** als Ausweichlösung mit SerialUPDI (TX über Schottky-Diode oder 4,7 kΩ mit RX verbinden, RX an UPDI). Latency-Timer des Treibers von 16 auf 1 ms stellen, sonst ist es langsam. Ohne UPDI-Aufgabe gut als Debug-Schnittstelle nutzbar.
 
 Auf der Testplatine einen dreipoligen UPDI-Anschluss vorsehen (GND, VCC, UPDI).
 
@@ -88,4 +88,4 @@ Für erste Tests reicht ein Labornetzteil mit 15–18 V Gleichspannung am Gleise
 
 - [ ] Gleisspannung der DCC-EX-Zentrale messen, TVS-Diode danach bestätigen
 - [ ] Nennstrom des Motors ermitteln, danach R_sense festlegen
-- [ ] Pinbelegung des ATtiny1614 für den PoC festlegen
+- [ ] Pinbelegung des ATtiny1614 am PoC prüfen ([Vorschlag](README.md#pinbelegung-vorschlag))

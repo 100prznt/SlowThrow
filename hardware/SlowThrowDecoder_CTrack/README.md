@@ -62,10 +62,38 @@ Rastermaß bei beiden 1,27 mm, gut von Hand lötbar.
 - ATtiny45 / 25: pinkompatibel zum ATtiny85, aber 4 KB bzw. 2 KB Flash.
 - ATtiny1616 im VQFN-20 (3 × 3 mm): kleiner, aber nicht von Hand lötbar.
 
+#### Pinbelegung (Vorschlag)
+
+| Pin (SOIC-14) | Port | Funktion | Hinweis |
+|---|---|---|---|
+| 1 | VDD | 5 V | 100 nF direkt am Pin |
+| 2 | PA4 | ENN zum TMC2226 | externer Pull-up 10 kΩ: Endstufe aus, bis die Firmware den Treiber konfiguriert hat |
+| 3 | PA5 | DIAG vom TMC2226 | Eingang, high bei Stall oder Treiberfehler |
+| 4 | PA6 | DCC-Eingang | über 22 kΩ vom Gleis; Pin 6 eines Ports ist vollständig asynchron (schnellste Flankenerkennung) |
+| 5 | PA7 | PROG-Taster | gegen GND, interner Pull-up |
+| 6 | PB3 | UART RX ← PDN_UART | USART0, Standard-Pins |
+| 7 | PB2 | UART TX → PDN_UART | über 1 kΩ |
+| 8 | PB1 | DIR | |
+| 9 | PB0 | STEP | TCA0 WO0 – erlaubt später Schrittimpulse per Timer-Hardware |
+| 10 | PA0 | UPDI | nur Programmierung, nicht als GPIO nutzen |
+| 11 | PA1 | Messung Gleisspannung (optional) | AIN1 über Spannungsteiler von VS, z. B. 47 kΩ / 10 kΩ |
+| 12 | PA2 | Endlagensensor (optional) | z. B. Hall-Sensor; Pin 2 eines Ports ist vollständig asynchron |
+| 13 | PA3 | LED-Ausgang | Gate des 2N7002K; TCA0 WO3 – PWM zum Dimmen möglich |
+| 14 | GND | GND | |
+
+Damit sind alle 11 I/O belegt. Anmerkungen:
+
+- **UART:** TX über 1 kΩ und RX direkt an PDN_UART, wie im TMC2226-Datenblatt (Abb. 4.1). Alternativ kann die USART im Halbduplex-Modus (`SERIAL_HALF_DUPLEX` bei megaTinyCore) mit nur einem Pin arbeiten; das würde PB3 freimachen.
+- **Kein Debug-Ausgang:** Die einzige USART geht an den TMC2226. Für Debug-Ausgaben im PoC kann PB3 im Halbduplex-Betrieb frei werden, oder PA1/PA2 werden vorübergehend als Software-Serial genutzt.
+- **PROG getrennt von DIR:** Beim ATtiny85 teilen sich beide einen Pin. Das entfällt, der Taster kann ohne Rücksicht auf den Treiber ausgewertet werden.
+- **DCC-Eingang:** Ob der ATtiny1614 den Strom über die internen Schutzdioden (bei 22 kΩ und ca. 18 V rund 0,8 mA) so verträgt wie der ATtiny85, ist im Datenblatt zu prüfen (_offen_).
+- **TMC2226 fest verdrahtet:** MS1, MS2, CLK, SPREAD und STDBY auf GND.
+
 #### Offene Punkte
 
 - [ ] NmraDcc-Unterstützung für den ATtiny1614 unter megaTinyCore prüfen (DCC-Eingang, Interrupt-Zuordnung)
-- [ ] Pinbelegung festlegen (DCC, STEP, DIR, ENABLE, UART zum TMC2226, DIAG, LED, PROG, Endlagensensor, Rückmeldung)
+- [ ] Pinbelegung am PoC prüfen (Vorschlag siehe oben)
+- [ ] Verträglichkeit des DCC-Eingangs über 22 kΩ und interne Schutzdioden im Datenblatt des ATtiny1614 prüfen
 - [ ] Firmware von Hardis ATTiny_Mini_Stepper auf megaTinyCore portieren
 - [ ] Bezugsquelle festlegen – Reichelt führt den ATtiny1614 nicht (DigiKey, Mouser, RS, LCSC)
 - [ ] UPDI-Anschluss auf der Platine vorsehen (GND, VCC, UPDI)
