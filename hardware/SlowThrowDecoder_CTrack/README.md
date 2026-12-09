@@ -29,6 +29,8 @@ Basiert auf dem ATTiny Mini Stepper (Platine 552) aus dem Projekt [MobaLedLib](h
 
 ## Entwicklungsnotizen v1.0
 
+Stückliste für einen ersten Testaufbau: [`PoC.md`](PoC.md)
+
 ### Platinenform: eine Platine für linke und rechte Weiche
 
 Im Stummiforum wurde ein [PCB-Layout gezeigt, das in die linke und die rechte C-Gleis-Weiche passt](https://www.stummiforum.de/t195683f7-ATTiny-Mini-Stepper-Platine-fuer-MaeTrix-C-Weichen.html#msg2323034). Das ist eine gute Vorlage für v1.0: Eine gemeinsame Platinenform für beide Weichenrichtungen spart eine zweite Variante.
