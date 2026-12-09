@@ -1,6 +1,6 @@
 # Proof of Concept – Stückliste
 
-Erster Testaufbau für den CTrack-Decoder v1.0 mit ATtiny1614 und TMC2226 (siehe [Entwicklungsnotizen](README.md#entwicklungsnotizen-v10)). Aufbau auf Steckbrett oder Lochraster mit Adapterplatinen, noch ohne eigene Platine.
+Erster Testaufbau für den CTrack-Decoder v1.0 mit ATtiny1614 und TMC2226 (siehe [Entwicklungsnotizen](README.md#entwicklungsnotizen-v10)). Aufbau auf einer kleinen eigenen Testplatine, noch ohne Rücksicht auf die Platinenform für die Weiche.
 
 ## Ziele
 
@@ -16,12 +16,9 @@ Erster Testaufbau für den CTrack-Decoder v1.0 mit ATtiny1614 und TMC2226 (siehe
 |---|---|---|---|---|
 | 2 | Mikrocontroller | Microchip ATTINY1614-SSNR | SOIC-14 schmal | einer als Reserve |
 | 2 | Schrittmotor-Treiber | ADI Trinamic TMC2226-SA | HTSSOP-28 | einer als Reserve |
-| 2 | Adapterplatine | SOIC-14 auf DIP, Raster 1,27 mm | – | für den ATtiny1614 |
-| 2 | Adapterplatine | TSSOP-28 auf DIP, Raster 0,65 mm, **mit Pad für das Exposed Pad** | – | siehe Hinweis unten |
-| je 4 | Sense-Widerstand | 0,68 Ω / 0,75 Ω / 1,0 Ω, 1 %, Dickschicht | 1206 | für ca. 0,33 / 0,30 / 0,23 A RMS; zwei pro Aufbau |
+| je 4 | Sense-Widerstand | 0,68 Ω / 0,75 Ω / 1,0 Ω, 1 %, Dickschicht, ≥ 0,25 W | 1206 | für ca. 0,33 / 0,30 / 0,23 A RMS; zwei pro Aufbau |
 | 2 | TVS-Diode | SMBJ18A (unidirektional) | SMB | Werte im Datenblatt prüfen, siehe Hinweis unten |
-| 1 | USB-Seriell-Adapter | z. B. CH340 oder CP2102, 3,3/5 V | – | für SerialUPDI, falls nicht vorhanden |
-| 1 | Schottky-Diode | z. B. 1N5819 oder BAT43 | – | für SerialUPDI (alternativ 4,7 kΩ) |
+| 1 | Schottky-Diode | z. B. 1N5819 oder BAT43 | – | für SerialUPDI mit FTDI-Adapter (alternativ 4,7 kΩ) |
 
 ## Aus dem Prototyp oder vorhanden
 
@@ -56,9 +53,15 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 
 ### Exposed Pad des TMC2226
 
-Das Exposed Pad ist laut Datenblatt nicht nur Kühlfläche, sondern GND für Endstufe und Analogteil. Es muss auch im Testaufbau verbunden sein. Viele TSSOP-28-Adapter haben kein Pad in der Mitte – beim Kauf darauf achten oder ein Loch in den Adapter bohren und das Pad von der Rückseite mit Draht und Lot an GND anbinden. Zum Löten Heißluft verwenden.
+Das Exposed Pad ist laut Datenblatt nicht nur Kühlfläche, sondern GND für Endstufe und Analogteil. Auf der Testplatine:
 
-Alternative ohne Adapter: das Breakout-Board TMC2226-BOB des Herstellers (25 × 25 mm, im Datenblatt gelistet). Bestückung und Sense-Widerstände des Boards sind _offen_ und vor dem Kauf zu prüfen.
+- Pad mit mehreren Vias auf eine GND-Fläche auf der Unterseite anbinden.
+- Für Handlötung zusätzlich eine große Durchkontaktierung (ca. 1–1,5 mm) unter dem Pad vorsehen, durch die von der Rückseite Lot eingebracht wird. Alternativ mit Heißluft löten.
+- Sense-Widerstände nah an BRA/BRB, jeder mit eigener GND-Anbindung (siehe Layout-Hinweise im Datenblatt, Kapitel 21).
+
+### Sense-Widerstände
+
+Bei 0,3 A RMS fallen in einem 0,75-Ω-Widerstand rechnerisch ca. 0,07 W an, bei Spitzenstrom im Stillstand ohne Stromabsenkung ca. 0,13 W. Ein 0805 (meist 0,125 W) wäre damit an der Grenze; 1206 mit 0,25 W hat ausreichend Reserve.
 
 ### TVS-Diode
 
@@ -69,7 +72,13 @@ Alternative ohne Adapter: das Breakout-Board TMC2226-BOB des Herstellers (25 × 
 
 ### UPDI-Programmierung
 
-SerialUPDI nach megaTinyCore: USB-Seriell-Adapter, TX über Schottky-Diode (Kathode zu TX) oder 4,7 kΩ mit RX verbunden, RX an UPDI. Details in der Dokumentation von megaTinyCore.
+Der ATtiny1614 wird über UPDI programmiert (ein Pin plus GND und VCC). Möglichkeiten:
+
+- **SerialUPDI mit FTDI-Adapter:** TX über Schottky-Diode (Kathode zu TX) oder 4,7 kΩ mit RX verbinden, RX an UPDI. Funktioniert mit FTDI-Adaptern; laut megaTinyCore sind sie mit der Standardeinstellung langsam, weil der Latency-Timer des Treibers auf 16 ms steht. Auf 1 ms stellen (Windows: Geräte-Manager → Anschluss → Erweitert).
+- **Microchip-Programmer mit UPDI:** z. B. Atmel-ICE, PICkit 4, MPLAB SNAP. Ältere Programmer ohne UPDI (AVRISP mkII, USBasp, AVR Dragon) gehen nicht.
+- **Segger J-Link:** unterstützt keine AVR-Controller und damit kein UPDI.
+
+Auf der Testplatine einen dreipoligen UPDI-Anschluss vorsehen (GND, VCC, UPDI).
 
 ### Gleiseingang ohne Zentrale
 
