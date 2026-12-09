@@ -15,6 +15,7 @@
 - `hardware/archiv/` – abgeschlossene Prototypen, nur Referenz. Die Namensschemata (z. B. `<Projekt>_Gerber/`) gelten nur außerhalb des Archivs.
 - `hardware/libs/` – gemeinsame Bibliotheken, eingebunden über `${KIPRJMOD}/../libs/…`.
 - Allgemeine Bauteile kommen aus [Rca.KiCadLibs](https://github.com/100prznt/Rca.KiCadLibs) über die Pfadvariable `${RCA_LIB}`. Keine absoluten Pfade in Bibliothekstabellen.
+- `firmware/entwicklungsnotizen.md` – Notizen für die spätere Firmware (Core-Einstellungen, Fuses, Timing). Software-relevante Erkenntnisse dort ergänzen.
 - `mechanics/cad/` – STEP- und PNG-Dateien; `docs/` – Logos und Hintergrund-Dokumente, Datenblätter in `docs/datenblaetter/`.
 
 ## Versionierung der Decoder

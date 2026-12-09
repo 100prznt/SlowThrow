@@ -1,0 +1,74 @@
+# Firmware v1.0 – Entwicklungsnotizen
+
+Notizen für die Firmware des CTrack-Decoders v1.0 mit ATtiny1614 und TMC2226. Die Firmware gibt es noch nicht. Hier wird gesammelt, was beim Schreiben und Einrichten beachtet werden muss. Hintergründe und Herleitungen stehen in den [Entwicklungsnotizen des CTrack-Decoders](../hardware/SlowThrowDecoder_CTrack/README.md#entwicklungsnotizen-v10).
+
+## Board-Paket und Einstellungen
+
+Board-Paket [megaTinyCore](https://github.com/SpenceKonde/megaTinyCore), Board „ATtiny3224/1624/1614/1604/824/814/804/424/414/404/214/204“ bzw. passender Eintrag für den ATtiny1614.
+
+| Einstellung | Wert | Grund |
+|---|---|---|
+| Chip | ATtiny1614 | |
+| Clock | 20 MHz internal | Laufzeit des DCC-Interrupts, siehe [Timing](#timing-des-dcc-interrupts) |
+| millis()/micros() Timer | TCD0 (Standard beim 1-Serie) | Grundlage der Laufzeitanalyse; TCA0 bleibt frei für STEP und LED |
+| attachInterrupt Mode | On all pins (Standard) | NmraDcc nutzt `attachInterrupt()` an PA7 |
+| BOD Voltage Level | 4.2V | 20 MHz sind laut Datenblatt nur bei 4,5–5,5 V zulässig |
+| BOD Mode | Enabled/Enabled | _offen_, ob „Sampled“ zum Stromsparen reicht |
+| Save EEPROM | EEPROM retained | CVs und Adressen bleiben beim Neuprogrammieren erhalten |
+| UPDI/Reset Pin Function | UPDI (Standard) | Sonst ist der Chip nur noch mit Hochvolt-UPDI programmierbar |
+| Programmer | Atmel-ICE (`atmelice_updi`) oder SerialUPDI | siehe [PoC](../hardware/SlowThrowDecoder_CTrack/PoC.md#updi-programmierung) |
+
+## Fuses
+
+| Fuse | Wert | Bedeutung | Geschrieben bei |
+|---|---|---|---|
+| OSCCFG (fuse2) | `0x02` | FREQSEL = 20 MHz | jedem Upload über UPDI |
+| BODCFG (fuse1) | `0xE5` | LVL = 4,2 V (BODLEVEL7), ACTIVE = an, SLEEP = an, Abtastung 1 kHz | nur „Bootloader brennen“ |
+| SYSCFG0 (fuse5) | EESAVE = 1, RSTPINCFG = UPDI | EEPROM bleibt beim Löschen erhalten | „Bootloader brennen“; laut `platform.txt` beim Upload mit avrdude ebenfalls, mit SerialUPDI nicht |
+
+Herkunft der Werte: Fuse-Beschreibung im [Datenblatt](../docs/datenblaetter/ATtiny1614-16-17_datasheet_DS40002204A.pdf) (Kap. 6.10) und `boards.txt`/`platform.txt` von megaTinyCore (Git `0f883ad`). Der BODCFG-Wert setzt sich aus den Menüeinträgen zusammen (`bodlevbits` 111, `bodmodebits` 00101).
+
+**Reihenfolge bei einem neuen Chip:**
+
+1. Einstellungen wie oben wählen.
+2. Einmal „Bootloader brennen“ ausführen. Es gibt keinen Bootloader, der Menüpunkt schreibt nur alle Fuses. Dabei wird der Chip gelöscht, auch das EEPROM, weil EESAVE erst danach gesetzt ist.
+3. Sketch hochladen. OSCCFG wird dabei jedes Mal mitgeschrieben.
+
+Ändert sich BOD oder „Save EEPROM“, Schritt 2 wiederholen. Danach ist das Programm weg, das EEPROM bleibt mit EESAVE erhalten.
+
+## Timing des DCC-Interrupts
+
+Ausführlich mit Zahlen: [Laufzeit des DCC-Interrupts](../hardware/SlowThrowDecoder_CTrack/README.md#laufzeit-des-dcc-interrupts). Für die Software heißt das:
+
+- Kein Code darf die Interrupts länger als einige µs sperren. Bei 20 MHz bleiben im ungünstigsten Fall etwa 14 µs Reserve bis zum nächsten DCC-Halbbit.
+- Kommt eine Flanke, während der DCC-Interrupt läuft, geht sie verloren (megaTinyCore löscht die Port-Flags am Ende).
+- **Kein SoftwareSerial während DCC-Empfang.** Es sperrt die Interrupts für ein ganzes Byte (≈ 87 µs bei 115200 Bd).
+- Eigene Interrupt-Routinen (z. B. für STEP-Erzeugung) kurz halten.
+- EEPROM-Schreibzugriffe: ob und wie lange sie Interrupts blockieren, ist _offen_. Bei NmraDcc nur nach CV-Änderung, nicht im Fahrbetrieb.
+- Laufzeit am PoC messen: Testpin-Makros `SET_TP3`/`CLR_TP3` in NmraDcc auf einen freien Pin legen und mit dem Oszilloskop prüfen.
+- Idee: `attachInterrupt` Mode „Port A only“ spart den Verteiler für Port B, Auswirkung auf die Laufzeit _offen_.
+
+## TMC2226 über UART
+
+Details: [Konfiguration per UART](../hardware/SlowThrowDecoder_CTrack/README.md#konfiguration-per-uart).
+
+- Hardware-USART0 auf PB2 (TX) / PB3 (RX), TX über 1 kΩ an PDN_UART.
+- Nach dem Einschalten zuerst `GCONF.pdn_disable = 1` und `GCONF.mstep_reg_select = 1` setzen, sonst wirken PDN und die MS-Pins weiter.
+- Slave-Adresse 0 (MS1/MS2 auf GND).
+- Jede Schreibung über das Zählregister IFCNT bestätigen.
+- Mikroschritte über `CHOPCONF.MRES`, Strom über `IHOLD_IRUN`.
+
+## Pinbelegung
+
+Siehe [Pinbelegung (Vorschlag)](../hardware/SlowThrowDecoder_CTrack/README.md#pinbelegung-vorschlag). Wichtig für die Software:
+
+- PA7 = DCC (`Dcc.pin()` mit `PIN_PA7`)
+- PA6 = PROG-Taster, abgefragt, kein Interrupt (asynchroner Pin, störempfindlich)
+- PB0 = STEP über TCA0 WO0
+
+## Offene Punkte
+
+- [ ] BOD-Modus festlegen (Enabled oder Sampled)
+- [ ] Prüfen, ob EEPROM-Schreibzugriffe Interrupts sperren
+- [ ] CV-Belegung für Adresse, Stellzeit und TMC-Register
+- [ ] Laufzeit des DCC-Interrupts am PoC messen

@@ -82,6 +82,18 @@ Der ATtiny1614 wird über UPDI programmiert (ein Pin plus GND und VCC). Vorhande
 
 Auf der Testplatine einen dreipoligen UPDI-Anschluss vorsehen (GND, VCC, UPDI) und einen Debug-Anschluss für Soft-Serial an PA1/PA2 (GND, TX, RX) für den FTDI-Adapter. Während DCC-Tests keine Soft-Serial-Ausgaben: SoftwareSerial sperrt beim Senden die Interrupts länger als ein DCC-Halbbit (siehe [README](README.md#debugging)).
 
+### Takt und Brown-out-Erkennung (Fuses)
+
+Keine Bauteile, aber beim ersten Programmieren einzustellen:
+
+| Einstellung | Wert | Hinweis |
+|---|---|---|
+| Takt | 20 MHz intern | Fuse OSCCFG, wird bei jedem Upload mitgeschrieben |
+| BOD | **4,2 V**, Enabled/Enabled | Fuse BODCFG = `0xE5`; 20 MHz sind nur bei 4,5–5,5 V zulässig |
+| Save EEPROM | EEPROM retained | Fuse SYSCFG0 |
+
+BOD und EEPROM-Einstellung schreibt megaTinyCore nur bei „Bootloader brennen“. Deshalb einmal vor dem ersten Upload ausführen. Details in den [Firmware-Notizen](../../firmware/entwicklungsnotizen.md#fuses).
+
 ### DCC-Eingang mit wählbarem Widerstand
 
 Auf der Testplatine sind beide Eingangswiderstände vorgesehen und per Jumper wählbar:
@@ -104,4 +116,5 @@ Für erste Tests reicht ein Labornetzteil mit 15–18 V Gleichspannung am Gleise
 
 - [ ] Gleisspannung der DCC-EX-Zentrale messen, TVS-Diode danach bestätigen
 - [ ] Nennstrom des Motors ermitteln, danach R_sense festlegen
+- [ ] Fuses setzen (20 MHz, BOD 4,2 V) und mit Atmel-ICE auslesen
 - [ ] Pinbelegung des ATtiny1614 am PoC prüfen ([Vorschlag](README.md#pinbelegung-vorschlag))

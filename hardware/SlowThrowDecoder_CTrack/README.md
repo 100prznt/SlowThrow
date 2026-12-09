@@ -61,7 +61,7 @@ Rastermaß bei beiden 1,27 mm, gut von Hand lötbar.
 - **20 MHz** vom internen Oszillator (OSC20M) ohne Vorteiler. Grund ist die Laufzeit des DCC-Interrupts, bei 16 MHz wird die Reserve zu klein (siehe [Laufzeit des DCC-Interrupts](#laufzeit-des-dcc-interrupts)).
 - Laut Datenblatt sind 0–20 MHz bei 4,5–5,5 V zulässig. Die Versorgung kommt mit 5 V vom Spannungsregler.
 - megaTinyCore: „Clock: 20 MHz internal“. Das Fuse OSCCFG (20 MHz) wird bei jedem Upload über UPDI mitgeschrieben (laut megaTinyCore-Doku).
-- Brown-out-Erkennung auf **4,2 V** (BODLEVEL7 laut Fuse-Tabelle im Datenblatt), da 20 MHz unter 4,5 V nicht spezifiziert sind. Das Fuse BODCFG schreibt megaTinyCore nur bei „Bootloader brennen“ (löscht auch den Flash). Also einmalig vor dem ersten Upload ausführen.
+- Brown-out-Erkennung auf **4,2 V** (BODLEVEL7 laut Fuse-Tabelle im Datenblatt), da 20 MHz unter 4,5 V nicht spezifiziert sind. Das Fuse BODCFG schreibt megaTinyCore nur bei „Bootloader brennen“ (löscht auch den Flash). Also einmalig vor dem ersten Upload ausführen. Fuse-Werte und Einstellungen in den [Firmware-Notizen](../../firmware/entwicklungsnotizen.md).
 
 #### Verworfene Alternativen
 
