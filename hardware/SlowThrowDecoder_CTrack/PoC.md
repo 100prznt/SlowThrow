@@ -78,9 +78,21 @@ Der ATtiny1614 wird über UPDI programmiert (ein Pin plus GND und VCC). Vorhande
 - **Atmel-ICE:** unterstützt UPDI, in megaTinyCore bzw. avrdude als `atmelice_updi`. Anschluss über den AVR-Port; Belegung laut Atmel-ICE-Handbuch prüfen (nach meinem Stand Pin 2 GND, Pin 3 UPDI, Pin 4 VTG).
 - **AVRISP und STK500:** können kein UPDI, für den ATtiny1614 nicht nutzbar.
 - **Segger J-Link:** unterstützt keine AVR-Controller.
-- **FTDI-Adapter:** als Ausweichlösung mit SerialUPDI (TX über Schottky-Diode oder 4,7 kΩ mit RX verbinden, RX an UPDI). Latency-Timer des Treibers von 16 auf 1 ms stellen, sonst ist es langsam. Ohne UPDI-Aufgabe gut als Debug-Schnittstelle nutzbar.
+- **FTDI-Adapter:** als Ausweichlösung mit SerialUPDI (TX über Schottky-Diode oder 4,7 kΩ mit RX verbinden, RX an UPDI). Latency-Timer des Treibers von 16 auf 1 ms stellen, sonst ist es langsam. Ohne UPDI-Aufgabe als Debug-Empfänger nutzbar (siehe unten).
 
-Auf der Testplatine einen dreipoligen UPDI-Anschluss vorsehen (GND, VCC, UPDI) und einen Debug-Anschluss für Soft-Serial an PA1/PA2 (GND, TX, RX) für den FTDI-Adapter. Während DCC-Tests keine Soft-Serial-Ausgaben: SoftwareSerial sperrt beim Senden die Interrupts länger als ein DCC-Halbbit (siehe [README](README.md#debugging)).
+Auf der Testplatine einen dreipoligen UPDI-Anschluss vorsehen (GND, VCC, UPDI).
+
+### Debug-Ausgabe über die TMC-UART
+
+Kein eigener Debug-Anschluss mit Soft-Serial: SoftwareSerial sperrt beim Senden die Interrupts länger als ein DCC-Halbbit. Stattdessen gibt der ATtiny Text über die Hardware-USART aus, die auch den TMC2226 anspricht. Der FTDI-Adapter hört nur mit.
+
+- Zweipoliger Messpunkt bzw. Stiftleiste an der UART-Leitung: **GND** und **PDN_UART** (Seite TMC, hinter dem 1-kΩ-Widerstand).
+- Nur FTDI-RX anschließen, FTDI-TX bleibt frei. Sonst treiben FTDI und ATtiny gegeneinander.
+- FTDI-Adapter mit 5-V-Pegel verwenden oder prüfen, ob der RX-Eingang 5 V verträgt.
+- Baudrate gemeinsam mit dem TMC, z. B. 115200 Bd. Nur Text ausgeben, keine Binärdaten.
+- Hintergrund und Regeln für die Software: [Firmware-Notizen](../../firmware/development-notes.md#debug-ausgabe-über-die-tmc-uart).
+
+PA1 und PA2 sind damit frei. Auf der Testplatine auf eine Stiftleiste führen (GND, 5 V, PA1, PA2), für spätere Versuche mit Spannungsmessung und Endlagensensor.
 
 ### Takt und Brown-out-Erkennung (Fuses)
 
@@ -117,4 +129,5 @@ Für erste Tests reicht ein Labornetzteil mit 15–18 V Gleichspannung am Gleise
 - [ ] Gleisspannung der DCC-EX-Zentrale messen, TVS-Diode danach bestätigen
 - [ ] Nennstrom des Motors ermitteln, danach R_sense festlegen
 - [ ] Fuses setzen (20 MHz, BOD 4,2 V) und mit Atmel-ICE auslesen
+- [ ] Debug-Ausgabe über die TMC-UART testen, TMC-Register danach zurücklesen
 - [ ] Pinbelegung des ATtiny1614 am PoC prüfen ([Vorschlag](README.md#pinbelegung-vorschlag))

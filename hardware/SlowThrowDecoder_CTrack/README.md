@@ -85,8 +85,8 @@ Geprüft am Datenblatt [`ATtiny1614-16-17_datasheet_DS40002204A.pdf`](../../docs
 | 8 | PB1 | DIR | |
 | 9 | PB0 | STEP | TCA0 WO0 – erlaubt später Schrittimpulse per Timer-Hardware |
 | 10 | PA0 | UPDI | Programmierung und Debugging, nicht als GPIO nutzen |
-| 11 | PA1 | PoC: Debug TX (Soft-Serial) – später Messung Gleisspannung | AIN1, Spannungsteiler von VS z. B. 47 kΩ / 10 kΩ |
-| 12 | PA2 | PoC: Debug RX (Soft-Serial) – später Endlagensensor | z. B. Hall-Sensor |
+| 11 | PA1 | PoC: frei auf Stiftleiste – später Messung Gleisspannung | AIN1, Spannungsteiler von VS z. B. 47 kΩ / 10 kΩ |
+| 12 | PA2 | PoC: frei auf Stiftleiste – später Endlagensensor | z. B. Hall-Sensor |
 | 13 | PA3 | LED-Ausgang | Gate des 2N7002K; TCA0 WO3 – PWM zum Dimmen möglich |
 | 14 | GND | GND | |
 
@@ -112,7 +112,7 @@ Ohne Optokoppler fließt Strom über die internen Schutzdioden des Pins. Grenzwe
 
 ##### Debugging
 
-- **Soft-Serial auf PA1/PA2** für Debug-Ausgaben im PoC. Achtung: SoftwareSerial sperrt beim Senden die Interrupts für die Dauer eines Bytes (≈ 87 µs bei 115200 Bd, ≈ 1 ms bei 9600 Bd). Das ist länger als ein DCC-Halbbit; während Debug-Ausgaben gehen DCC-Pakete verloren. Debug-Ausgaben daher nur außerhalb von DCC-Tests oder sparsam einsetzen. Alternativen: UPDI-Debugging oder Textausgabe über die Hardware-USART auf der TMC-Leitung, siehe [Firmware-Notizen](../../firmware/development-notes.md#debug-ausgabe-über-die-tmc-uart).
+- **Text-Ausgabe über die TMC-UART:** Der ATtiny sendet Debug-Text über die Hardware-USART auf der Leitung zum TMC2226, ein FTDI-Adapter liest nur mit. Details: [Firmware-Notizen](../../firmware/development-notes.md#debug-ausgabe-über-die-tmc-uart). Kein SoftwareSerial: Es sperrt beim Senden die Interrupts für die Dauer eines Bytes (≈ 87 µs bei 115200 Bd, ≈ 1 ms bei 9600 Bd), länger als ein DCC-Halbbit.
 - **On-Chip-Debugging über UPDI:** Der ATtiny1614 hat laut Datenblatt (Kap. 8.5.8) einen eingebauten Debugger mit zwei Hardware-Haltepunkten sowie Software-Haltepunkten. Mit dem Atmel-ICE nutzbar über Microchip Studio oder MPLAB X; in der Arduino-IDE nicht, das Debug-Protokoll ist laut megaTinyCore nicht offengelegt. Ob sich das ELF aus dem Arduino-Build in Microchip Studio debuggen lässt, ist _offen_.
 
 ##### NmraDcc auf dem ATtiny1614
