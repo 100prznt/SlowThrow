@@ -2,6 +2,8 @@
 
 Erster Testaufbau für den CTrack-Decoder v1.0 mit ATtiny1614 und TMC2226 (siehe [Entwicklungsnotizen](README.md#entwicklungsnotizen-v10)). Aufbau auf einer kleinen eigenen Testplatine, noch ohne Rücksicht auf die Platinenform für die Weiche.
 
+Schaltplan: KiCad-Projekt [`SlowThrowDecoder_PoC`](../SlowThrowDecoder_PoC/).
+
 ## Ziele
 
 - ATtiny1614 per UPDI programmieren, NmraDcc unter megaTinyCore lauffähig
@@ -42,12 +44,14 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 | 2 | 100 nF, X7R | 50 V | TMC2226 VS (Pin 3 und 26) |
 | 1 | ≥ 47 µF Elko oder Tantal | ≥ 35 V | VS bzw. hinter dem Gleichrichter |
 | 1 | 10 µF Tantal | ≥ 10 V | NCP1117 Ausgang (braucht etwas ESR, kein Keramik) |
-| 2 | 100 nF, X7R | ≥ 16 V | ATtiny1614 VCC, NCP1117 Eingang |
+| 3 | 100 nF, X7R | ≥ 16 V | ATtiny1614 VCC, NCP1117 Eingang, TMC2226 VCC_IO |
 | 1 | 22 kΩ | – | DCC-Eingang zum ATtiny, Variante A |
 | 1 | 47 kΩ | – | DCC-Eingang zum ATtiny, Variante B |
 | 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | Auswahl des DCC-Eingangswiderstands |
 | 1 | 1 kΩ | – | UART: TXD des ATtiny zu PDN_UART |
 | 1 | 10 kΩ | – | Pull-up ENN (Endstufe aus bis zur Konfiguration) |
+| 2 | 10 kΩ | – | Spannungsteiler 5VOUT → VREF (ca. 2,5 V); nur nötig, wenn VREF genutzt wird (GCONF.I_scale_analog), sonst VREF auf GND – _offen_ |
+| 1 | 100 kΩ | – | Pull-down Gate 2N7002K (LED aus während Reset und Programmierung) |
 | 1 | 470 Ω | – | UPDI-Serienwiderstand am Programmieranschluss (optional, Empfehlung von megaTinyCore prüfen) |
 
 ## Hinweise

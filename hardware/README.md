@@ -7,6 +7,7 @@ KiCad-Projekte der SlowThrow-DCC-Schrittmotor-Decoder.
 | Projekt | Weichentyp | Status |
 |---|---|---|
 | [`SlowThrowDecoder_CTrack`](SlowThrowDecoder_CTrack/) | Märklin-C-Gleis-Standardweichen | v1.0 – in Entwicklung |
+| [`SlowThrowDecoder_PoC`](SlowThrowDecoder_PoC/) | Testplatine (Proof of Concept für CTrack v1.0) | Schaltplan – in Entwicklung |
 
 Geplant: Dreiwegweiche, Doppelkreuzungsweiche. Beide gelten als schwierig: Bei der schlanken DKW reicht der Ausschnitt für die Stellstange nicht, bei Dreiwegweichen wurden Kurzschlüsse und Kontaktprobleme berichtet (siehe [Auswertung der Stummiforum-Threads](../docs/stummiforum-threads.md#8-dreiwegweiche-und-dkw)). Sie werden erst nach der Standardweiche angegangen.
 
