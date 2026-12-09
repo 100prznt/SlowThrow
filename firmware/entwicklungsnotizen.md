@@ -4,13 +4,13 @@ Notizen für die Firmware des CTrack-Decoders v1.0 mit ATtiny1614 und TMC2226. D
 
 ## Board-Paket und Einstellungen
 
-Board-Paket [megaTinyCore](https://github.com/SpenceKonde/megaTinyCore), Board „ATtiny3224/1624/1614/1604/824/814/804/424/414/404/214/204“ bzw. passender Eintrag für den ATtiny1614.
+Board-Paket [megaTinyCore](https://github.com/SpenceKonde/megaTinyCore), Board „ATtiny3224/1624/1614/1604/824/814/804/424/414/404/214/204“.
 
 | Einstellung | Wert | Grund |
 |---|---|---|
 | Chip | ATtiny1614 | |
 | Clock | 20 MHz internal | Laufzeit des DCC-Interrupts, siehe [Timing](#timing-des-dcc-interrupts) |
-| millis()/micros() Timer | TCD0 (Standard beim 1-Serie) | Grundlage der Laufzeitanalyse; TCA0 bleibt frei für STEP und LED |
+| millis()/micros() Timer | TCD0 (Standard bei der 1-Serie) | Grundlage der Laufzeitanalyse; TCA0 bleibt frei für STEP und LED |
 | attachInterrupt Mode | On all pins (Standard) | NmraDcc nutzt `attachInterrupt()` an PA7 |
 | BOD Voltage Level | 4.2V | 20 MHz sind laut Datenblatt nur bei 4,5–5,5 V zulässig |
 | BOD Mode | Enabled/Enabled | _offen_, ob „Sampled“ zum Stromsparen reicht |
