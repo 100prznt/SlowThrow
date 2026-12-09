@@ -19,11 +19,11 @@ hardware/
 ├── archive/                    # abgeschlossene Prototypen
 ├── libs/                       # gemeinsame Symbole, Footprints, 3D-Modelle
 │                               #   (z. B. Platinenumriss C-Gleis-Weiche)
-└── SlowThrowDecoder_<Variante>/
-    ├── SlowThrowDecoder_<Variante>.kicad_pro
-    ├── SlowThrowDecoder_<Variante>.kicad_sch
-    ├── SlowThrowDecoder_<Variante>.kicad_pcb
-    ├── SlowThrowDecoder_<Variante>_Gerber/   # Produktionsdaten
+└── SlowThrowDecoder_<Variant>/
+    ├── SlowThrowDecoder_<Variant>.kicad_pro
+    ├── SlowThrowDecoder_<Variant>.kicad_sch
+    ├── SlowThrowDecoder_<Variant>.kicad_pcb
+    ├── SlowThrowDecoder_<Variant>_Gerber/   # Produktionsdaten
     └── README.md
 ```
 
@@ -31,7 +31,7 @@ Jede Decoder-Variante ist ein eigenes KiCad-Projekt. Die gemeinsamen Bibliotheke
 
 ## Neue Variante anlegen
 
-1. Ordner `SlowThrowDecoder_<Variante>/` anlegen
+1. Ordner `SlowThrowDecoder_<Variant>/` anlegen
 2. KiCad-Projekt mit gleichem Namen darin erstellen
 3. Bibliotheken aus `libs/` mit relativem Pfad in die Projekt-Bibliothekstabellen eintragen
 4. `README.md` anlegen und die Variante in die Tabelle oben eintragen
