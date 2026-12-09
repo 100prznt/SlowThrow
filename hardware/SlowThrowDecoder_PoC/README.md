@@ -2,6 +2,8 @@
 
 Testplatine (Proof of Concept) für den CTrack-Decoder v1.0 mit ATtiny1614 und TMC2226. Ziele, Stückliste und Hinweise stehen in [`../SlowThrowDecoder_CTrack/PoC.md`](../SlowThrowDecoder_CTrack/PoC.md).
 
+Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecoder_PoC_v1.0_schematics.pdf)
+
 ## Stand
 
 | Version | Inhalt |
@@ -11,7 +13,8 @@ Testplatine (Proof of Concept) für den CTrack-Decoder v1.0 mit ATtiny1614 und T
 ## Projekt
 
 - KiCad 10, angelegt aus der Vorlage `RCA_Projektvorlage` (Rca.KiCadTemplates), Zeichnungsrahmen im Projekt eingebettet.
-- Symbole und Footprints aus den KiCad-Standardbibliotheken; [Rca.KiCadLibs](https://github.com/100prznt/Rca.KiCadLibs) über `${RCA_LIB}` eingebunden, enthält aber noch keine der verwendeten Bauteile.
+- Symbole ATtiny1614 (`rca_Controller:ATtiny1614-SS`) und TMC2226 (`rca_Power:TMC2226-SA`) aus [Rca.KiCadLibs](https://github.com/100prznt/Rca.KiCadLibs), eingebunden über `${RCA_LIB}`.
+- Alle übrigen Symbole sowie alle Footprints aus den KiCad-Standardbibliotheken.
 
 ## Schaltungsblöcke
 
