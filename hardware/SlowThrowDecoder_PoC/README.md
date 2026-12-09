@@ -5,7 +5,7 @@
 
 # PoC - ATtiny1614 mit TMC2226
 
-Testplatine (Proof of Concept) für den CTrack-Decoder v1.0 mit ATtiny1614 und TMC2226. Ziele, Stückliste und Hinweise stehen in [`../SlowThrowDecoder_CTrack/PoC.md`](../SlowThrowDecoder_CTrack/PoC.md).
+Testplatine (Proof of Concept) für den CTrack-Decoder v1.0 mit ATtiny1614 und TMC2226. Ziele, Stückliste und Hinweise stehen in [`PoC.md`](PoC.md).
 
 Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecoder_PoC_v1.0_schematics.pdf)
 

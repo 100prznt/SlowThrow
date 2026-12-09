@@ -5,9 +5,9 @@
 
 # Proof of Concept – Stückliste
 
-Erster Testaufbau für den CTrack-Decoder v1.0 mit ATtiny1614 und TMC2226 (siehe [Entwicklungsnotizen](README.md#entwicklungsnotizen-v10)). Aufbau auf einer kleinen eigenen Testplatine, noch ohne Rücksicht auf die Platinenform für die Weiche.
+Erster Testaufbau für den CTrack-Decoder v1.0 mit ATtiny1614 und TMC2226 (siehe [Entwicklungsnotizen](../SlowThrowDecoder_CTrack/README.md#entwicklungsnotizen-v10)). Aufbau auf einer kleinen eigenen Testplatine, noch ohne Rücksicht auf die Platinenform für die Weiche.
 
-Schaltplan: KiCad-Projekt [`SlowThrowDecoder_PoC`](../SlowThrowDecoder_PoC/).
+Schaltplan: KiCad-Projekt in diesem Ordner, siehe [`README.md`](README.md).
 
 ## Ziele
 
@@ -139,4 +139,4 @@ Für erste Tests reicht ein Labornetzteil mit 15–18 V Gleichspannung am Gleise
 - [ ] Nennstrom des Motors ermitteln, danach R_sense festlegen
 - [ ] Fuses setzen (20 MHz, BOD 4,2 V) und mit Atmel-ICE auslesen
 - [ ] Debug-Ausgabe über die TMC-UART testen, TMC-Register danach zurücklesen
-- [ ] Pinbelegung des ATtiny1614 am PoC prüfen ([Vorschlag](README.md#pinbelegung-vorschlag))
+- [ ] Pinbelegung des ATtiny1614 am PoC prüfen ([Vorschlag](../SlowThrowDecoder_CTrack/README.md#pinbelegung-vorschlag))
