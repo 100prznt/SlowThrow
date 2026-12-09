@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/logo/slowthrow-logo-dark.svg">
+  <img src="../../docs/logo/slowthrow-logo.svg" alt="SlowThrow" height="64">
+</picture>
+
 # SlowThrowDecoder_PoC
 
 Testplatine (Proof of Concept) für den CTrack-Decoder v1.0 mit ATtiny1614 und TMC2226. Ziele, Stückliste und Hinweise stehen in [`../SlowThrowDecoder_CTrack/PoC.md`](../SlowThrowDecoder_CTrack/PoC.md).

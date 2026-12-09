@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/logo/slowthrow-logo-dark.svg">
+  <img src="../../docs/logo/slowthrow-logo.svg" alt="SlowThrow" height="64">
+</picture>
+
 # Proof of Concept – Stückliste
 
 Erster Testaufbau für den CTrack-Decoder v1.0 mit ATtiny1614 und TMC2226 (siehe [Entwicklungsnotizen](README.md#entwicklungsnotizen-v10)). Aufbau auf einer kleinen eigenen Testplatine, noch ohne Rücksicht auf die Platinenform für die Weiche.
