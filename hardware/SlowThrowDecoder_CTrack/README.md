@@ -64,36 +64,67 @@ Rastermaß bei beiden 1,27 mm, gut von Hand lötbar.
 
 #### Pinbelegung (Vorschlag)
 
+Geprüft am Datenblatt [`ATtiny1614-16-17_datasheet_DS40002204A.pdf`](../../docs/datenblaetter/ATtiny1614-16-17_datasheet_DS40002204A.pdf) (Kap. 4.1 Pinout, Tab. 5-1 I/O-Multiplexing).
+
 | Pin (SOIC-14) | Port | Funktion | Hinweis |
 |---|---|---|---|
 | 1 | VDD | 5 V | 100 nF direkt am Pin |
 | 2 | PA4 | ENN zum TMC2226 | externer Pull-up 10 kΩ: Endstufe aus, bis die Firmware den Treiber konfiguriert hat |
 | 3 | PA5 | DIAG vom TMC2226 | Eingang, high bei Stall oder Treiberfehler |
-| 4 | PA6 | DCC-Eingang | über 22 kΩ vom Gleis; Pin 6 eines Ports ist vollständig asynchron (schnellste Flankenerkennung) |
-| 5 | PA7 | PROG-Taster | gegen GND, interner Pull-up |
-| 6 | PB3 | UART RX ← PDN_UART | USART0, Standard-Pins |
-| 7 | PB2 | UART TX → PDN_UART | über 1 kΩ |
+| 4 | PA6 | PROG-Taster | gegen GND, interner Pull-up, wird abgefragt (kein Interrupt) |
+| 5 | PA7 | DCC-Eingang | über 22 kΩ vom Gleis, synchroner Pin |
+| 6 | PB3 | UART RX ← PDN_UART | USART0 RxD, Standardposition |
+| 7 | PB2 | UART TX → PDN_UART | USART0 TxD, Standardposition, über 1 kΩ |
 | 8 | PB1 | DIR | |
 | 9 | PB0 | STEP | TCA0 WO0 – erlaubt später Schrittimpulse per Timer-Hardware |
-| 10 | PA0 | UPDI | nur Programmierung, nicht als GPIO nutzen |
-| 11 | PA1 | Messung Gleisspannung (optional) | AIN1 über Spannungsteiler von VS, z. B. 47 kΩ / 10 kΩ |
-| 12 | PA2 | Endlagensensor (optional) | z. B. Hall-Sensor; Pin 2 eines Ports ist vollständig asynchron |
+| 10 | PA0 | UPDI | Programmierung und Debugging, nicht als GPIO nutzen |
+| 11 | PA1 | PoC: Debug TX (Soft-Serial) – später Messung Gleisspannung | AIN1, Spannungsteiler von VS z. B. 47 kΩ / 10 kΩ |
+| 12 | PA2 | PoC: Debug RX (Soft-Serial) – später Endlagensensor | z. B. Hall-Sensor |
 | 13 | PA3 | LED-Ausgang | Gate des 2N7002K; TCA0 WO3 – PWM zum Dimmen möglich |
 | 14 | GND | GND | |
 
-Damit sind alle 11 I/O belegt. Anmerkungen:
+Damit sind alle 11 I/O belegt.
 
-- **UART:** TX über 1 kΩ und RX direkt an PDN_UART, wie im TMC2226-Datenblatt (Abb. 4.1). Alternativ kann die USART im Halbduplex-Modus (`SERIAL_HALF_DUPLEX` bei megaTinyCore) mit nur einem Pin arbeiten; das würde PB3 freimachen.
-- **Kein Debug-Ausgang:** Die einzige USART geht an den TMC2226. Für Debug-Ausgaben im PoC kann PB3 im Halbduplex-Betrieb frei werden, oder PA1/PA2 werden vorübergehend als Software-Serial genutzt.
-- **PROG getrennt von DIR:** Beim ATtiny85 teilen sich beide einen Pin. Das entfällt, der Taster kann ohne Rücksicht auf den Treiber ausgewertet werden.
-- **DCC-Eingang:** Ob der ATtiny1614 den Strom über die internen Schutzdioden (bei 22 kΩ und ca. 18 V rund 0,8 mA) so verträgt wie der ATtiny85, ist im Datenblatt zu prüfen (_offen_).
-- **TMC2226 fest verdrahtet:** MS1, MS2, CLK, SPREAD und STDBY auf GND.
+##### Asynchrone Pins
+
+Laut Datenblatt (Tab. 5-1, Anm. 2, und Kap. 16.3.3.1) haben die Pins Px2 und Px6 – hier PA2, PA6 und PB2 – eine vollständig asynchrone Flankenerkennung: Sie lösen schon bei Impulsen kürzer als ein Systemtakt aus und wecken aus jedem Schlafmodus. Alle anderen Pins brauchen mindestens einen Takt. Für das DCC-Signal bringt das keinen Vorteil (ein halbes 1-Bit dauert 58 µs, rund 1000 Takte), macht den Eingang aber empfindlicher für kurze Störspitzen vom Gleis. DCC liegt deshalb auf dem synchronen PA7, der abgefragte PROG-Taster auf PA6.
+
+##### DCC-Eingang über 22 kΩ
+
+Ohne Optokoppler fließt Strom über die internen Schutzdioden des Pins. Grenzwerte laut Datenblatt (Tab. 36-1):
+
+- Injektionsstrom je Pin: ±1 mA bei 4,9 V < VDD ≤ 5,5 V, ±15 mA bei VDD ≤ 4,9 V; Summe aller Pins ±45 mA.
+- Bei 20 V Gleisspannung und 22 kΩ: (20 V − 0,7 V − 5,6 V) / 22 kΩ ≈ 0,6 mA. Bei 24 V ≈ 0,8 mA. Innerhalb der Grenze, aber mit wenig Reserve.
+- Mit 47 kΩ halbiert sich der Strom. Eingangspegel: high ab 0,7 × VDD (3,5 V), Leckstrom < 0,05 µA – auch mit 47 kΩ unkritisch. Am PoC beide Werte testen.
+
+##### UART
+
+- USART0 liegt standardmäßig auf PB2 (TxD) / PB3 (RxD), alternativ auf PA1 / PA2 (PORTMUX, Tab. 5-1).
+- Anschluss an den TMC2226 wie in dessen Datenblatt (Abb. 4.1): TxD über 1 kΩ, RxD direkt an PDN_UART.
+- Alternative mit einem Pin: One-Wire-Halbduplex mit LBME (USARTn.CTRLA) und Open-Drain ODME (USARTn.CTRLB), Datenblatt Kap. 24.3.3. Dann braucht die Leitung einen externen Pull-up. Würde PB3 freimachen.
+
+##### Debugging
+
+- **Soft-Serial auf PA1/PA2** für Debug-Ausgaben im PoC.
+- **On-Chip-Debugging über UPDI:** Der ATtiny1614 hat laut Datenblatt (Kap. 8.5.8) einen eingebauten Debugger mit zwei Hardware-Haltepunkten sowie Software-Haltepunkten. Mit dem Atmel-ICE nutzbar über Microchip Studio oder MPLAB X; in der Arduino-IDE nicht, das Debug-Protokoll ist laut megaTinyCore nicht offengelegt. Ob sich das ELF aus dem Arduino-Build in Microchip Studio debuggen lässt, ist _offen_.
+
+##### NmraDcc auf dem ATtiny1614
+
+NmraDcc hat keinen eigenen tinyAVR-Zweig (`architectures=*`), nutzt aber nur Arduino-Standardfunktionen. Laut Quellcode (NmraDcc 2.0.x):
+
+- DCC-Interrupt über `attachInterrupt()`; megaTinyCore unterstützt das an jedem Pin, allerdings langsamer als ein direkt geschriebener Interrupt. NmraDcc wechselt bei jeder Flanke die Flankenrichtung erneut per `attachInterrupt()`.
+- EEPROM über einen eigenen Zweig für `ARDUINO_ARCH_MEGAAVR` (Plattform von megaTinyCore).
+- Pegelprüfung im Interrupt per Port-Register oder `digitalRead()`.
+
+Sollte damit laufen; offiziell getestet ist der ATtiny1614 nicht.
 
 #### Offene Punkte
 
-- [ ] NmraDcc-Unterstützung für den ATtiny1614 unter megaTinyCore prüfen (DCC-Eingang, Interrupt-Zuordnung)
+- [x] NmraDcc-Unterstützung für den ATtiny1614 im Quellcode prüfen (siehe oben)
+- [ ] NmraDcc auf dem ATtiny1614 am PoC testen
 - [ ] Pinbelegung am PoC prüfen (Vorschlag siehe oben)
-- [ ] Verträglichkeit des DCC-Eingangs über 22 kΩ und interne Schutzdioden im Datenblatt des ATtiny1614 prüfen
+- [x] Verträglichkeit des DCC-Eingangs über 22 kΩ im Datenblatt prüfen (innerhalb ±1 mA, siehe oben)
+- [ ] DCC-Eingang am PoC mit 22 kΩ und 47 kΩ testen
 - [ ] Firmware von Hardis ATTiny_Mini_Stepper auf megaTinyCore portieren
 - [ ] Bezugsquelle festlegen – Reichelt führt den ATtiny1614 nicht (DigiKey, Mouser, RS, LCSC)
 - [ ] UPDI-Anschluss auf der Platine vorsehen (GND, VCC, UPDI)

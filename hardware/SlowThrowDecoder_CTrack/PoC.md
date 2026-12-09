@@ -43,7 +43,7 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 | 1 | ≥ 47 µF Elko oder Tantal | ≥ 35 V | VS bzw. hinter dem Gleichrichter |
 | 1 | 10 µF Tantal | ≥ 10 V | NCP1117 Ausgang (braucht etwas ESR, kein Keramik) |
 | 2 | 100 nF, X7R | ≥ 16 V | ATtiny1614 VCC, NCP1117 Eingang |
-| 1 | 22 kΩ | – | DCC-Eingang zum ATtiny |
+| 1 | 22 kΩ, alternativ 47 kΩ | – | DCC-Eingang zum ATtiny (beide Werte testen) |
 | 1 | 1 kΩ | – | UART: TXD des ATtiny zu PDN_UART |
 | 1 | 10 kΩ | – | Pull-up ENN (Endstufe aus bis zur Konfiguration) |
 | 1 | 470 Ω | – | UPDI-Serienwiderstand am Programmieranschluss (optional, Empfehlung von megaTinyCore prüfen) |
@@ -78,7 +78,7 @@ Der ATtiny1614 wird über UPDI programmiert (ein Pin plus GND und VCC). Vorhande
 - **Segger J-Link:** unterstützt keine AVR-Controller.
 - **FTDI-Adapter:** als Ausweichlösung mit SerialUPDI (TX über Schottky-Diode oder 4,7 kΩ mit RX verbinden, RX an UPDI). Latency-Timer des Treibers von 16 auf 1 ms stellen, sonst ist es langsam. Ohne UPDI-Aufgabe gut als Debug-Schnittstelle nutzbar.
 
-Auf der Testplatine einen dreipoligen UPDI-Anschluss vorsehen (GND, VCC, UPDI).
+Auf der Testplatine einen dreipoligen UPDI-Anschluss vorsehen (GND, VCC, UPDI) und einen Debug-Anschluss für Soft-Serial an PA1/PA2 (GND, TX, RX) für den FTDI-Adapter.
 
 ### Gleiseingang ohne Zentrale
 
