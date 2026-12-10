@@ -178,7 +178,6 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
-          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -190,7 +189,6 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
-          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -202,7 +200,6 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
-          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -274,7 +271,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "v1.0"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -555,9 +552,9 @@
         "line_style": 0,
         "microvia_diameter": 0.35,
         "microvia_drill": 0.15,
-        "name": "Power",
+        "name": "Motor",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
+        "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.4,
         "tuning_profile": "",
@@ -574,9 +571,9 @@
         "line_style": 0,
         "microvia_diameter": 0.35,
         "microvia_drill": 0.15,
-        "name": "Motor",
+        "name": "Power",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
+        "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.4,
         "tuning_profile": "",
@@ -588,8 +585,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": {},
-    "netclass_assignments": {},
+    "net_colors": null,
+    "netclass_assignments": null,
     "netclass_patterns": [
       {
         "netclass": "Power",
@@ -758,13 +755,13 @@
         "uuid": "639cc71a-bc77-4099-b259-ce8e013ba53c"
       }
     ],
-    "used_designators": "",
+    "used_designators": "R15-21,J8-16,D3-5,#PWR38,#PWR40,#PWR43-55,C11",
     "variants": []
   },
   "sheets": [
     [
       "639cc71a-bc77-4099-b259-ce8e013ba53c",
-      "Stammblatt"
+      "SlowThrowDecoder_PoC"
     ]
   ],
   "text_variables": {
