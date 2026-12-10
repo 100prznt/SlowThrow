@@ -117,6 +117,21 @@ Vorteil gegenüber Soft-Serial auf PA1/PA2: keine zusätzlichen Pins, PA1/PA2 bl
 - Jede Schreibung über das Zählregister IFCNT bestätigen.
 - Mikroschritte über `CHOPCONF.MRES`, Strom über `IHOLD_IRUN`.
 
+## STEP oder INDEX an PB0
+
+Am PoC wählt Jumper J15, ob PB0 an STEP oder an INDEX des TMC2226 liegt. Details: [PoC-README](../hardware/SlowThrowDecoder_PoC/README.md#step-oder-index-an-pb0).
+
+**J15 auf 2–3 (Standard):** PB0 erzeugt STEP über TCA0 WO0, wie unter [Pinbelegung](#pinbelegung).
+
+**J15 auf 1–2 (VACTUAL):**
+
+- PB0 als Eingang, nie als Ausgang (R21 begrenzt im Fehlerfall auf ca. 5 mA).
+- `GCONF.index_step = 1`: INDEX wechselt bei jedem ausgeführten Schritt.
+- Bewegung per UART über VACTUAL (0x22), Richtung über das Vorzeichen. VACTUAL = 0 hält den Motor an, dann reagiert der TMC wieder auf STEP (durch R20 auf Low).
+- Schritte in Hardware zählen: PB0 über das Event-System (PORTB → ASYNCCH1 oder SYNCCH1) auf TCA0, `TCA0.EVCTRL` mit CNTEI = 1 und EVACT = ANYEDGE. TCA0 ist frei, weil kein STEP erzeugt wird.
+- Rampen gibt es im TMC2226 nicht: Beschleunigen und Bremsen durch schrittweises Ändern von VACTUAL.
+- Welche Betriebsart CTrack bekommt, ist _offen_.
+
 ## Spannungsmessung VS
 
 Am PoC optional: Teiler R18 100 kΩ / R19 8,2 kΩ an PA1 (AIN1), per Jumper J14 zugeschaltet. Details: [PoC-README](../hardware/SlowThrowDecoder_PoC/README.md#spannungsmessung-vs-an-pa1).
@@ -145,3 +160,4 @@ Siehe [Pinbelegung (Vorschlag)](../hardware/SlowThrowDecoder_CTrack/README.md#pi
 - [ ] Debug-Ausgabe über die TMC-UART am PoC testen (TMC-Konfiguration danach per IFCNT/Register zurücklesen prüfen)
 - [ ] Adress-Suche 0–3 und IOIN-Auswertung der Jumper am PoC testen
 - [ ] Schwelle für Unterspannung an VS festlegen – _offen_
+- [ ] Schrittzählung über INDEX und TCA0-Event am PoC testen

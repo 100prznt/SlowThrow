@@ -51,9 +51,12 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 | 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | VREF: R14 zuschalten oder externen Widerstand stecken, Referenz _offen_ |
 | 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | LED-Ausgang: externe LED an Pin 1/3 oder Onboard-LED per Jumper 1–2, siehe [README](README.md#led-ausgang-mit-onboard-led) |
 | 1 | Stiftleiste 1 × 2 + Jumper | Raster 2,54 mm | J14 MEAS_VS: Spannungsteiler an PA1, siehe [README](README.md#spannungsmessung-vs-an-pa1) |
+| 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | J15 STEP/INDEX: PB0 an STEP (2–3) oder INDEX (1–2), siehe [README](README.md#step-oder-index-an-pb0) |
 | 4 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | Konfiguration TMC2226: MS1, MS2, SPREAD, STDBY (GND/+5 V), Referenzen _offen_, siehe [README](README.md#konfigurations-jumper-des-tmc2226) |
 | 1 | 1 kΩ | – | UART: TXD des ATtiny zu PDN_UART |
 | 1 | 10 kΩ | – | Pull-up ENN (Endstufe aus bis zur Konfiguration) |
+| 1 | 10 kΩ | – | R20, Pull-down STEP |
+| 1 | 1 kΩ | – | R21, Serienwiderstand INDEX zu J15 |
 | 2 | 10 kΩ | – | Spannungsteiler 5VOUT → VREF (R13/R14, ca. 2,5 V); R14 per Jumper trennbar, siehe [README](README.md#vref-teiler-mit-jumper) |
 | 1 | 1 kΩ | – | Vorwiderstand Onboard-LED (470 Ω für mehr Helligkeit), Referenz _offen_ |
 | 1 | 1 kΩ | – | Vorwiderstand Kontroll-LED +5V (470 Ω für mehr Helligkeit), Referenz _offen_ |

@@ -39,7 +39,7 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 | Versorgung | J1 (Schraubklemme RM 5,08), D1 DF10S, D2 SMBJ18A, C1–C3, U1 NCP1117-5.0, R18/R19/C11/J14 VS-Messung | VS ungeregelt hinter dem Gleichrichter, +5V für ATtiny und VCC_IO; Kontroll-LEDs an VS und +5V, siehe [Kontroll-LEDs](#kontroll-leds-der-versorgung); VS-Messung per Jumper an PA1, siehe [Spannungsmessung](#spannungsmessung-vs-an-pa1) |
 | DCC-Eingang | R1 22 kΩ, R2 47 kΩ, JP1 | Jumper wählt den Vorwiderstand zu PA7 |
 | Mikrocontroller | U2 ATtiny1614, C4 | Pinbelegung siehe [CTrack-README](../SlowThrowDecoder_CTrack/README.md) |
-| TMC2226 | U3, C5–C10, R5 UART, R6 ENN, R13/R14 VREF (R14 per Jumper trennbar) | CLK fest auf GND (interner Takt); MS1, MS2, SPREAD, STDBY per Steckjumper auf GND oder +5 V, siehe [Konfigurations-Jumper](#konfigurations-jumper-des-tmc2226) |
+| TMC2226 | U3, C5–C10, R5 UART, R6 ENN, R13/R14 VREF (R14 per Jumper trennbar), J15/R20/R21 STEP/INDEX | CLK fest auf GND (interner Takt); MS1, MS2, SPREAD, STDBY per Steckjumper auf GND oder +5 V, siehe [Konfigurations-Jumper](#konfigurations-jumper-des-tmc2226) |
 | Sense-Widerstände | R7–R9 (Spule A), R10–R12 (Spule B), JP2, JP3 | per Jumper wählbar, siehe [Sense-Widerstände](#sense-widerstände) |
 | LED, Taster | Q1 2N7002K, R3, J2, SW1, Onboard-LED 0805 mit Vorwiderstand | Externe LED (mit eigenem Vorwiderstand) oder Onboard-LED per Jumper, siehe [LED-Ausgang](#led-ausgang-mit-onboard-led) |
 | Anschlüsse | J3 UPDI, J4 EXT (PA1/PA2), J5 DEBUG (PDN_UART), J6 Motor (Stiftleiste), J7 Motor (SMD-Lötpads) | J6 und J7 parallel |
@@ -205,6 +205,29 @@ Zwei LEDs (0805) zeigen den Zustand der Versorgung:
 - Die Werte für VS gehen von höchstens 18 V aus (Sperrspannung der SMBJ18A). Die Gleisspannung der eigenen Zentrale ist _offen_, siehe [TVS-Diode](#tvs-diode).
 - Diagnose: beide aus – keine Gleisspannung; nur VS an – Spannungsregler defekt oder +5V kurzgeschlossen; beide an – Versorgung in Ordnung.
 
+### STEP oder INDEX an PB0
+
+PB0 ist über J15 (STEP/INDEX) wahlweise mit STEP oder INDEX des TMC2226 verbunden:
+
+```
+INDEX ── R21 1 kΩ ── Pin 1 ┐
+                           ├─ Pin 2 ── PB0
+STEP ──┬────────── Pin 3 ──┘
+       R20 10 kΩ
+       │
+      GND
+```
+
+| Jumper | Betrieb |
+|---|---|
+| 2–3 | PB0 erzeugt die Schritte (TCA0 WO0 → STEP), Standard |
+| 1–2 | Bewegung per UART über VACTUAL, PB0 zählt die Schritte über INDEX |
+
+- **R20:** STEP hat als einziger Konfigurations- und Steuereingang keinen internen Pull-down (Datenblatt TMC2226, Pin-Tabelle: STEP „DI“, DIR „DI (pd)“). R20 hält STEP definiert auf Low: in Stellung 1–2 und während Reset und UPDI-Programmierung, wenn PB0 hochohmig ist.
+- **R21:** Steckt der Jumper auf 1–2 und PB0 ist trotzdem als Ausgang geschaltet, treiben zwei Push-Pull-Ausgänge gegeneinander. R21 begrenzt den Strom auf ca. 5 mA.
+- **INDEX:** Ausgang mit VCC_IO-Pegel (5 V). Funktion per GCONF: Werkszustand ein Impuls je 4 Vollschritte, `index_otpw = 1` Übertemperatur-Vorwarnung, `index_step = 1` wechselt bei jedem ausgeführten Schritt.
+- Software: [Firmware-Notizen](../../firmware/development-notes.md#step-oder-index-an-pb0).
+
 ### Spannungsmessung VS an PA1
 
 Optional misst der ATtiny die Versorgung VS über einen Spannungsteiler an PA1 (AIN1). J14 (MEAS_VS) verbindet den Teiler mit PA1:
@@ -258,6 +281,7 @@ Für erste Tests reicht ein Labornetzteil mit 15–18 V Gleichspannung am Gleise
 - [ ] VREF per Jumper/Rx oder interne Referenz (GCONF.I_scale_analog) – am PoC testen, für CTrack festlegen – _offen_.
 - [ ] UPDI-Serienwiderstand 470 Ω – Empfehlung von megaTinyCore prüfen.
 - [ ] VS-Messung an PA1 mit Multimeter vergleichen, Korrekturfaktor ermitteln.
+- [ ] Betrieb über VACTUAL mit Schrittzählung über INDEX (J15 auf 1–2) testen, danach STEP oder VACTUAL für CTrack festlegen.
 - [ ] Konfigurations-Jumper MS1/MS2/SPREAD/STDBY testen: Stellung per IOIN zurücklesen, UART-Adresse prüfen.
 - [ ] STDBY für CTrack: fest auf GND oder an einen ATtiny-Pin – _offen_.
 - [ ] Platinenlayout in KiCad prüfen, danach Gerber- und Bohrdaten erzeugen
