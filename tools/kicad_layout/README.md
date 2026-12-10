@@ -56,3 +56,5 @@ Baut die Platine in `build/` und routet sie mehrmals parallel, je Lauf mit ander
 
 - Wenn kein Platz ist, blendet `silk.py` Referenzen aus. Welche das sind, gibt das Skript beim Lauf aus.
 - Die Bauteilpositionen sind auf die aktuelle Schaltung zugeschnitten. Neue Bauteile im Schaltplan brauchen einen Eintrag in `placement.py`, sonst bricht `build_pcb.py` ab.
+- Die Regeln aus dem Review (siehe `CLAUDE.md`, Abschnitt „Platinen-Layout“) setzt Freerouting nicht selbst um: Pads werden teils schräg angefahren, Abstände bleiben oft beim Minimum. Das muss eine Nachbearbeitung nach dem Routing übernehmen; sie ist noch nicht umgesetzt.
+- Die Änderungen aus dem Review der bestellten Platine (Commit 7a61934) sind nicht in `placement.py` übernommen: Beschriftung „TRACK“ statt „GLEIS“, SlowThrow-Logo mit Schriftzug „PoC - ATtiny1614 w/ TMC2226“ vorne rechts, RCA-Logo entfernt, Jumper-Tabelle auf der Rückseite gedreht, Versionstext verschoben. Ein Neuaufbau würde sie zurücksetzen.

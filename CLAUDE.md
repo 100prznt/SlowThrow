@@ -21,6 +21,16 @@
 - `firmware/development-notes.md` – Notizen für die spätere Firmware (Core-Einstellungen, Fuses, Timing). Software-relevante Erkenntnisse dort ergänzen.
 - `mechanics/cad/` – STEP- und PNG-Dateien; `docs/` – Logos und Hintergrund-Dokumente, Datenblätter in `docs/datasheets/`.
 
+## Platinen-Layout (Regeln aus dem Review)
+
+Gelten beim Routen, auch für Skripte in `tools/kicad_layout/`. Ziel: möglichst wenig Nacharbeit im Review.
+
+- Nicht runde Pads (SMD-Pads, eckige THT-Pads) rechtwinklig zur Padkante anfahren: erstes Segment parallel zur Padachse, 45°-Knick erst außerhalb des Pads. Keine schrägen Abgänge direkt am Pad.
+- Leiterbahnen enden in der Padmitte.
+- Wo Platz ist, Abstand zu Vias und Pads über den Mindestabstand (0,2 mm) hinaus vergrößern. Engstellen nur dort, wo es nicht anders geht.
+- GND nur über die Flächen mit Thermal-Stegen anbinden, keine eigenen GND-Leiterbahnen.
+- Eine fertig reviewte Platine nicht durch Neugenerieren überschreiben. `layout.sh install` nur nach ausdrücklicher Freigabe.
+
 ## Versionierung der Decoder
 
 Nur hier festgehalten – bewusst **nicht** in den READMEs beschreiben.
