@@ -41,7 +41,7 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 | Mikrocontroller | U2 ATtiny1614, C4 | Pinbelegung siehe [CTrack-README](../SlowThrowDecoder_CTrack/README.md) |
 | TMC2226 | U3, C5–C10, R5 UART, R6 ENN, R13/R14 VREF (R14 per Jumper trennbar), J15/R20/R21 STEP/INDEX | CLK fest auf GND (interner Takt); MS1, MS2, SPREAD, STDBY per Steckjumper auf GND oder +5 V, siehe [Konfigurations-Jumper](#konfigurations-jumper-des-tmc2226) |
 | Sense-Widerstände | R7–R9 (Spule A), R10–R12 (Spule B), JP2, JP3 | per Jumper wählbar, siehe [Sense-Widerstände](#sense-widerstände) |
-| LED, Taster | Q1 2N7002K, R3, J2, SW1, Onboard-LED 0805 mit Vorwiderstand | Externe LED (mit eigenem Vorwiderstand) oder Onboard-LED per Jumper, siehe [LED-Ausgang](#led-ausgang-mit-onboard-led) |
+| LED, Taster | Q1 2N7002K, R3, J13, D3/R15 Onboard-LED, SW1 | Externe LED (mit eigenem Vorwiderstand) oder Onboard-LED per Jumper, siehe [LED-Ausgang](#led-ausgang-mit-onboard-led) |
 | Anschlüsse | J3 UPDI, J4 EXT (PA1/PA2), J16 UART (Mithören und Debug-Ausgabe), J6 Motor (Stiftleiste), J7 Motor (SMD-Lötpads) | J6 und J7 parallel |
 
 ## Platine
@@ -169,7 +169,7 @@ Gleis ──┬── 22 kΩ ── Pin 1 ┐
 
 CLK liegt fest auf GND, der TMC2226 läuft mit dem internen Takt (ca. 12 MHz). Der ATtiny1614 hat keinen Taktausgang (CLKOUT nur bei Varianten ab 20 Pins).
 
-MS1, MS2, SPREAD und STDBY sind per Steckjumper wahlweise auf GND oder +5 V gelegt. Alle vier Eingänge haben interne Pull-downs: ohne Jumper gilt Low.
+MS1, MS2, SPREAD und STDBY sind per Steckjumper (J8 MS1, J9 MS2, J10 SPREAD, J11 STDBY; Pin 1 +5 V, Pin 2 Signal, Pin 3 GND) wahlweise auf GND oder +5 V gelegt. Alle vier Eingänge haben interne Pull-downs: ohne Jumper gilt Low.
 
 | Pin | Low (GND oder offen) | High (+5 V) |
 |---|---|---|
@@ -187,7 +187,7 @@ MS1, MS2, SPREAD und STDBY sind per Steckjumper wahlweise auf GND oder +5 V gele
 
 ### VREF-Teiler mit Jumper
 
-R13 und R14 (je 10 kΩ) teilen 5VOUT des TMC2226 auf ca. 2,5 V an VREF. Mit `GCONF.I_scale_analog = 1` (Werkszustand) skaliert VREF den Motorstrom: ab 2,5 V 100 %, darunter linear weniger (Datenblatt Kap. 9.1). R14 ist über eine 1×3-Stiftleiste angeschlossen:
+R13 und R14 (je 10 kΩ) teilen 5VOUT des TMC2226 auf ca. 2,5 V an VREF. Mit `GCONF.I_scale_analog = 1` (Werkszustand) skaliert VREF den Motorstrom: ab 2,5 V 100 %, darunter linear weniger (Datenblatt Kap. 9.1). R14 ist über die 1×3-Stiftleiste J12 angeschlossen:
 
 ```
 5VOUT ── R13 ──┬── Pin 2 (VREF)
@@ -210,7 +210,7 @@ Mit `GCONF.I_scale_analog = 0` nutzt der TMC die interne Referenz, VREF und der 
 
 ### Kontroll-LEDs der Versorgung
 
-Zwei LEDs (0805) zeigen den Zustand der Versorgung:
+Zwei LEDs (0805) zeigen den Zustand der Versorgung (D4/R16 an VS, D5/R17 an +5V):
 
 | LED | Anschluss | Vorwiderstand | Strom |
 |---|---|---|---|
@@ -280,7 +280,7 @@ GND ───────────────┴──────┘
 
 ### LED-Ausgang mit Onboard-LED
 
-Der LED-Ausgang (Drain von Q1) liegt an einer 1×3-Stiftleiste. Daran hängt wahlweise die externe LED oder per Jumper eine Onboard-LED:
+Der LED-Ausgang (Drain von Q1) liegt an der 1×3-Stiftleiste J13. Daran hängt wahlweise die externe LED oder per Jumper eine Onboard-LED:
 
 | Pin | Signal |
 |---|---|
@@ -293,7 +293,7 @@ Der LED-Ausgang (Drain von Q1) liegt an einer 1×3-Stiftleiste. Daran hängt wah
 - Externe LED an Pin 1 (Kathode) und Pin 3 (Anode), Mittelpin frei. Sie braucht weiterhin einen eigenen Vorwiderstand.
 - Pin 1 und Pin 3 liegen nicht nebeneinander. Ein Jumper kann den Drain daher nicht direkt auf +5V legen (bei eingeschaltetem 2N7002K wäre das ein Kurzschluss).
 
-Onboard-LED: Bauform 0805, Vorwiderstand 1 kΩ zwischen +5V und Anode. Das ergibt ca. 3 mA bei roter (Vf ≈ 2,0 V) und ca. 2 mA bei grüner, blauer oder weißer LED (Vf ≈ 3,0 V). Für mehr Helligkeit 470 Ω. Genaue Vf aus dem Datenblatt der bestellten LED.
+Onboard-LED D3: Bauform 0805, Vorwiderstand R15 1 kΩ zwischen +5V und Anode. Das ergibt ca. 3 mA bei roter (Vf ≈ 2,0 V) und ca. 2 mA bei grüner, blauer oder weißer LED (Vf ≈ 3,0 V). Für mehr Helligkeit 470 Ω. Genaue Vf aus dem Datenblatt der bestellten LED.
 
 ### Gleiseingang ohne Zentrale
 
