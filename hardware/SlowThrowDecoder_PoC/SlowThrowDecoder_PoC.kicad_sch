@@ -6861,7 +6861,7 @@
 		)
 		(uuid "1c4f50a3-504c-4c62-85b9-34f356a490e0")
 	)
-	(label "TRACK_B"
+	(label "TRACK_A"
 		(at 25.4 50.8 180)
 		(effects
 			(font
@@ -7271,7 +7271,7 @@
 		)
 		(uuid "bbeeb278-4b9a-4400-a03d-917a83165cc5")
 	)
-	(label "TRACK_A"
+	(label "TRACK_B"
 		(at 25.4 48.26 180)
 		(effects
 			(font
