@@ -45,8 +45,10 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 | 1 | Schraubklemme 2-polig | Raster 5,08 mm | Gleisanschluss J1 (Footprint Phoenix MKDS 1,5/2-5,08) |
 | 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | Auswahl des DCC-Eingangswiderstands |
 | 2 | Stiftleiste 2 × 2 + 2 Jumper | Raster 2,54 mm | Auswahl der Sense-Widerstände (JP2, JP3) |
+| 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | VREF: R14 zuschalten oder externen Widerstand stecken, Referenz _offen_ |
+| 4 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | Konfiguration TMC2226: MS1, MS2, SPREAD, STDBY (GND/+5 V), Referenzen _offen_, siehe [README](README.md#konfigurations-jumper-des-tmc2226) |
 | 1 | 1 kΩ | – | UART: TXD des ATtiny zu PDN_UART |
 | 1 | 10 kΩ | – | Pull-up ENN (Endstufe aus bis zur Konfiguration) |
-| 2 | 10 kΩ | – | Spannungsteiler 5VOUT → VREF (ca. 2,5 V); nur nötig, wenn VREF genutzt wird (GCONF.I_scale_analog), sonst VREF auf GND – _offen_ |
+| 2 | 10 kΩ | – | Spannungsteiler 5VOUT → VREF (R13/R14, ca. 2,5 V); R14 per Jumper trennbar, siehe [README](README.md#vref-teiler-mit-jumper) |
 | 1 | 100 kΩ | – | Pull-down Gate 2N7002K (LED aus während Reset und Programmierung) |
 | 1 | 470 Ω | – | UPDI-Serienwiderstand am Programmieranschluss (optional, Empfehlung von megaTinyCore prüfen) |

@@ -39,7 +39,7 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 | Versorgung | J1 (Schraubklemme RM 5,08), D1 DF10S, D2 SMBJ18A, C1–C3, U1 NCP1117-5.0 | VS ungeregelt hinter dem Gleichrichter, +5V für ATtiny und VCC_IO |
 | DCC-Eingang | R1 22 kΩ, R2 47 kΩ, JP1 | Jumper wählt den Vorwiderstand zu PA7 |
 | Mikrocontroller | U2 ATtiny1614, C4 | Pinbelegung siehe [CTrack-README](../SlowThrowDecoder_CTrack/README.md) |
-| TMC2226 | U3, C5–C10, R5 UART, R6 ENN, R13/R14 VREF | MS1/MS2 = GND → UART-Adresse 0 |
+| TMC2226 | U3, C5–C10, R5 UART, R6 ENN, R13/R14 VREF (R14 per Jumper trennbar) | CLK fest auf GND (interner Takt); MS1, MS2, SPREAD, STDBY per Steckjumper auf GND oder +5 V, siehe [Konfigurations-Jumper](#konfigurations-jumper-des-tmc2226) |
 | Sense-Widerstände | R7–R9 (Spule A), R10–R12 (Spule B), JP2, JP3 | per Jumper wählbar, siehe [Sense-Widerstände](#sense-widerstände) |
 | LED, Taster | Q1 2N7002K, R3, J2, SW1 | LED-Anode an +5V, Vorwiderstand an der LED |
 | Anschlüsse | J3 UPDI, J4 EXT (PA1/PA2), J5 DEBUG (PDN_UART), J6 Motor (Stiftleiste), J7 Motor (SMD-Lötpads) | J6 und J7 parallel |
@@ -149,6 +149,49 @@ Gleis ──┬── 22 kΩ ── Pin 1 ┐
 - Jumper 2–3: 47 kΩ, ca. 0,3 mA – mehr Reserve zur Grenze von ±1 mA (ATtiny1614-Datenblatt, Tab. 36-1)
 - Kein Jumper: DCC-Eingang getrennt
 
+### Konfigurations-Jumper des TMC2226
+
+CLK liegt fest auf GND, der TMC2226 läuft mit dem internen Takt (ca. 12 MHz). Der ATtiny1614 hat keinen Taktausgang (CLKOUT nur bei Varianten ab 20 Pins).
+
+MS1, MS2, SPREAD und STDBY sind per Steckjumper wahlweise auf GND oder +5 V gelegt. Alle vier Eingänge haben interne Pull-downs: ohne Jumper gilt Low.
+
+| Pin | Low (GND oder offen) | High (+5 V) |
+|---|---|---|
+| MS1 | Bit 0 der UART-Adresse = 0 | Bit 0 = 1 |
+| MS2 | Bit 1 der UART-Adresse = 0 | Bit 1 = 1 |
+| SPREAD | `GCONF.en_SpreadCycle` wirkt wie gesetzt | `en_SpreadCycle` invertiert |
+| STDBY | Normalbetrieb | Standby: interner Regler und alle Einheiten aus |
+
+- **MS1/MS2:** UART-Adresse 0–3 (MS2 = Bit 1, MS1 = Bit 0). Ohne UART-Konfiguration bestimmen sie die Mikroschritte (MS2,MS1: 00 = 1/8, 01 = 1/32, 10 = 1/64, 11 = 1/16). Mit `GCONF.mstep_reg_select = 1` gilt stattdessen MRES.
+- **SPREAD:** High kehrt die Wirkung von `GCONF.en_SpreadCycle` um (StealthChop ↔ SpreadCycle).
+- **STDBY:** High schaltet den internen 5-V-Regler ab (ca. 2 mW bei 12 V). Der TMC antwortet dann nicht auf der UART. Laut Datenblatt (Kap. 3.6) müssen ENN und VREF im Standby Low sein; ENN wird hier aber über R6 auf +5 V gezogen. Nach dem Standby sind alle Register zurückgesetzt. Der Jumper auf +5 V taugt daher nur zum Messen des Standby-Stroms. Für einen echten Standby-Betrieb STDBY an einen ATtiny-Pin legen.
+- Der High-Pegel muss VCC_IO (+5 V) sein, nie VS.
+- Am sichersten ist je Signal eine 1×3-Stiftleiste (GND – Signal – +5 V). Bei einer 2×N-Leiste kann ein falsch gesteckter Jumper +5 V auf GND kurzschließen; dann einen Serienwiderstand 1–10 kΩ vorsehen.
+- Die Stellungen lassen sich per UART im Register IOIN (0x06) zurücklesen, siehe [Firmware-Notizen](../../firmware/development-notes.md#konfigurations-jumper).
+
+### VREF-Teiler mit Jumper
+
+R13 und R14 (je 10 kΩ) teilen 5VOUT des TMC2226 auf ca. 2,5 V an VREF. Mit `GCONF.I_scale_analog = 1` (Werkszustand) skaliert VREF den Motorstrom: ab 2,5 V 100 %, darunter linear weniger (Datenblatt Kap. 9.1). R14 ist über eine 1×3-Stiftleiste angeschlossen:
+
+```
+5VOUT ── R13 ──┬── Pin 2 (VREF)
+               │
+     R14 ── Pin 1
+      │
+     GND ───── Pin 3
+```
+
+| Bestückung | VREF | Strom |
+|---|---|---|
+| Jumper 1–2 | 2,5 V (R14 aktiv) | 100 % |
+| Kein Jumper | 5 V über R13 | 100 % |
+| Widerstand Rx an Pin 2–3 | 5 V · Rx / (10 kΩ + Rx) | VREF / 2,5 V |
+| Jumper 2–3 | 0 V | 0 % – Motor stromlos |
+
+Richtwerte für Rx: 6,8 kΩ → 2,0 V (81 %), 4,7 kΩ → 1,6 V (64 %), 3,3 kΩ → 1,24 V (50 %). Unter ca. 1 V wird die Stromeinstellung ungenau. Das Datenblatt empfiehlt, R_sense so zu wählen, dass der Maximalstrom bei VREF 2,0–2,4 V erreicht wird.
+
+Mit `GCONF.I_scale_analog = 0` nutzt der TMC die interne Referenz, VREF und der Jumper sind dann wirkungslos. Im Standby fällt VREF mit 5VOUT von selbst auf 0 V.
+
 ### Gleiseingang ohne Zentrale
 
 Für erste Tests reicht ein Labornetzteil mit 15–18 V Gleichspannung am Gleiseingang. DCC-Befehle erst, wenn UPDI, UART und Motor laufen.
@@ -161,6 +204,8 @@ Für erste Tests reicht ein Labornetzteil mit 15–18 V Gleichspannung am Gleise
 - [ ] Debug-Ausgabe über die TMC-UART testen, TMC-Register danach zurücklesen
 - [ ] Pinbelegung des ATtiny1614 am PoC prüfen ([Vorschlag](../SlowThrowDecoder_CTrack/README.md#pinbelegung-vorschlag))
 - [ ] D1: Footprint Vishay DFS – gegen das bestellte Bauteil prüfen.
-- [ ] VREF-Teiler R13/R14 oder interne Referenz (GCONF.I_scale_analog) – _offen_.
+- [ ] VREF per Jumper/Rx oder interne Referenz (GCONF.I_scale_analog) – am PoC testen, für CTrack festlegen – _offen_.
 - [ ] UPDI-Serienwiderstand 470 Ω – Empfehlung von megaTinyCore prüfen.
+- [ ] Konfigurations-Jumper MS1/MS2/SPREAD/STDBY testen: Stellung per IOIN zurücklesen, UART-Adresse prüfen.
+- [ ] STDBY für CTrack: fest auf GND oder an einen ATtiny-Pin – _offen_.
 - [ ] Platinenlayout in KiCad prüfen, danach Gerber- und Bohrdaten erzeugen

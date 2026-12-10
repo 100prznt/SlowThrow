@@ -78,7 +78,7 @@ Details: [Konfiguration per UART](../hardware/SlowThrowDecoder_CTrack/README.md#
 
 - Hardware-USART0 auf PB2 (TX) / PB3 (RX), TX über 1 kΩ an PDN_UART.
 - Nach dem Einschalten zuerst `GCONF.pdn_disable = 1` und `GCONF.mstep_reg_select = 1` setzen, sonst wirken PDN und die MS-Pins weiter.
-- Slave-Adresse 0 (MS1/MS2 auf GND).
+- Slave-Adresse 0 (MS1/MS2 auf GND). Am PoC per Jumper einstellbar, siehe [Konfigurations-Jumper](#konfigurations-jumper).
 
 ### UART im Betrieb
 
@@ -91,6 +91,16 @@ Die Register des TMC2226 bleiben gesetzt, solange er versorgt ist. Die UART wird
 Nicht nötig im Betrieb: Stillstandsstrom (IHOLD, automatisch), Stall-Erkennung (über den DIAG-Pin). Die Leitung ist also fast immer frei.
 
 Die UART-Leitung muss in Ruhe High sein (Datenblatt Kap. 4.1). Wird USART0 per PORTMUX auf andere Pins gelegt, PB2 als Ausgang High setzen oder einen Pull-up vorsehen.
+
+### Konfigurations-Jumper
+
+Am PoC liegen MS1, MS2, SPREAD und STDBY per Steckjumper auf GND oder +5 V, CLK fest auf GND. Details: [PoC-README](../hardware/SlowThrowDecoder_PoC/README.md#konfigurations-jumper-des-tmc2226).
+
+- **Adresse:** MS1/MS2 bestimmen die Slave-Adresse 0–3. Die Firmware nutzt entweder die feste Adresse aus der Konfiguration oder sucht beim Start die Adressen 0–3 ab (Lesezugriff auf IFCNT oder IOIN).
+- **Jumper lesen:** Register IOIN (0x06): Bit 2 MS1, Bit 3 MS2, Bit 8 SPREAD_EN. Bits 31..24 VERSION = 0x21 bestätigen den TMC2226. Sinnvoll als Debug-Ausgabe beim Start.
+- **Mikroschritte:** `GCONF.mstep_reg_select = 1` setzen, sonst wirken MS1/MS2 weiter als Mikroschritt-Auswahl.
+- **SPREAD:** Ein High-Pegel invertiert `GCONF.en_SpreadCycle`. Den gewünschten Modus aus IOIN-Bit 8 und `en_SpreadCycle` zusammen ableiten.
+- **STDBY:** Im Standby keine UART, nach dem Verlassen alle Register auf Werkszustand. Danach komplett neu konfigurieren (`GSTAT.reset` prüfen). ENN muss im Standby Low sein – nur möglich, wenn ENN von einem ATtiny-Pin getrieben wird. Vor dem Standby den Motor anhalten.
 
 ### Debug-Ausgabe über die TMC-UART
 
@@ -122,3 +132,4 @@ Siehe [Pinbelegung (Vorschlag)](../hardware/SlowThrowDecoder_CTrack/README.md#pi
 - [ ] CV-Belegung für Adresse, Stellzeit und TMC-Register
 - [ ] Laufzeit des DCC-Interrupts am PoC messen
 - [ ] Debug-Ausgabe über die TMC-UART am PoC testen (TMC-Konfiguration danach per IFCNT/Register zurücklesen prüfen)
+- [ ] Adress-Suche 0–3 und IOIN-Auswertung der Jumper am PoC testen
