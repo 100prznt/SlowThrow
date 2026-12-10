@@ -42,7 +42,7 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 | TMC2226 | U3, C5–C10, R5 UART, R6 ENN, R13/R14 VREF (R14 per Jumper trennbar), J15/R20/R21 STEP/INDEX | CLK fest auf GND (interner Takt); MS1, MS2, SPREAD, STDBY per Steckjumper auf GND oder +5 V, siehe [Konfigurations-Jumper](#konfigurations-jumper-des-tmc2226) |
 | Sense-Widerstände | R7–R9 (Spule A), R10–R12 (Spule B), JP2, JP3 | per Jumper wählbar, siehe [Sense-Widerstände](#sense-widerstände) |
 | LED, Taster | Q1 2N7002K, R3, J2, SW1, Onboard-LED 0805 mit Vorwiderstand | Externe LED (mit eigenem Vorwiderstand) oder Onboard-LED per Jumper, siehe [LED-Ausgang](#led-ausgang-mit-onboard-led) |
-| Anschlüsse | J3 UPDI, J4 EXT (PA1/PA2), J5 DEBUG (PDN_UART), J6 Motor (Stiftleiste), J7 Motor (SMD-Lötpads) | J6 und J7 parallel |
+| Anschlüsse | J3 UPDI, J4 EXT (PA1/PA2), J16 UART (Mithören und Debug-Ausgabe), J6 Motor (Stiftleiste), J7 Motor (SMD-Lötpads) | J6 und J7 parallel |
 
 ## Platine
 
@@ -115,13 +115,29 @@ Auf der Testplatine einen dreipoligen UPDI-Anschluss vorsehen (GND, VCC, UPDI).
 
 Kein eigener Debug-Anschluss mit Soft-Serial: SoftwareSerial sperrt beim Senden die Interrupts länger als ein DCC-Halbbit. Stattdessen gibt der ATtiny Text über die Hardware-USART aus, die auch den TMC2226 anspricht. Der FTDI-Adapter hört nur mit.
 
-- Zweipoliger Messpunkt bzw. Stiftleiste an der UART-Leitung: **GND** und **PDN_UART** (Seite TMC, hinter dem 1-kΩ-Widerstand).
+- Anschluss über J16, siehe [UART mithören](#uart-mithören-j16): FTDI-RX an Pin 2 (PDN_UART) oder Pin 1 (UART_TX), GND an Pin 3.
 - Nur FTDI-RX anschließen, FTDI-TX bleibt frei. Sonst treiben FTDI und ATtiny gegeneinander.
 - FTDI-Adapter mit 5-V-Pegel verwenden oder prüfen, ob der RX-Eingang 5 V verträgt.
 - Baudrate gemeinsam mit dem TMC, z. B. 115200 Bd. Nur Text ausgeben, keine Binärdaten.
 - Hintergrund und Regeln für die Software: [Firmware-Notizen](../../firmware/development-notes.md#debug-ausgabe-über-die-tmc-uart).
 
 PA1 und PA2 sind damit frei. Auf der Testplatine auf eine Stiftleiste führen (GND, 5 V, PA1, PA2), für spätere Versuche mit Spannungsmessung und Endlagensensor. Die Spannungsmessung an PA1 ist per Jumper vorgesehen, siehe [Spannungsmessung](#spannungsmessung-vs-an-pa1).
+
+### UART mithören (J16)
+
+J16 führt beide Seiten des UART-Serienwiderstands R5 (1 kΩ) heraus. Damit lässt sich die Kommunikation zwischen ATtiny und TMC2226 mit einem Logikanalysator mithören und nach Richtung trennen:
+
+| Pin | Signal | Inhalt |
+|---|---|---|
+| 1 | UART_TX (Seite ATtiny, vor R5) | nur ATtiny → TMC |
+| 2 | PDN_UART (Seite TMC, hinter R5) | beide Richtungen |
+| 3 | GND | Bezug |
+
+- Während der TMC antwortet, hält der TX des ATtiny Pin 1 auf High. Die Antwort erscheint nur an Pin 2.
+- Zwei Kanäle an Pin 1 und 2, UART-Decoder mit 8N1 und der eingestellten Baudrate.
+- Nur hochohmig anschließen: Logikanalysator oder RX eines USB-UART-Adapters. Nie einen TX-Ausgang anschließen.
+- Pegel 5 V. Bei Logikanalysator und USB-UART-Adapter prüfen, ob die Eingänge 5 V vertragen.
+- J16 ersetzt den früheren zweipoligen DEBUG-Anschluss J5.
 
 ### Takt und Brown-out-Erkennung (Fuses)
 
@@ -205,6 +221,19 @@ Zwei LEDs (0805) zeigen den Zustand der Versorgung:
 - Die Werte für VS gehen von höchstens 18 V aus (Sperrspannung der SMBJ18A). Die Gleisspannung der eigenen Zentrale ist _offen_, siehe [TVS-Diode](#tvs-diode).
 - Diagnose: beide aus – keine Gleisspannung; nur VS an – Spannungsregler defekt oder +5V kurzgeschlossen; beide an – Versorgung in Ordnung.
 
+### DIAG an PA5
+
+DIAG (Pin 15 des TMC2226) liegt direkt an PA5. Er ist ein Push-Pull-Ausgang mit VCC_IO-Pegel (5 V, Datenblatt Pin-Tabelle „DO“), Pegelwandler oder Pull-up sind nicht nötig.
+
+High an DIAG bedeutet (Datenblatt Kap. 15.4, Bild 15.1):
+
+- **Treiberfehler:** Übertemperatur (ot), Kurzschluss nach GND oder VS (s2g, s2vs), Unterspannung der Ladungspumpe (uv_cp). Bleibt gesetzt, bis ENN einmal High war (über PA4).
+- **Stall (StallGuard4):** Impuls, wenn SG_RESULT unter 2 × SGTHRS fällt. Nur im StealthChop-Modus (SPREAD-Jumper auf GND, `en_SpreadCycle = 0`) und mit passend gesetztem TCOOLTHRS.
+
+Ob DIAG bei abgeschaltetem TMC (STDBY, VS fehlt) definiert ist, sagt das Datenblatt nicht. Ein Pull-down von 100 kΩ an PA5 wäre eine einfache Absicherung – _offen_.
+
+Nutzen: Endlagenerkennung, damit der Motor nach dem mechanischen Anschlag nicht weiterläuft (siehe [Stummiforum-Threads](../../docs/stummiforum-threads.md)). Bei sehr langsamer Bewegung erzeugt der Motor wenig Gegen-EMK, das StallGuard-Signal wird schwach. Ob StallGuard bei der Stellgeschwindigkeit sicher auslöst, ist am PoC zu testen. Software: [Firmware-Notizen](../../firmware/development-notes.md#diag-an-pa5).
+
 ### STEP oder INDEX an PB0
 
 PB0 ist über J15 (STEP/INDEX) wahlweise mit STEP oder INDEX des TMC2226 verbunden:
@@ -282,6 +311,8 @@ Für erste Tests reicht ein Labornetzteil mit 15–18 V Gleichspannung am Gleise
 - [ ] UPDI-Serienwiderstand 470 Ω – Empfehlung von megaTinyCore prüfen.
 - [ ] VS-Messung an PA1 mit Multimeter vergleichen, Korrekturfaktor ermitteln.
 - [ ] Betrieb über VACTUAL mit Schrittzählung über INDEX (J15 auf 1–2) testen, danach STEP oder VACTUAL für CTrack festlegen.
+- [ ] StallGuard bei Stellgeschwindigkeit testen (SG_RESULT per UART ablesen, SGTHRS und TCOOLTHRS einstellen).
+- [ ] Pull-down 100 kΩ an DIAG/PA5 – _offen_.
 - [ ] Konfigurations-Jumper MS1/MS2/SPREAD/STDBY testen: Stellung per IOIN zurücklesen, UART-Adresse prüfen.
 - [ ] STDBY für CTrack: fest auf GND oder an einen ATtiny-Pin – _offen_.
 - [ ] Platinenlayout in KiCad prüfen, danach Gerber- und Bohrdaten erzeugen

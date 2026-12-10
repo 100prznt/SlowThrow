@@ -113,9 +113,20 @@ Möglich, nur als Ausgabe: FTDI-RX an die PDN_UART-Leitung, FTDI-TX nicht anschl
 - Im Terminal erscheinen auch die TMC-Datagramme als Binärzeichen.
 - Die Hardware-USART sendet per Interrupt aus einem Puffer und sperrt die Interrupts nicht wie SoftwareSerial. Die Laufzeit des USART-Interrupts kommt aber zur Latenz des DCC-Interrupts dazu (nicht gemessen).
 
-Vorteil gegenüber Soft-Serial auf PA1/PA2: keine zusätzlichen Pins, PA1/PA2 bleiben frei für VS-Messung und Endlagensensor, und es geht auch auf der fertigen Platine über einen Messpunkt an der UART-Leitung.
+Vorteil gegenüber Soft-Serial auf PA1/PA2: keine zusätzlichen Pins, PA1/PA2 bleiben frei für VS-Messung und Endlagensensor, und es geht auch auf der fertigen Platine über einen Messpunkt an der UART-Leitung. Am PoC über J16, siehe [UART mithören](../hardware/SlowThrowDecoder_PoC/README.md#uart-mithören-j16).
 - Jede Schreibung über das Zählregister IFCNT bestätigen.
 - Mikroschritte über `CHOPCONF.MRES`, Strom über `IHOLD_IRUN`.
+
+## DIAG an PA5
+
+DIAG des TMC2226 liegt an PA5. Details: [PoC-README](../hardware/SlowThrowDecoder_PoC/README.md#diag-an-pa5).
+
+- PA5 als Eingang mit Interrupt auf die steigende Flanke. Der Stall wird nur als Impuls gemeldet, Pollen kann ihn verpassen.
+- Bei einem Interrupt per UART `DRV_STATUS` und `GSTAT` lesen: Stall oder Treiberfehler.
+- Treiberfehler bleiben gesetzt, bis ENN (PA4) einmal High war.
+- StallGuard nur im StealthChop-Modus: `en_SpreadCycle = 0` und SPREAD-Jumper auf GND (High invertiert, siehe [Konfigurations-Jumper](#konfigurations-jumper)).
+- Einstellen: SG_RESULT (0x41) während der Fahrt lesen, SGTHRS (0x40) und TCOOLTHRS (0x14) passend zur Stellgeschwindigkeit setzen.
+- Bei sehr langsamer Bewegung wird das StallGuard-Signal schwach. Ob die Endlagenerkennung so funktioniert, ist am PoC zu testen – _offen_.
 
 ## STEP oder INDEX an PB0
 

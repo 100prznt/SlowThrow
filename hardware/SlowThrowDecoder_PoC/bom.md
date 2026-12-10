@@ -52,6 +52,7 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 | 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | LED-Ausgang: externe LED an Pin 1/3 oder Onboard-LED per Jumper 1–2, siehe [README](README.md#led-ausgang-mit-onboard-led) |
 | 1 | Stiftleiste 1 × 2 + Jumper | Raster 2,54 mm | J14 MEAS_VS: Spannungsteiler an PA1, siehe [README](README.md#spannungsmessung-vs-an-pa1) |
 | 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | J15 STEP/INDEX: PB0 an STEP (2–3) oder INDEX (1–2), siehe [README](README.md#step-oder-index-an-pb0) |
+| 1 | Stiftleiste 1 × 3 | Raster 2,54 mm | J16 UART: Mithören der TMC-UART und Debug-Ausgabe, siehe [README](README.md#uart-mithören-j16) |
 | 4 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | Konfiguration TMC2226: MS1, MS2, SPREAD, STDBY (GND/+5 V), Referenzen _offen_, siehe [README](README.md#konfigurations-jumper-des-tmc2226) |
 | 1 | 1 kΩ | – | UART: TXD des ATtiny zu PDN_UART |
 | 1 | 10 kΩ | – | Pull-up ENN (Endstufe aus bis zur Konfiguration) |
