@@ -48,15 +48,15 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 
 | Merkmal | Wert |
 |---|---|
-| Größe | 75 × 55 mm, 2 Lagen, 4 × M3 in den Ecken |
+| Größe | 95 × 65 mm, 2 Lagen, 4 × M3 in den Ecken |
 | Bestückung | alle SMD-Bauteile oben (Hotplate), THT: Schraubklemme, Stiftleisten, Taster, Elko |
 | Leiterbahnen | 0,25 mm; 0,4 mm für VS, GND, Gleis, Motor und Sense |
 | Vias | 0,6/0,3 mm, für VS, GND, Motor und Sense 0,8/0,4 mm |
 | Abstand | min. 0,15 mm (TMC2226-Pins im Raster 0,65 mm) |
 | GND | Fläche auf beiden Lagen, Exposed Pad des TMC2226 mit Thermal-Vias zur Unterseite |
-| Bestückungsdruck | oben Referenzen und Anschlussbelegung; unten SlowThrow- und RCA-Logo, Version, Tabelle der Jumper JP1–JP3 |
+| Bestückungsdruck | oben Referenzen und Anschlussbelegung; unten SlowThrow- und RCA-Logo, Version, Tabellen der Jumper JP1–JP3 und J8–J15 |
 
-Erster Entwurf per Skript mit dem Autorouter Freerouting, danach Bearbeitung von Hand in KiCad. Vor der Bestellung prüfen, vor allem die Wege von VS-Kondensatoren und Sense-Widerständen zum TMC2226.
+Platzierung per Skript, Routing mit dem Autorouter Freerouting (Neuaufbau nach den Schaltplanänderungen, 2026-12-10). Vor der Bestellung prüfen, vor allem die Wege von VS-Kondensatoren und Sense-Widerständen zum TMC2226.
 
 Schaltplan-PDF und Bilder erzeugt [`tools/kicad_export`](../../tools/kicad_export/).
 
@@ -223,14 +223,14 @@ Zwei LEDs (0805) zeigen den Zustand der Versorgung (D4/R16 an VS, D5/R17 an +5V)
 
 ### DIAG an PA5
 
-DIAG (Pin 15 des TMC2226) liegt direkt an PA5. Er ist ein Push-Pull-Ausgang mit VCC_IO-Pegel (5 V, Datenblatt Pin-Tabelle „DO“), Pegelwandler oder Pull-up sind nicht nötig.
+DIAG (Pin 15 des TMC2226) liegt direkt an PA5, mit R22 (10 kΩ) als Pull-down nach GND. Er ist ein Push-Pull-Ausgang mit VCC_IO-Pegel (5 V, Datenblatt Pin-Tabelle „DO“), Pegelwandler oder Pull-up sind nicht nötig.
 
 High an DIAG bedeutet (Datenblatt Kap. 15.4, Bild 15.1):
 
 - **Treiberfehler:** Übertemperatur (ot), Kurzschluss nach GND oder VS (s2g, s2vs), Unterspannung der Ladungspumpe (uv_cp). Bleibt gesetzt, bis ENN einmal High war (über PA4).
 - **Stall (StallGuard4):** Impuls, wenn SG_RESULT unter 2 × SGTHRS fällt. Nur im StealthChop-Modus (SPREAD-Jumper auf GND, `en_SpreadCycle = 0`) und mit passend gesetztem TCOOLTHRS.
 
-Ob DIAG bei abgeschaltetem TMC (STDBY, VS fehlt) definiert ist, sagt das Datenblatt nicht. Ein Pull-down von 100 kΩ an PA5 wäre eine einfache Absicherung – _offen_.
+Ob DIAG bei abgeschaltetem TMC (STDBY, VS fehlt) definiert ist, sagt das Datenblatt nicht. R22 hält PA5 in diesem Fall auf Low. Treibt DIAG High, fließen ca. 0,5 mA durch R22.
 
 Nutzen: Endlagenerkennung, damit der Motor nach dem mechanischen Anschlag nicht weiterläuft (siehe [Stummiforum-Threads](../../docs/stummiforum-threads.md)). Bei sehr langsamer Bewegung erzeugt der Motor wenig Gegen-EMK, das StallGuard-Signal wird schwach. Ob StallGuard bei der Stellgeschwindigkeit sicher auslöst, ist am PoC zu testen. Software: [Firmware-Notizen](../../firmware/development-notes.md#diag-an-pa5).
 
@@ -312,7 +312,6 @@ Für erste Tests reicht ein Labornetzteil mit 15–18 V Gleichspannung am Gleise
 - [ ] VS-Messung an PA1 mit Multimeter vergleichen, Korrekturfaktor ermitteln.
 - [ ] Betrieb über VACTUAL mit Schrittzählung über INDEX (J15 auf 1–2) testen, danach STEP oder VACTUAL für CTrack festlegen.
 - [ ] StallGuard bei Stellgeschwindigkeit testen (SG_RESULT per UART ablesen, SGTHRS und TCOOLTHRS einstellen).
-- [ ] Pull-down 100 kΩ an DIAG/PA5 – _offen_.
 - [ ] Konfigurations-Jumper MS1/MS2/SPREAD/STDBY testen: Stellung per IOIN zurücklesen, UART-Adresse prüfen.
 - [ ] STDBY für CTrack: fest auf GND oder an einen ATtiny-Pin – _offen_.
 - [ ] Platinenlayout in KiCad prüfen, danach Gerber- und Bohrdaten erzeugen

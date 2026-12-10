@@ -56,6 +56,7 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 | 4 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | J8–J11, Konfiguration TMC2226: MS1, MS2, SPREAD, STDBY (GND/+5 V), siehe [README](README.md#konfigurations-jumper-des-tmc2226) |
 | 1 | 1 kΩ | – | UART: TXD des ATtiny zu PDN_UART |
 | 1 | 10 kΩ | – | Pull-up ENN (Endstufe aus bis zur Konfiguration) |
+| 1 | 10 kΩ | – | R22, Pull-down DIAG an PA5 |
 | 1 | 10 kΩ | – | R20, Pull-down STEP |
 | 1 | 1 kΩ | – | R21, Serienwiderstand INDEX zu J15 |
 | 2 | 10 kΩ | – | Spannungsteiler 5VOUT → VREF (R13/R14, ca. 2,5 V); R14 per Jumper trennbar, siehe [README](README.md#vref-teiler-mit-jumper) |
