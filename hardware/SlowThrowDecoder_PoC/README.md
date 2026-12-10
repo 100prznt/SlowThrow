@@ -38,7 +38,8 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 | Versorgung | J1, D1 DF10S, D2 SMBJ18A, C1–C3, U1 NCP1117-5.0 | VS ungeregelt hinter dem Gleichrichter, +5V für ATtiny und VCC_IO |
 | DCC-Eingang | R1 22 kΩ, R2 47 kΩ, JP1 | Jumper wählt den Vorwiderstand zu PA7 |
 | Mikrocontroller | U2 ATtiny1614, C4 | Pinbelegung siehe [CTrack-README](../SlowThrowDecoder_CTrack/README.md) |
-| TMC2226 | U3, C5–C10, R7/R8 Sense, R9/R10 VREF, R5 UART, R6 ENN | MS1/MS2 = GND → UART-Adresse 0 |
+| TMC2226 | U3, C5–C10, R5 UART, R6 ENN, R13/R14 VREF | MS1/MS2 = GND → UART-Adresse 0 |
+| Sense-Widerstände | R7–R9 (Spule A), R10–R12 (Spule B), JP2, JP3 | per Jumper wählbar, siehe [Sense-Widerstände](#sense-widerstände) |
 | LED, Taster | Q1 2N7002K, R3, J2, SW1 | LED-Anode an +5V, Vorwiderstand an der LED |
 | Anschlüsse | J3 UPDI, J4 EXT (PA1/PA2), J5 DEBUG (PDN_UART), J6 Motor | |
 
@@ -54,7 +55,22 @@ Das Exposed Pad ist laut Datenblatt nicht nur Kühlfläche, sondern GND für End
 
 ### Sense-Widerstände
 
-Bei 0,3 A RMS fallen in einem 0,75-Ω-Widerstand rechnerisch ca. 0,07 W an, bei Spitzenstrom im Stillstand ohne Stromabsenkung ca. 0,13 W. Ein 0805 (meist 0,125 W) wäre damit an der Grenze; 1206 mit 0,25 W hat ausreichend Reserve.
+Je Spule ist ein 1,0-Ω-Widerstand fest bestückt. Per Jumper (Stiftleiste 2 × 2) lassen sich 3,3 Ω und 2,2 Ω parallel schalten, ohne umzulöten:
+
+| JP2 / JP3 | R_sense | I_RMS max. (IRUN = 31, VSENSE = 0) |
+|---|---|---|
+| offen | 1,0 Ω | 0,23 A |
+| 1–2 | 1,0 ∥ 3,3 Ω = 0,77 Ω | 0,29 A |
+| 3–4 | 1,0 ∥ 2,2 Ω = 0,69 Ω | 0,32 A |
+| 1–2 und 3–4 | 1,0 ∥ 3,3 ∥ 2,2 Ω = 0,57 Ω | 0,39 A |
+
+Berechnung: I_RMS = 0,325 V / (R_sense + 0,02 Ω) / √2. Beide Spulen gleich stecken.
+
+- Der feste 1,0-Ω-Widerstand verhindert, dass BRA/BRB ohne Jumper offen bleiben.
+- Der Übergangswiderstand eines Jumpers (einige 10 mΩ) liegt nur im Zweig mit 2,2 bzw. 3,3 Ω und verfälscht R_sense um ca. 1 %.
+- Feinabstimmung des Stroms danach per IRUN/IHOLD über UART.
+- Verlustleistung: Bei 0,39 A RMS trägt der 1,0-Ω-Widerstand ca. 57 % des Stroms, also ca. 0,05 W, im Stillstand ohne Stromabsenkung ca. 0,1 W. 1206 mit 0,25 W hat ausreichend Reserve.
+- Layout: Widerstände und Jumper nah an BRA/BRB, kurze GND-Rückführung zum Exposed Pad.
 
 ### TVS-Diode
 
@@ -119,11 +135,11 @@ Für erste Tests reicht ein Labornetzteil mit 15–18 V Gleichspannung am Gleise
 ## Offene Punkte
 
 - [ ] Gleisspannung der DCC-EX-Zentrale messen, TVS-Diode danach bestätigen
-- [ ] Nennstrom des Motors ermitteln, danach R_sense festlegen
+- [ ] Nennstrom des Motors ermitteln, danach R_sense per Jumper wählen und für CTrack festlegen
 - [ ] Fuses setzen (20 MHz, BOD 4,2 V) und mit Atmel-ICE auslesen
 - [ ] Debug-Ausgabe über die TMC-UART testen, TMC-Register danach zurücklesen
 - [ ] Pinbelegung des ATtiny1614 am PoC prüfen ([Vorschlag](../SlowThrowDecoder_CTrack/README.md#pinbelegung-vorschlag))
 - [ ] D1: Footprint Vishay DFS – gegen das bestellte Bauteil prüfen.
-- [ ] VREF-Teiler R9/R10 oder interne Referenz (GCONF.I_scale_analog) – _offen_.
+- [ ] VREF-Teiler R13/R14 oder interne Referenz (GCONF.I_scale_analog) – _offen_.
 - [ ] UPDI-Serienwiderstand 470 Ω – Empfehlung von megaTinyCore prüfen.
 - [ ] Platinenlayout.

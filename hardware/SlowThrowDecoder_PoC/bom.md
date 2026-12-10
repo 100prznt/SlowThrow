@@ -13,7 +13,7 @@ Bauteile für die Testplatine. Schaltplan, Ziele und Hinweise: [`README.md`](REA
 |---|---|---|---|---|
 | 2 | Mikrocontroller | Microchip ATTINY1614-SSNR | SOIC-14 schmal | einer als Reserve |
 | 2 | Schrittmotor-Treiber | ADI Trinamic TMC2226-SA | HTSSOP-28 | einer als Reserve |
-| je 4 | Sense-Widerstand | 0,68 Ω / 0,75 Ω / 1,0 Ω, 1 %, Dickschicht, ≥ 0,25 W | 1206 | für ca. 0,33 / 0,30 / 0,23 A RMS; zwei pro Aufbau |
+| je 4 | Sense-Widerstand | 1,0 Ω / 2,2 Ω / 3,3 Ω, 1 %, Dickschicht, ≥ 0,25 W | 1206 | je Spule 1,0 Ω fest, 2,2 Ω und 3,3 Ω per Jumper parallel; zwei pro Aufbau, siehe [README](README.md#sense-widerstände) |
 | 2 | TVS-Diode | SMBJ18A (unidirektional) | SMB | Werte im Datenblatt prüfen, siehe [Hinweis](README.md#tvs-diode) |
 
 ## Aus dem Prototyp oder vorhanden
@@ -43,6 +43,7 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 | 1 | 22 kΩ | – | DCC-Eingang zum ATtiny, Variante A |
 | 1 | 47 kΩ | – | DCC-Eingang zum ATtiny, Variante B |
 | 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | Auswahl des DCC-Eingangswiderstands |
+| 2 | Stiftleiste 2 × 2 + 2 Jumper | Raster 2,54 mm | Auswahl der Sense-Widerstände (JP2, JP3) |
 | 1 | 1 kΩ | – | UART: TXD des ATtiny zu PDN_UART |
 | 1 | 10 kΩ | – | Pull-up ENN (Endstufe aus bis zur Konfiguration) |
 | 2 | 10 kΩ | – | Spannungsteiler 5VOUT → VREF (ca. 2,5 V); nur nötig, wenn VREF genutzt wird (GCONF.I_scale_analog), sonst VREF auf GND – _offen_ |
