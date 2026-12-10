@@ -18,4 +18,6 @@
   (lib (name "rca_Sensors")(type "KiCad")(uri "${RCA_LIB}/footprints/rca_Sensors.pretty")(options "")(descr "Sensoren"))
   (lib (name "rca_Switches")(type "KiCad")(uri "${RCA_LIB}/footprints/rca_Switches.pretty")(options "")(descr "Schalter und Taster"))
   (lib (name "rca_Transistors")(type "KiCad")(uri "${RCA_LIB}/footprints/rca_Transistors.pretty")(options "")(descr "Transistoren"))
+  (lib (name "SlowThrow_Logo")(type "KiCad")(uri "${KIPRJMOD}/../libs/SlowThrow_Logo.pretty")(options "")(descr "SlowThrow Logo"))
+  (lib (name "SlowThrow_CTrack")(type "KiCad")(uri "${KIPRJMOD}/../libs/SlowThrow_CTrack.pretty")(options "")(descr "Märklin C-Gleis Platinenumrisse"))
 )
