@@ -49,12 +49,12 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 | Merkmal | Wert |
 |---|---|
 | Größe | 95 × 65 mm, 2 Lagen; Eckradius 5 mm, Mittelpunkt in der Befestigungsbohrung |
-| Befestigung | 4 × M3, 5 mm vom Rand; Bohrung 3,2 mm durchkontaktiert, Restring 7 mm mit 6 Vias (0,8/0,4 mm), an GND |
+| Befestigung | 4 × M3, 5 mm vom Rand; Bohrung 3,2 mm durchkontaktiert, Restring 7 mm mit 8 Vias (0,8/0,4 mm), an GND |
 | Bestückung | alle SMD-Bauteile oben (Hotplate), THT: Schraubklemme, Stiftleisten, Taster, Elko |
 | Leiterbahnen | 0,25 mm; Netzklasse Power (VS, +5V, Gleis) und Motor (Motor, Sense) 0,35 mm |
 | Vias | 0,6/0,3 mm |
 | Abstand | 0,2 mm für alle Netze |
-| GND | Fläche auf beiden Lagen, Anbindung von Pads und Vias nur über Thermal-Stege (keine eigenen GND-Leiterbahnen). Je zwei Vias am GND-Pad der 2-poligen SMD-Bauteile, Stitching-Vias im Raster 4 mm, mittig zum Umriss. GND-Pins 6, 13, 17, 22 des TMC2226 mit kurzer Brücke zum Exposed Pad, Exposed Pad mit Thermal-Vias zur Unterseite |
+| GND | Fläche auf beiden Lagen, Anbindung von Pads und Vias nur über Thermal-Stege (keine eigenen GND-Leiterbahnen). Je zwei Vias am GND-Pad der 2-poligen SMD-Bauteile, Stitching-Vias im Raster 5 mm (Grundraster 2,5 mm, passend zu Umriss und Befestigungsbohrungen), äußere Reihe 2,5 mm vom Rand. GND-Pins 6, 13, 17, 22 des TMC2226 mit kurzer Brücke zum Exposed Pad, Exposed Pad mit Thermal-Vias zur Unterseite |
 | Bestückungsdruck | oben Referenzen und Anschlussbelegung; unten SlowThrow- und RCA-Logo, Version, Tabellen (mit Linien) der Jumper JP1, J8–J15 und JP2/JP3 |
 
 Platzierung per Skript, Routing mit dem Autorouter Freerouting (Neuaufbau nach den Schaltplanänderungen, 2026-12-10), Masseführung nach TI SCAA082 „High-Speed Layout Guidelines“. Vor der Bestellung prüfen, vor allem die Wege von VS-Kondensatoren und Sense-Widerständen zum TMC2226.
