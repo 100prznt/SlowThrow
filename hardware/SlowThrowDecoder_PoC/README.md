@@ -56,9 +56,9 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 | GND | Fläche auf beiden Lagen, Exposed Pad des TMC2226 mit Thermal-Vias zur Unterseite |
 | Bestückungsdruck | oben Referenzen und Anschlussbelegung; unten SlowThrow- und RCA-Logo, Version, Tabelle der Jumper JP1–JP3 |
 
-Platzierung von Hand, Routing mit dem Autorouter Freerouting. Vor der Bestellung in KiCad prüfen, vor allem die Wege von VS-Kondensatoren und Sense-Widerständen zum TMC2226.
+Erster Entwurf per Skript mit dem Autorouter Freerouting, danach Bearbeitung von Hand in KiCad. Vor der Bestellung prüfen, vor allem die Wege von VS-Kondensatoren und Sense-Widerständen zum TMC2226.
 
-Schaltplan und Platine werden von den Skripten in [`tools/kicad_poc`](../../tools/kicad_poc/) erzeugt.
+Schaltplan-PDF und Bilder erzeugt [`tools/kicad_export`](../../tools/kicad_export/).
 
 | Oberseite | Unterseite (von unten gesehen) |
 |---|---|
