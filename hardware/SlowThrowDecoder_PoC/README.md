@@ -57,13 +57,13 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 | GND | Fläche auf beiden Lagen, Anbindung von Pads und Vias nur über Thermal-Stege (keine eigenen GND-Leiterbahnen). Je zwei Vias am GND-Pad der 2-poligen SMD-Bauteile, Stitching-Vias im Raster 5 mm (Grundraster 2,5 mm, passend zu Umriss und Befestigungsbohrungen), äußere Reihe 2,5 mm vom Rand. GND-Pins 6, 13, 17, 22 des TMC2226 mit kurzer Brücke zum Exposed Pad, Exposed Pad mit Thermal-Vias zur Unterseite |
 | Bestückungsdruck | oben Referenzen und Anschlussbelegung; unten SlowThrow- und RCA-Logo, Version, Tabellen (mit Linien) der Jumper JP1, J8–J15 und JP2/JP3 |
 
-Platzierung per Skript, Routing mit dem Autorouter Freerouting (Neuaufbau nach den Schaltplanänderungen, 2026-12-10), Masseführung nach TI SCAA082 „High-Speed Layout Guidelines“. Vor der Bestellung prüfen, vor allem die Wege von VS-Kondensatoren und Sense-Widerständen zum TMC2226.
+Platzierung per Skript, Routing mit dem Autorouter Freerouting (Neuaufbau nach den Schaltplanänderungen, 2026-12-10), Masseführung nach TI SCAA082 „High-Speed Layout Guidelines“. Routing anschließend im Review von Hand nachbearbeitet (Pads rechtwinklig angefahren, Abstände vergrößert).
 
-Schaltplan-PDF und Bilder erzeugt [`tools/kicad_export`](../../tools/kicad_export/).
+Schaltplan-PDF erzeugt [`tools/kicad_export`](../../tools/kicad_export/), die 3D-Ansichten stammen aus KiCad.
 
-| Oberseite | Unterseite (von unten gesehen) |
+| Oberseite | Unterseite |
 |---|---|
-| ![Oberseite](SlowThrowDecoder_PoC_top.png) | ![Unterseite](SlowThrowDecoder_PoC_bottom.png) |
+| ![Oberseite](SlowThrowDecoder_PoC_redering_top.png) | ![Unterseite](SlowThrowDecoder_PoC_redering_bottom.png) |
 
 ## Hinweise
 
