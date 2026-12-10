@@ -51,12 +51,12 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 | Größe | 95 × 65 mm, 2 Lagen, 4 × M3 in den Ecken |
 | Bestückung | alle SMD-Bauteile oben (Hotplate), THT: Schraubklemme, Stiftleisten, Taster, Elko |
 | Leiterbahnen | 0,25 mm; 0,4 mm für VS, GND, Gleis, Motor und Sense |
-| Vias | 0,6/0,3 mm, für VS, GND, Motor und Sense 0,8/0,4 mm |
-| Abstand | min. 0,15 mm (TMC2226-Pins im Raster 0,65 mm) |
-| GND | Fläche auf beiden Lagen, Exposed Pad des TMC2226 mit Thermal-Vias zur Unterseite |
+| Vias | 0,6/0,3 mm |
+| Abstand | 0,2 mm für alle Netze |
+| GND | Fläche auf beiden Lagen, Anbindung von Pads und Vias nur über Thermal-Stege (keine eigenen GND-Leiterbahnen). Je zwei Vias am GND-Pad der 2-poligen SMD-Bauteile, Stitching-Vias im Raster 4 mm. GND-Pins 6, 13, 17, 22 des TMC2226 mit kurzer Brücke zum Exposed Pad, Exposed Pad mit Thermal-Vias zur Unterseite |
 | Bestückungsdruck | oben Referenzen und Anschlussbelegung; unten SlowThrow- und RCA-Logo, Version, Tabellen der Jumper JP1–JP3 und J8–J15 |
 
-Platzierung per Skript, Routing mit dem Autorouter Freerouting (Neuaufbau nach den Schaltplanänderungen, 2026-12-10). Vor der Bestellung prüfen, vor allem die Wege von VS-Kondensatoren und Sense-Widerständen zum TMC2226.
+Platzierung per Skript, Routing mit dem Autorouter Freerouting (Neuaufbau nach den Schaltplanänderungen, 2026-12-10), Masseführung nach TI SCAA082 „High-Speed Layout Guidelines“. Vor der Bestellung prüfen, vor allem die Wege von VS-Kondensatoren und Sense-Widerständen zum TMC2226.
 
 Schaltplan-PDF und Bilder erzeugt [`tools/kicad_export`](../../tools/kicad_export/).
 
