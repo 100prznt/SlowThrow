@@ -58,6 +58,12 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 
 Platzierung von Hand, Routing mit dem Autorouter Freerouting. Vor der Bestellung in KiCad prüfen, vor allem die Wege von VS-Kondensatoren und Sense-Widerständen zum TMC2226.
 
+Schaltplan und Platine werden von den Skripten in [`tools/kicad_poc`](../../tools/kicad_poc/) erzeugt.
+
+| Oberseite | Unterseite (von unten gesehen) |
+|---|---|
+| ![Oberseite](SlowThrowDecoder_PoC_top.png) | ![Unterseite](SlowThrowDecoder_PoC_bottom.png) |
+
 ## Hinweise
 
 ### Exposed Pad des TMC2226
