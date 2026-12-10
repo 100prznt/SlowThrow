@@ -36,7 +36,7 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 
 | Block | Bauteile | Hinweis |
 |---|---|---|
-| Versorgung | J1 (Schraubklemme RM 5,08), D1 DF10S, D2 SMBJ18A, C1–C3, U1 NCP1117-5.0 | VS ungeregelt hinter dem Gleichrichter, +5V für ATtiny und VCC_IO |
+| Versorgung | J1 (Schraubklemme RM 5,08), D1 DF10S, D2 SMBJ18A, C1–C3, U1 NCP1117-5.0 | VS ungeregelt hinter dem Gleichrichter, +5V für ATtiny und VCC_IO; Kontroll-LEDs an VS und +5V, siehe [Kontroll-LEDs](#kontroll-leds-der-versorgung) |
 | DCC-Eingang | R1 22 kΩ, R2 47 kΩ, JP1 | Jumper wählt den Vorwiderstand zu PA7 |
 | Mikrocontroller | U2 ATtiny1614, C4 | Pinbelegung siehe [CTrack-README](../SlowThrowDecoder_CTrack/README.md) |
 | TMC2226 | U3, C5–C10, R5 UART, R6 ENN, R13/R14 VREF (R14 per Jumper trennbar) | CLK fest auf GND (interner Takt); MS1, MS2, SPREAD, STDBY per Steckjumper auf GND oder +5 V, siehe [Konfigurations-Jumper](#konfigurations-jumper-des-tmc2226) |
@@ -191,6 +191,19 @@ R13 und R14 (je 10 kΩ) teilen 5VOUT des TMC2226 auf ca. 2,5 V an VREF. Mit `GCO
 Richtwerte für Rx: 6,8 kΩ → 2,0 V (81 %), 4,7 kΩ → 1,6 V (64 %), 3,3 kΩ → 1,24 V (50 %). Unter ca. 1 V wird die Stromeinstellung ungenau. Das Datenblatt empfiehlt, R_sense so zu wählen, dass der Maximalstrom bei VREF 2,0–2,4 V erreicht wird.
 
 Mit `GCONF.I_scale_analog = 0` nutzt der TMC die interne Referenz, VREF und der Jumper sind dann wirkungslos. Im Standby fällt VREF mit 5VOUT von selbst auf 0 V.
+
+### Kontroll-LEDs der Versorgung
+
+Zwei LEDs (0805) zeigen den Zustand der Versorgung:
+
+| LED | Anschluss | Vorwiderstand | Strom |
+|---|---|---|---|
+| VS | hinter dem Gleichrichter | 8,2 kΩ | ca. 1,1–2,0 mA bei VS 12–18 V |
+| +5V | hinter dem Spannungsregler | 1 kΩ | ca. 3 mA (rot) bzw. 2 mA (grün/blau/weiß) |
+
+- Für mehr Helligkeit: 4,7 kΩ an VS (ca. 3,4 mA bei 18 V, ca. 55 mW im Widerstand) bzw. 470 Ω an +5V.
+- Die Werte für VS gehen von höchstens 18 V aus (Sperrspannung der SMBJ18A). Die Gleisspannung der eigenen Zentrale ist _offen_, siehe [TVS-Diode](#tvs-diode).
+- Diagnose: beide aus – keine Gleisspannung; nur VS an – Spannungsregler defekt oder +5V kurzgeschlossen; beide an – Versorgung in Ordnung.
 
 ### LED-Ausgang mit Onboard-LED
 

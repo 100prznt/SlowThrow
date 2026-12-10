@@ -27,6 +27,7 @@ Bauteile für die Testplatine. Schaltplan, Ziele und Hinweise: [`README.md`](REA
 | 1 | Taster | beliebig | PROG |
 | 1 | LED mit Vorwiderstand | beliebig | Weichenlaterne / Status |
 | 1 | LED 0805 | Farbe _offen_ | Onboard-LED am LED-Ausgang, per Jumper zuschaltbar, Referenz _offen_ |
+| 2 | LED 0805 | Farbe _offen_ | Kontroll-LEDs an VS und +5V, Referenzen _offen_, siehe [README](README.md#kontroll-leds-der-versorgung) |
 
 ## Kondensatoren und Widerstände
 
@@ -53,5 +54,7 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 | 1 | 10 kΩ | – | Pull-up ENN (Endstufe aus bis zur Konfiguration) |
 | 2 | 10 kΩ | – | Spannungsteiler 5VOUT → VREF (R13/R14, ca. 2,5 V); R14 per Jumper trennbar, siehe [README](README.md#vref-teiler-mit-jumper) |
 | 1 | 1 kΩ | – | Vorwiderstand Onboard-LED (470 Ω für mehr Helligkeit), Referenz _offen_ |
+| 1 | 1 kΩ | – | Vorwiderstand Kontroll-LED +5V (470 Ω für mehr Helligkeit), Referenz _offen_ |
+| 1 | 8,2 kΩ | – | Vorwiderstand Kontroll-LED VS (4,7 kΩ für mehr Helligkeit), Referenz _offen_ |
 | 1 | 100 kΩ | – | Pull-down Gate 2N7002K (LED aus während Reset und Programmierung) |
 | 1 | 470 Ω | – | UPDI-Serienwiderstand am Programmieranschluss (optional, Empfehlung von megaTinyCore prüfen) |
