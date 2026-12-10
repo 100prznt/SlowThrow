@@ -37,7 +37,7 @@ def pins(xs, y, labels, rot=90, size=1.0):
 def row(x0, y, labels):
     return pins([x0 + 2.54 * i for i in range(len(labels))], y, labels)
 TEXTS = [
-    ('GLEIS', 12.2, 9.8, dict(just='left')),
+    ('TRACK', 12.2, 9.8, dict(just='left')),
     ('VS', 4.5, 39.8, {}), ('5V', 8, 39.8, {}),
     ('22k', 32, 3.6, {}), ('47k', 37.08, 3.6, {}), ('DCC', 34.54, 8.6, {}),
     ('SENSE B', 49.9, 9.46, dict(just='right')), ('SENSE A', 77.3, 9.46, dict(just='left')),
@@ -60,18 +60,21 @@ TEXTS = [
   + row(42, 59, ['TX', 'PDN', 'GND']) + [('UART', 44.54, 63.4, {})] \
   + row(52, 59, ['5V', 'PA1', 'PA2', 'GND']) + [('EXT', 55.81, 63.4, {})] \
   + row(65, 59, ['PA1', 'VS']) + [('MEAS', 66.27, 63.4, {})] + [
-    ('SlowThrow PoC v1.0', 84.5, 61.8, dict(just='right', bold=True)),
-    # Rückseite
-    ('PoC v1.0  2026-12', 77.5, 31.5, dict(layer=B, bold=True)),
+    ('PoC - ATtiny1614 w/ TMC2226', 91.008, 29.159, dict(rot=90, bold=True)),
+    # Rückseite: Versionstext als Kupfer auf B.Cu (unter Lötstopplack)
+    ('PoC v1.0  2026-12', 72.593, 60.02, dict(layer='BCu', bold=True)),
 ]
+# (Bibliothek, Footprint, x, y, Rückseite, Drehung)
 LOGOS = [
-    ('SlowThrow_Logo', 'SlowThrow_Logo_8mm', 37.5, 17, True),
-    ('rca_Logos', 'rca_Logos_RCA_Solutions_15mm', 30, 36, True),
+    ('SlowThrow_Logo', 'SlowThrow_Logo_8mm', 87.452, 33.731, False, 90),
+    ('SlowThrow_Logo', 'SlowThrow_Logo_8mm', 29.413, 12.649, True, 0),
 ]
 
-# Tabellen auf der Rückseite: (x_links, y_oben) in Ansicht von hinten, d. h. Platinen-x des linken Rands (von hinten gesehen) ist der größere Wert
+# Tabellen auf der Rückseite.
+# rot=0: (x, y) ist die linke obere Ecke von hinten gesehen, d. h. x ist der größere Platinen-x-Wert; Zeilen nach unten.
+# rot=90: (x, y) ist die Ecke mit kleinstem x und y; Zeilen laufen nach +x, Spalten nach +y, Text um 90° gedreht.
 TABLES = [
-    dict(x=92, y=13.5, cols=[10, 12, 7], rows=[
+    dict(x=77.931, y=9.452, rot=90, cols=[10, 12, 7], rows=[
         ['Jumper', '1-2', '2-3'],
         ['JP1', '22k', '47k'],
         ['J8-J11', 'High', 'Low'],
@@ -80,7 +83,7 @@ TABLES = [
         ['J14', 'VS an PA1', '-'],
         ['J15', 'INDEX', 'STEP'],
     ]),
-    dict(x=50, y=44.5, cols=[12, 10, 10], rows=[
+    dict(x=50.493, y=41.904, cols=[12, 10, 10], rows=[
         ['JP2/JP3', 'Rsense', 'Imax'],
         ['offen', '1,0R', '0,23A'],
         ['1-2', '0,77R', '0,29A'],

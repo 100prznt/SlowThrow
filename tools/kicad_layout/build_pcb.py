@@ -66,7 +66,7 @@ for i, (x, y) in enumerate([(HM, HM), (W - HM, HM), (HM, H - HM), (W - HM, H - H
 
 # Texte
 def text(t, x, y, size=1.0, layer='F', rot=0, just=None, bold=False):
-    layer = pcbnew.F_SilkS if layer == 'F' else pcbnew.B_SilkS
+    layer = {'F': pcbnew.F_SilkS, 'B': pcbnew.B_SilkS, 'BCu': pcbnew.B_Cu}[layer]
     tx = pcbnew.PCB_TEXT(b); tx.SetText(t); tx.SetPosition(P(x, y)); tx.SetLayer(layer)
     tx.SetTextSize(mm(size, size)); tx.SetTextThickness(pcbnew.FromMM(size * (0.2 if bold else 0.15)))
     tx.SetTextAngleDegrees(rot)
@@ -82,6 +82,19 @@ RH, PAD = 2.2, 0.5
 for tb in TABLES:
     x0, y0, cols, rows = tb['x'], tb['y'], tb['cols'], tb['rows']
     wsum = sum(cols); hsum = RH * len(rows)
+    if tb.get('rot') == 90:
+        for k in range(len(rows) + 1):
+            seg(x0 + k * RH, y0, x0 + k * RH, y0 + wsum, pcbnew.B_SilkS, 0.12 if k not in (0, 1, len(rows)) else 0.2)
+        u = 0
+        for k in range(len(cols) + 1):
+            seg(x0, y0 + u, x0 + hsum, y0 + u, pcbnew.B_SilkS, 0.2 if k in (0, len(cols)) else 0.12)
+            if k < len(cols): u += cols[k]
+        for r, row in enumerate(rows):
+            u = 0
+            for c, cell in enumerate(row):
+                text(cell, x0 + r * RH + RH / 2, y0 + u + PAD, size=1.0, layer='B', rot=90, just='left', bold=(r == 0))
+                u += cols[c]
+        continue
     for k in range(len(rows) + 1):
         seg(x0, y0 + k * RH, x0 - wsum, y0 + k * RH, pcbnew.B_SilkS, 0.12 if k not in (0, 1, len(rows)) else 0.2)
     u = 0
@@ -93,8 +106,8 @@ for tb in TABLES:
         for c, cell in enumerate(row):
             text(cell, x0 - u - PAD, y0 + r * RH + RH / 2, size=1.0, layer='B', just='left', bold=(r == 0))
             u += cols[c]
-for lib, name, x, y, back in LOGOS:
-    fp = add_fp(lib, name, '', '', x, y, 0, back)
+for lib, name, x, y, back, rot in LOGOS:
+    fp = add_fp(lib, name, '', '', x, y, rot, back)
     fp.Reference().SetVisible(False); fp.Value().SetVisible(False)
 
 import silk; silk.place_refs(b, P, W, H)
