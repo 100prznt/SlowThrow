@@ -63,7 +63,7 @@ Schaltplan-PDF erzeugt [`tools/kicad_export`](../../tools/kicad_export/), die 3D
 
 | Oberseite | Unterseite |
 |---|---|
-| ![Oberseite](SlowThrowDecoder_PoC_redering_top.png) | ![Unterseite](SlowThrowDecoder_PoC_redering_bottom.png) |
+| ![Oberseite](SlowThrowDecoder_PoC_rendering_top.png) | ![Unterseite](SlowThrowDecoder_PoC_rendering_bottom.png) |
 
 ## Hinweise
 
