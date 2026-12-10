@@ -117,6 +117,17 @@ Vorteil gegenüber Soft-Serial auf PA1/PA2: keine zusätzlichen Pins, PA1/PA2 bl
 - Jede Schreibung über das Zählregister IFCNT bestätigen.
 - Mikroschritte über `CHOPCONF.MRES`, Strom über `IHOLD_IRUN`.
 
+## Spannungsmessung VS
+
+Am PoC optional: Teiler R18 100 kΩ / R19 8,2 kΩ an PA1 (AIN1), per Jumper J14 zugeschaltet. Details: [PoC-README](../hardware/SlowThrowDecoder_PoC/README.md#spannungsmessung-vs-an-pa1).
+
+- ADC-Referenz: intern 2,5 V (`VREF.CTRLA`, ADC0REFSEL = 2V5).
+- Umrechnung: VS = ADC · 2,5 V / 1023 · 108,2 / 8,2 ≈ ADC · 32,2 mV.
+- Digitalen Eingangspuffer abschalten: `PORTA.PIN1CTRL = PORT_ISC_INPUT_DISABLE_gc`.
+- PA1 nie als Ausgang schalten, solange J14 gesteckt ist.
+- Toleranz von Widerständen (1 %) und Referenz geht direkt ein. Einmal mit dem Multimeter kalibrieren, Korrekturfaktor im EEPROM ablegen.
+- Anwendung: vor einer Stellbewegung auf Unterspannung prüfen, Wert über die Debug-Ausgabe melden.
+
 ## Pinbelegung
 
 Siehe [Pinbelegung (Vorschlag)](../hardware/SlowThrowDecoder_CTrack/README.md#pinbelegung-vorschlag). Wichtig für die Software:
@@ -133,3 +144,4 @@ Siehe [Pinbelegung (Vorschlag)](../hardware/SlowThrowDecoder_CTrack/README.md#pi
 - [ ] Laufzeit des DCC-Interrupts am PoC messen
 - [ ] Debug-Ausgabe über die TMC-UART am PoC testen (TMC-Konfiguration danach per IFCNT/Register zurücklesen prüfen)
 - [ ] Adress-Suche 0–3 und IOIN-Auswertung der Jumper am PoC testen
+- [ ] Schwelle für Unterspannung an VS festlegen – _offen_

@@ -36,7 +36,7 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 
 | Block | Bauteile | Hinweis |
 |---|---|---|
-| Versorgung | J1 (Schraubklemme RM 5,08), D1 DF10S, D2 SMBJ18A, C1–C3, U1 NCP1117-5.0 | VS ungeregelt hinter dem Gleichrichter, +5V für ATtiny und VCC_IO; Kontroll-LEDs an VS und +5V, siehe [Kontroll-LEDs](#kontroll-leds-der-versorgung) |
+| Versorgung | J1 (Schraubklemme RM 5,08), D1 DF10S, D2 SMBJ18A, C1–C3, U1 NCP1117-5.0, R18/R19/C11/J14 VS-Messung | VS ungeregelt hinter dem Gleichrichter, +5V für ATtiny und VCC_IO; Kontroll-LEDs an VS und +5V, siehe [Kontroll-LEDs](#kontroll-leds-der-versorgung); VS-Messung per Jumper an PA1, siehe [Spannungsmessung](#spannungsmessung-vs-an-pa1) |
 | DCC-Eingang | R1 22 kΩ, R2 47 kΩ, JP1 | Jumper wählt den Vorwiderstand zu PA7 |
 | Mikrocontroller | U2 ATtiny1614, C4 | Pinbelegung siehe [CTrack-README](../SlowThrowDecoder_CTrack/README.md) |
 | TMC2226 | U3, C5–C10, R5 UART, R6 ENN, R13/R14 VREF (R14 per Jumper trennbar) | CLK fest auf GND (interner Takt); MS1, MS2, SPREAD, STDBY per Steckjumper auf GND oder +5 V, siehe [Konfigurations-Jumper](#konfigurations-jumper-des-tmc2226) |
@@ -121,7 +121,7 @@ Kein eigener Debug-Anschluss mit Soft-Serial: SoftwareSerial sperrt beim Senden 
 - Baudrate gemeinsam mit dem TMC, z. B. 115200 Bd. Nur Text ausgeben, keine Binärdaten.
 - Hintergrund und Regeln für die Software: [Firmware-Notizen](../../firmware/development-notes.md#debug-ausgabe-über-die-tmc-uart).
 
-PA1 und PA2 sind damit frei. Auf der Testplatine auf eine Stiftleiste führen (GND, 5 V, PA1, PA2), für spätere Versuche mit Spannungsmessung und Endlagensensor.
+PA1 und PA2 sind damit frei. Auf der Testplatine auf eine Stiftleiste führen (GND, 5 V, PA1, PA2), für spätere Versuche mit Spannungsmessung und Endlagensensor. Die Spannungsmessung an PA1 ist per Jumper vorgesehen, siehe [Spannungsmessung](#spannungsmessung-vs-an-pa1).
 
 ### Takt und Brown-out-Erkennung (Fuses)
 
@@ -205,6 +205,27 @@ Zwei LEDs (0805) zeigen den Zustand der Versorgung:
 - Die Werte für VS gehen von höchstens 18 V aus (Sperrspannung der SMBJ18A). Die Gleisspannung der eigenen Zentrale ist _offen_, siehe [TVS-Diode](#tvs-diode).
 - Diagnose: beide aus – keine Gleisspannung; nur VS an – Spannungsregler defekt oder +5V kurzgeschlossen; beide an – Versorgung in Ordnung.
 
+### Spannungsmessung VS an PA1
+
+Optional misst der ATtiny die Versorgung VS über einen Spannungsteiler an PA1 (AIN1). J14 (MEAS_VS) verbindet den Teiler mit PA1:
+
+```
+VS ── R18 100 kΩ ──┬──────┬── J14 Pin 2 ┐
+                   │      │             ├─ Jumper ── Pin 1 ── EXT_PA1
+           R19 8,2 kΩ   C11 100 nF      ┘
+                   │      │
+GND ───────────────┴──────┘
+```
+
+- **Teiler:** 8,2 / 108,2 ≈ 1/13,2. Mit der internen 2,5-V-Referenz des ADC entspricht der Messbereich 0–33 V an VS, also auch die Klemmspannung der SMBJ18A (ca. 29 V). Auflösung bei 10 Bit: ca. 32 mV.
+- **Querstrom:** ca. 0,17 mA bei 18 V, auch ohne Jumper.
+- **C11:** Das Datenblatt des ATtiny1614 (Kap. ADC) nennt Quellen bis ca. 10 kΩ als optimal. C11 liefert die Ladung für den Sample-Kondensator, der Teiler wirkt damit niederohmig. Zeitkonstante ca. 0,8 ms, glättet auch kurze Einbrüche beim Polaritätswechsel des DCC-Signals. Am Teilerpunkt liegen höchstens ca. 2,5 V, die 50 V von C11 sind reichlich.
+- **Schutz:** Fehlt R19 oder ist er unterbrochen, begrenzt R18 den Strom in die Schutzdiode des Pins: bei 30 V ca. 0,25 mA, unter der Grenze von ±1 mA (ATtiny1614-Datenblatt, Tab. 36-1). Eine Z-Diode ist nicht nötig.
+- **Ohne Jumper:** PA1 ist frei für den EXT-Stecker (z. B. MOSI), ohne Pull-down durch R19.
+- **Mit Jumper:** PA1 nur als Analogeingang nutzen. Hängt zusätzlich etwas am EXT-Stecker an PA1, verfälscht das die Messung. Wird PA1 versehentlich als Ausgang High geschaltet, ist das harmlos (ca. 0,6 mA durch R19), die Messung aber falsch.
+- C11 sitzt am Teiler, nicht am Pin. Die Leitung über J14 zum ATtiny kurz halten.
+- Software: [Firmware-Notizen](../../firmware/development-notes.md#spannungsmessung-vs).
+
 ### LED-Ausgang mit Onboard-LED
 
 Der LED-Ausgang (Drain von Q1) liegt an einer 1×3-Stiftleiste. Daran hängt wahlweise die externe LED oder per Jumper eine Onboard-LED:
@@ -236,6 +257,7 @@ Für erste Tests reicht ein Labornetzteil mit 15–18 V Gleichspannung am Gleise
 - [ ] D1: Footprint Vishay DFS – gegen das bestellte Bauteil prüfen.
 - [ ] VREF per Jumper/Rx oder interne Referenz (GCONF.I_scale_analog) – am PoC testen, für CTrack festlegen – _offen_.
 - [ ] UPDI-Serienwiderstand 470 Ω – Empfehlung von megaTinyCore prüfen.
+- [ ] VS-Messung an PA1 mit Multimeter vergleichen, Korrekturfaktor ermitteln.
 - [ ] Konfigurations-Jumper MS1/MS2/SPREAD/STDBY testen: Stellung per IOIN zurücklesen, UART-Adresse prüfen.
 - [ ] STDBY für CTrack: fest auf GND oder an einen ATtiny-Pin – _offen_.
 - [ ] Platinenlayout in KiCad prüfen, danach Gerber- und Bohrdaten erzeugen

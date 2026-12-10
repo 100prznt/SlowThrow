@@ -37,6 +37,7 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 |---|---|---|---|
 | 1 | 22 nF, X7R | 50 V | TMC2226 Ladungspumpe CPO–CPI |
 | 1 | 100 nF, X7R | 50 V | TMC2226 VCP nach VS |
+| 1 | 100 nF, X7R | 50 V | C11, Spannungsmessung VS (Teilerpunkt) |
 | 1 | 2,2–4,7 µF, X7R | ≥ 6,3 V | TMC2226 5VOUT |
 | 2 | 100 nF, X7R | 50 V | TMC2226 VS (Pin 3 und 26) |
 | 1 | ≥ 47 µF Elko oder Tantal | ≥ 35 V | VS bzw. hinter dem Gleichrichter |
@@ -49,12 +50,15 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 | 2 | Stiftleiste 2 × 2 + 2 Jumper | Raster 2,54 mm | Auswahl der Sense-Widerstände (JP2, JP3) |
 | 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | VREF: R14 zuschalten oder externen Widerstand stecken, Referenz _offen_ |
 | 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | LED-Ausgang: externe LED an Pin 1/3 oder Onboard-LED per Jumper 1–2, siehe [README](README.md#led-ausgang-mit-onboard-led) |
+| 1 | Stiftleiste 1 × 2 + Jumper | Raster 2,54 mm | J14 MEAS_VS: Spannungsteiler an PA1, siehe [README](README.md#spannungsmessung-vs-an-pa1) |
 | 4 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | Konfiguration TMC2226: MS1, MS2, SPREAD, STDBY (GND/+5 V), Referenzen _offen_, siehe [README](README.md#konfigurations-jumper-des-tmc2226) |
 | 1 | 1 kΩ | – | UART: TXD des ATtiny zu PDN_UART |
 | 1 | 10 kΩ | – | Pull-up ENN (Endstufe aus bis zur Konfiguration) |
 | 2 | 10 kΩ | – | Spannungsteiler 5VOUT → VREF (R13/R14, ca. 2,5 V); R14 per Jumper trennbar, siehe [README](README.md#vref-teiler-mit-jumper) |
 | 1 | 1 kΩ | – | Vorwiderstand Onboard-LED (470 Ω für mehr Helligkeit), Referenz _offen_ |
 | 1 | 1 kΩ | – | Vorwiderstand Kontroll-LED +5V (470 Ω für mehr Helligkeit), Referenz _offen_ |
+| 1 | 100 kΩ, 1 % | – | R18, Spannungsteiler VS-Messung (oben) |
+| 1 | 8,2 kΩ, 1 % | – | R19, Spannungsteiler VS-Messung (unten) |
 | 1 | 8,2 kΩ | – | Vorwiderstand Kontroll-LED VS (4,7 kΩ für mehr Helligkeit), Referenz _offen_ |
 | 1 | 100 kΩ | – | Pull-down Gate 2N7002K (LED aus während Reset und Programmierung) |
 | 1 | 470 Ω | – | UPDI-Serienwiderstand am Programmieranschluss (optional, Empfehlung von megaTinyCore prüfen) |
