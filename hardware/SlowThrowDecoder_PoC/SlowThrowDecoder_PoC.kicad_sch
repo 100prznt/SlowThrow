@@ -4514,6 +4514,12 @@
 		(uuid "39c52255-bc17-46d1-a2f5-26b9e0cefdd3")
 	)
 	(junction
+		(at 100.33 133.35)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3dd8b97b-4b12-44e6-8c25-29ba533f54bb")
+	)
+	(junction
 		(at 281.94 200.66)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4907,6 +4913,16 @@
 	)
 	(wire
 		(pts
+			(xy 100.33 133.35) (xy 100.33 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e05d0bc-62ec-4bc5-aff0-a3546d13b7a4")
+	)
+	(wire
+		(pts
 			(xy 115.57 54.61) (xy 115.57 57.15)
 		)
 		(stroke
@@ -4944,6 +4960,16 @@
 			(type default)
 		)
 		(uuid "230e7167-c2f9-4111-b6f8-b83a0ce527b3")
+	)
+	(wire
+		(pts
+			(xy 100.33 133.35) (xy 95.25 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2489a42f-a21d-4af0-9a6f-086bd212d663")
 	)
 	(wire
 		(pts
@@ -5307,7 +5333,7 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 133.35) (xy 110.49 133.35)
+			(xy 115.57 133.35) (xy 100.33 133.35)
 		)
 		(stroke
 			(width 0)
@@ -6587,6 +6613,16 @@
 	)
 	(wire
 		(pts
+			(xy 100.33 146.05) (xy 100.33 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e39b91bd-6940-4bdc-8eef-73fb6ce73308")
+	)
+	(wire
+		(pts
 			(xy 288.29 200.66) (xy 281.94 200.66)
 		)
 		(stroke
@@ -7226,7 +7262,7 @@
 		(uuid "b21f6a34-2eb9-42df-bf1e-711f6cdb6ece")
 	)
 	(label "DIAG"
-		(at 110.49 133.35 180)
+		(at 95.25 133.35 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11295,6 +11331,85 @@
 	)
 	(symbol
 		(lib_id "Device:R")
+		(at 100.33 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "62b6c7e0-a952-4bb7-a702-49e16d937277")
+		(property "Reference" "R22"
+			(at 102.362 142.24 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 100.33 142.24 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 98.552 142.24 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 100.33 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1d10d2a6-bebb-42b7-9935-9da6fc10a3b4")
+		)
+		(pin "2"
+			(uuid "4f4c01c7-feee-411e-90a1-2539634762af")
+		)
+		(instances
+			(project "SlowThrowDecoder_PoC"
+				(path "/639cc71a-bc77-4099-b259-ce8e013ba53c"
+					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
 		(at 38.1 231.14 0)
 		(unit 1)
 		(body_style 1)
@@ -12189,6 +12304,83 @@
 			(project "SlowThrowDecoder_PoC"
 				(path "/639cc71a-bc77-4099-b259-ce8e013ba53c"
 					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 100.33 149.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8dc0d9be-0820-46bf-80f7-22a676b28ac6")
+		(property "Reference" "#PWR056"
+			(at 100.33 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 100.33 153.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 100.33 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 100.33 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ecfa8494-c2a9-45b9-b4ad-872f3efccb4a")
+		)
+		(instances
+			(project "SlowThrowDecoder_PoC"
+				(path "/639cc71a-bc77-4099-b259-ce8e013ba53c"
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
