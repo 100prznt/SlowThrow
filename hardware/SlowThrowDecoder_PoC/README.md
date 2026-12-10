@@ -41,7 +41,7 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 | Mikrocontroller | U2 ATtiny1614, C4 | Pinbelegung siehe [CTrack-README](../SlowThrowDecoder_CTrack/README.md) |
 | TMC2226 | U3, C5–C10, R5 UART, R6 ENN, R13/R14 VREF (R14 per Jumper trennbar) | CLK fest auf GND (interner Takt); MS1, MS2, SPREAD, STDBY per Steckjumper auf GND oder +5 V, siehe [Konfigurations-Jumper](#konfigurations-jumper-des-tmc2226) |
 | Sense-Widerstände | R7–R9 (Spule A), R10–R12 (Spule B), JP2, JP3 | per Jumper wählbar, siehe [Sense-Widerstände](#sense-widerstände) |
-| LED, Taster | Q1 2N7002K, R3, J2, SW1 | LED-Anode an +5V, Vorwiderstand an der LED |
+| LED, Taster | Q1 2N7002K, R3, J2, SW1, Onboard-LED 0805 mit Vorwiderstand | Externe LED (mit eigenem Vorwiderstand) oder Onboard-LED per Jumper, siehe [LED-Ausgang](#led-ausgang-mit-onboard-led) |
 | Anschlüsse | J3 UPDI, J4 EXT (PA1/PA2), J5 DEBUG (PDN_UART), J6 Motor (Stiftleiste), J7 Motor (SMD-Lötpads) | J6 und J7 parallel |
 
 ## Platine
@@ -191,6 +191,23 @@ R13 und R14 (je 10 kΩ) teilen 5VOUT des TMC2226 auf ca. 2,5 V an VREF. Mit `GCO
 Richtwerte für Rx: 6,8 kΩ → 2,0 V (81 %), 4,7 kΩ → 1,6 V (64 %), 3,3 kΩ → 1,24 V (50 %). Unter ca. 1 V wird die Stromeinstellung ungenau. Das Datenblatt empfiehlt, R_sense so zu wählen, dass der Maximalstrom bei VREF 2,0–2,4 V erreicht wird.
 
 Mit `GCONF.I_scale_analog = 0` nutzt der TMC die interne Referenz, VREF und der Jumper sind dann wirkungslos. Im Standby fällt VREF mit 5VOUT von selbst auf 0 V.
+
+### LED-Ausgang mit Onboard-LED
+
+Der LED-Ausgang (Drain von Q1) liegt an einer 1×3-Stiftleiste. Daran hängt wahlweise die externe LED oder per Jumper eine Onboard-LED:
+
+| Pin | Signal |
+|---|---|
+| 1 | Drain Q1 (LED-Kathode) |
+| 2 | Kathode Onboard-LED |
+| 3 | +5V (LED-Anode) |
+
+- Jumper 1–2: Onboard-LED am Ausgang.
+- Jumper 2–3: Onboard-LED dunkel, harmlos.
+- Externe LED an Pin 1 (Kathode) und Pin 3 (Anode), Mittelpin frei. Sie braucht weiterhin einen eigenen Vorwiderstand.
+- Pin 1 und Pin 3 liegen nicht nebeneinander. Ein Jumper kann den Drain daher nicht direkt auf +5V legen (bei eingeschaltetem 2N7002K wäre das ein Kurzschluss).
+
+Onboard-LED: Bauform 0805, Vorwiderstand 1 kΩ zwischen +5V und Anode. Das ergibt ca. 3 mA bei roter (Vf ≈ 2,0 V) und ca. 2 mA bei grüner, blauer oder weißer LED (Vf ≈ 3,0 V). Für mehr Helligkeit 470 Ω. Genaue Vf aus dem Datenblatt der bestellten LED.
 
 ### Gleiseingang ohne Zentrale
 
