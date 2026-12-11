@@ -36,6 +36,23 @@ Erster eigener Prototyp des Weichendecoders. Er basiert direkt auf dem Eagle-Pro
 | Dicke | 0,84 mm (laut Board-Setup) |
 | Erstellt mit | KiCad 10.0.5 |
 
+### Programmieranschluss X4
+
+X4 (Footprint `TINA-ISP`, Unterseite) ist ein 2×4-Lötfeld im Raster 2,54 mm mit allen acht Pins des ATtiny85, angeordnet wie bei DIP-8 (gegenüberliegende Pads = gegenüberliegende Pins). Pad 1 ist eckig.
+
+| X4-Pad | ATtiny85-Pin | Netz | ISP |
+|---|---|---|---|
+| 1 | 1 – PB5 | RESET (`N$2`) | RESET |
+| 2 | 8 – VCC | +5V | VCC |
+| 3 | 2 – PB3 | DISABLE | – |
+| 4 | 7 – PB2 | DCC_SIG | SCK |
+| 5 | 3 – PB4 | LED (`N$3`) | – |
+| 6 | 6 – PB1 | STEP | MISO |
+| 7 | 4 – GND | GND | GND |
+| 8 | 5 – PB0 | DIR / PROG | MOSI |
+
+RESET hat keinen externen Pull-up, nur den internen des ATtiny. Programmieren und Fehlerbilder: [Firmware-README](../../firmware/README.md#programmieren-über-x4); Adapter auf den 6-poligen ISP-Stecker: [`ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf`](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf).
+
 ### Dateien
 
 | Datei | Inhalt |
@@ -44,6 +61,7 @@ Erster eigener Prototyp des Weichendecoders. Er basiert direkt auf dem Eagle-Pro
 | `ATTiny_Mini_Stepper_v2.1-eagle-import.kicad_sym` | Aus Eagle importierte Symbole |
 | `ATTiny_Mini_Stepper_v2.1_schematics.pdf` | Schaltplan als PDF |
 | `ATTiny_Mini_Stepper_v2.1_TOP.png` / `_BOT.png` | 3D-Ansicht Ober- und Unterseite |
+| `ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf` | Belegung des ISP-Adapters (AVRISP mkII → X4), zum Drucken |
 | `Gerber/` | Fertigungsdaten (Gerber, Bohrdaten, Job-Datei, ZIP für den Fertiger) |
 | `ATTiny_Mini_Stepper_Ver100.kicad_pro` | Projektdatei aus dem Eagle-Import (Altlast) |
 

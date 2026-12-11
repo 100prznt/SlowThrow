@@ -9,9 +9,9 @@ Notizen für die künftige Firmware v1.0 mit ATtiny1614 (Fuses, Core-Einstellung
 ## Voraussetzungen
 
 - Arduino IDE
-- Board-Paket [ATTinyCore](https://github.com/SpenceKonde/ATTinyCore)
+- Board-Paket [ATTinyCore](https://github.com/SpenceKonde/ATTinyCore), Boardverwalter-URL `http://drazzy.com/package_drazzy.com_index.json` (laut [Installationsanleitung](https://github.com/SpenceKonde/ATTinyCore/blob/master/Installation.md); bei Zertifikats- oder Installationsfehlern siehe Arduino-Forum)
 - Bibliothek [NmraDcc](https://github.com/mrrwa/NmraDcc)
-- ISP-Programmer (z. B. Arduino as ISP, TinyUniProg)
+- ISP-Programmer (z. B. AVRISP mkII, Arduino as ISP, TinyUniProg), Anschluss siehe [Programmieren über X4](#programmieren-über-x4)
 
 ## Einstellungen in der Arduino IDE
 
@@ -25,13 +25,54 @@ Notizen für die künftige Firmware v1.0 mit ATtiny1614 (Fuses, Core-Einstellung
 | millis()/micros() | Enabled |
 | Save EEPROM | EEPROM retained |
 | B.O.D. Level | B.O.D. Enabled (2.7 V) |
-| Programmer | Arduino as ISP |
+| Programmer | AVRISP mkII bzw. Arduino as ISP |
 
 **Wichtig:** Einmal „Bootloader brennen“ ausführen, damit die Fuses (Takt, BOD, EEPROM erhalten) geschrieben werden – und zwar **vor** dem Hochladen des Sketches, denn „Bootloader brennen“ überschreibt den Sketch. NmraDcc funktioniert nur, wenn der Takt in der IDE zu den Fuses passt.
 
 Fuses: `lfuse = 0xE2`, `hfuse = 0xD5`
 
 Bei 8 MHz ist der DCC-Interrupt so lang wie ein DCC-Halbbit (statische Analyse, siehe [CTrack-Decoder, Laufzeit des DCC-Interrupts](../hardware/SlowThrowDecoder_CTrack/README.md#laufzeit-des-dcc-interrupts)). Gelegentlich verlorene DCC-Pakete sind daher möglich.
+
+## Programmieren über X4
+
+Gilt für den Prototyp [TurnoutDecoder Rev B v2.1](../hardware/archive/README.md#programmieranschluss-x4). Der ATtiny85 wird auf der Platine über das 2×4-Lötfeld X4 (Unterseite) per ISP programmiert. Belegung und Adapter auf den 6-poligen ISP-Stecker: [ISP-Adapter (PDF)](../hardware/archive/TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf).
+
+| ISP-Stecker | Signal | X4-Pad | ATtiny85-Pin |
+|---|---|---|---|
+| 1 | MISO | 6 | 6 (PB1) |
+| 2 | VCC | 2 | 8 |
+| 3 | SCK | 4 | 7 (PB2) |
+| 4 | MOSI | 8 | 5 (PB0) |
+| 5 | RESET | 1 | 1 (PB5) |
+| 6 | GND | 7 | 4 |
+
+X4-3 (PB3) und X4-5 (PB4) bleiben frei. Die Aderfarben am ISP-Kabel sind nicht einheitlich – Pin 1 nicht an der roten Ader festmachen, sondern nachmessen.
+
+### Vorbereitung
+
+- Gleis abklemmen. Über das Gleis käme das DCC-Signal über R9 auf SCK.
+- PROG-Jumper offen: er liegt auf PB0 = MOSI.
+- Motor abstecken.
+- Versorgung: AVRISP mkII, Atmel-ICE und JTAGICE mkII liefern keinen Strom. 5 V extern an X4-2 und X4-7 anlegen. Ein Arduino als ISP versorgt die Platine über seinen 5-V-Pin mit.
+
+### Ablauf
+
+1. Einstellungen wie in der Tabelle oben, Programmer passend wählen.
+2. **Werkzeuge → Bootloader brennen** – schreibt die Fuses.
+3. **Sketch → Hochladen mit Programmer**.
+
+Mit AVRISP mkII unter Windows braucht avrdude den Treiber libusb-win32, installiert mit [Zadig](https://zadig.akeo.ie/) (Options → List All Devices → AVRISP mkII → libusb-win32). Mit dem Treiber von Microchip Studio findet avrdude den Programmer nicht; im Geräte-Manager kann das Gerät nach dem Wechsel weiter unter „Microchip Tools“ stehen, maßgeblich ist der Treiberanbieter im Reiter „Treiber“. Alternativ Fuses und HEX-Datei (Sketch → Kompilierte Binärdatei exportieren) mit Microchip Studio schreiben; dabei die Fuse DWEN nicht setzen.
+
+### Fehlerbilder
+
+| Fehler | Ursache |
+|---|---|
+| `'class EEPROMClass' has no member named 'update'` | Falsches Board gewählt (EEPROM-Bibliothek eines anderen Kerns). Board ATtiny25/45/85 aus ATTinyCore wählen. |
+| avrdude findet den AVRISP mkII nicht | Treiber von Microchip Studio aktiv, siehe oben |
+| LED am AVRISP mkII blinkt orange, avrdude: `SCK fail, Target reverse inserted` | Programmer misst 0 V an RESET: Stecker verkehrt, Wackelkontakt am Adapter oder RESET nicht verbunden. Am Prototyp gibt es keinen externen Pull-up an RESET. Beim ersten Aufbau war es ein Kontaktproblem der gesteckten Verbindung; angelötet lief es. |
+| LED am AVRISP mkII rot | Keine Zielspannung, 5 V an X4 fehlen |
+| `device signature = 0x000000` | Verbindung, PROG-Jumper oder ISP-Takt zu hoch (neuer ATtiny läuft mit 1 MHz, ISP-Takt unter 250 kHz) |
+| B.O.D. steht auf „Disabled“ | Einstellung springt beim Boardwechsel zurück, vor „Bootloader brennen“ prüfen |
 
 ## Konfiguration
 
