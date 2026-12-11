@@ -5,19 +5,21 @@ Erzeugt aus einem KiCad-Projekt das Schaltplan-PDF, Bilder der Platine für die 
 ## Voraussetzungen
 
 - KiCad 10 mit `kicad-cli`
-- `pdftoppm` (poppler-utils)
-- Python mit Pillow
+- `pdftoppm` (poppler-utils) und Python mit Pillow (nur für `--images`)
 - `zip` (nur für `gerber.sh`)
 
 ## Aufruf
 
 ```bash
-tools/kicad_export/export.sh hardware/SlowThrowDecoder_PoC v1.0
+tools/kicad_export/export.sh hardware/SlowThrowDecoder_PoC v1.0 [--images]
 ```
 
 Schreibt in den Projektordner:
 
 - `<Projekt>_<Version>_schematics.pdf`
+
+Mit `--images` zusätzlich:
+
 - `<Projekt>_top.png` – Oberseite (F.Cu, F.SilkS, F.Mask, Edge.Cuts)
 - `<Projekt>_bottom.png` – Unterseite, gespiegelt (von unten gesehen)
 
@@ -42,6 +44,6 @@ Vorhandene Gerber-, Bohr- und ZIP-Dateien im Ordner werden vorher gelöscht. Bei
 
 | Datei | Inhalt |
 |---|---|
-| `export.sh` | Ablauf: PDF und beide Bilder |
+| `export.sh` | Ablauf: PDF, mit `--images` auch beide Bilder |
 | `gerber.sh` | DRC, Gerber, Bohrdaten und ZIP |
 | `render.sh` | Lagen einer Platine als PNG, auf den Platinenumriss zugeschnitten: `render.sh <board.kicad_pcb> <Lagen> <out.png> [dpi] [--mirror]` |
