@@ -23,7 +23,7 @@ Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecode
 
 | Version | Inhalt |
 |---|---|
-| v1.0 | Schaltplan und Platine; ERC, DRC und Abgleich Schaltplan–Platine ohne Fehler; Layout noch nicht geprüft |
+| v1.0 | Schaltplan und Platine; ERC, DRC und Abgleich Schaltplan–Platine ohne Fehler; Layout reviewt, Platine bestellt |
 
 ## Projekt
 

@@ -8,7 +8,7 @@ Langsam stellender Weichenantrieb mit Schrittmotor und DCC-Zubehördecoder für 
 
 SlowThrow ersetzt den Magnetantrieb einer C-Gleis-Weiche durch einen Mini-Linear-Schrittmotor, der die Weichenzungen langsam und vorbildgerecht umstellt. Jede Weiche bekommt einen eigenen kleinen Decoder, der direkt aus dem Gleis versorgt wird und auf normale DCC-Weichenbefehle reagiert.
 
-> **Status:** In Arbeit – für erste Tests kommt das Schaltungsdesign von Dominik & Hardi zum Einsatz (Rev B v2.1 mit Layout-Anpassung, siehe [Prototyp im Archiv](hardware/archive/)), dazu eigene 3D-gedruckte Motoraufnahmen. Parallel dazu läuft die Entwicklung einer [neuen Decoderplatine](hardware/SlowThrowDecoder_CTrack/).
+> **Status:** In Arbeit – für erste Tests kommt das Schaltungsdesign von Dominik & Hardi zum Einsatz (Rev B v2.1 mit Layout-Anpassung, siehe [Prototyp im Archiv](hardware/archive/)), dazu eigene 3D-gedruckte Motoraufnahmen. Parallel dazu läuft die Entwicklung einer [neuen Decoderplatine](hardware/SlowThrowDecoder_CTrack/) mit fest verbautem Treiber TMC2226; die zugehörige [Testplatine (PoC)](hardware/SlowThrowDecoder_PoC/) ist fertig geroutet und bestellt.
 
 ## Funktionen
 
@@ -18,7 +18,7 @@ SlowThrow ersetzt den Magnetantrieb einer C-Gleis-Weiche durch einen Mini-Linear
 - DCC-Adresse per Programmier-Jumper anlernen – keine CV-Programmierung nötig
 - Zusätzlicher Ausgang für Weichenlaterne oder Status-LED (eigene oder gemeinsame Adresse)
 - Letzte Stellung im EEPROM, unterbrochene Stellvorgänge werden nach dem Einschalten zu Ende gefahren
-- Steckbares Schrittmotor-Treibermodul (A4988, DRV8825, TMC2208 …)
+- Schrittmotor-Treiber: im Prototyp als Steckmodul (A4988, DRV8825, TMC2208 …), auf der neuen Platine fest verbauter TMC2226, per UART vom ATtiny konfiguriert
 
 ## Aufbau des Repositorys
 
@@ -28,7 +28,8 @@ SlowThrow ersetzt den Magnetantrieb einer C-Gleis-Weiche durch einen Mini-Linear
 | [`hardware/`](hardware/) | KiCad-Projekte der Decoder-Platinen und gemeinsame Bibliotheken |
 | [`hardware/archive/`](hardware/archive/) | Abgeschlossene Prototypen, u. a. der erste Prototyp TurnoutDecoder |
 | [`firmware/`](firmware/) | ATtiny-Firmware (Arduino / NmraDcc) |
-| [`docs/`](docs/) | Dokumentation, Inbetriebnahme, Bilder |
+| [`docs/`](docs/) | Dokumentation, Logos, Datenblätter, Auswertung der Stummiforum-Threads |
+| [`tools/`](tools/) | Skripte für KiCad: Export von Schaltplan-PDF und Platinenbildern (`kicad_export/`), Neuaufbau des PoC-Layouts mit Freerouting (`kicad_layout/`) |
 
 ## Funktionsprinzip
 
@@ -40,7 +41,7 @@ flowchart TD
         GR[Brücken-<br/>gleichrichter]
         REG[5-V-Regler<br/>NCP1117]
         MCU[ATtiny<br/>NmraDcc]
-        DRV[Treibermodul<br/>A4988 / TMC2208]
+        DRV[Schrittmotor-Treiber<br/>TMC2226 / Steckmodul]
         Q1[MOSFET<br/>2N7002K]
     end
 
@@ -54,7 +55,7 @@ flowchart TD
     GR -->|V+ Motor| DRV
     REG -->|5 V| MCU
     REG -->|5 V Logik| DRV
-    MCU -->|Step / Dir / Enable| DRV
+    MCU -->|Step / Dir / Enable<br/>UART| DRV
     MCU -->|LED| Q1
     Q1 --> LED
     DRV --> MOT
@@ -76,7 +77,8 @@ CAD-Daten: [`mechanics/cad/TemplateFreeSpace_CTrack_24611.step`](mechanics/cad/T
 | Stand | Beschreibung |
 |---|---|
 | [TurnoutDecoder (Rev B v2.1)](hardware/archive/) | Erster Prototyp: Hardis Eagle-Projekt in KiCad importiert, Schaltung unverändert, Layout an die Form der C-Gleis-Weiche angepasst |
-| [SlowThrowDecoder_CTrack](hardware/SlowThrowDecoder_CTrack/) | Weiterentwicklung als eigener SlowThrow-Decoder |
+| [SlowThrowDecoder_PoC (v1.0)](hardware/SlowThrowDecoder_PoC/) | Testplatine mit ATtiny und TMC2226, noch ohne Weichenform: DCC-Empfang, UART-Konfiguration, StealthChop und StallGuard testen. Layout fertig, Platine bestellt |
+| [SlowThrowDecoder_CTrack](hardware/SlowThrowDecoder_CTrack/) | Weiterentwicklung als eigener SlowThrow-Decoder in der Form der C-Gleis-Weiche, in Entwicklung |
 
 ## Danksagung
 
