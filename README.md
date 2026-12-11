@@ -80,6 +80,12 @@ CAD-Daten: [`mechanics/cad/TemplateFreeSpace_CTrack_24611.step`](mechanics/cad/T
 | [SlowThrowDecoder_PoC (v1.0)](hardware/SlowThrowDecoder_PoC/) | Testplatine mit ATtiny und TMC2226, noch ohne Weichenform: DCC-Empfang, UART-Konfiguration, StealthChop und StallGuard testen. Layout fertig, Platine bestellt |
 | [SlowThrowDecoder_CTrack](hardware/SlowThrowDecoder_CTrack/) | Weiterentwicklung als eigener SlowThrow-Decoder in der Form der C-Gleis-Weiche, in Entwicklung |
 
+Testplatine SlowThrowDecoder_PoC v1.0 (3D-Ansicht aus KiCad):
+
+| Oberseite | Unterseite |
+|---|---|
+| ![Testplatine PoC, Oberseite](hardware/SlowThrowDecoder_PoC/SlowThrowDecoder_PoC_rendering_top.png) | ![Testplatine PoC, Unterseite](hardware/SlowThrowDecoder_PoC/SlowThrowDecoder_PoC_rendering_bottom.png) |
+
 ## Danksagung
 
 Der Decoder basiert auf dem **ATTiny Mini Stepper** (Platine 552) von Dominik und Hardi Stengelin aus dem Projekt [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu). Vielen Dank für die Veröffentlichung von Schaltplan, Layout und Firmware.
