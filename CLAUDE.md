@@ -16,7 +16,7 @@
 - `hardware/archive/` – abgeschlossene Prototypen, nur Referenz. Die Namensschemata (z. B. `<Projekt>_Gerber/`) gelten nur außerhalb des Archivs.
 - `hardware/libs/` – gemeinsame Bibliotheken, eingebunden über `${KIPRJMOD}/../libs/…`.
 - Allgemeine Bauteile kommen aus [Rca.KiCadLibs](https://github.com/100prznt/Rca.KiCadLibs) über die Pfadvariable `${RCA_LIB}`. Keine absoluten Pfade in Bibliothekstabellen.
-- `tools/kicad_export/` – Skripte für Schaltplan-PDF und Platinenbilder (`export.sh <Projektordner> [Version] [--images]`, Bilder nur mit `--images`) sowie Produktionsdaten (`gerber.sh <Projektordner> [Version]`, nach `<Projekt>_Gerber/`). Schaltplan und Platine werden von Hand in KiCad bearbeitet.
+- `tools/kicad_export/` – Skripte für Schaltplan-PDF und Platinenbilder (`export.sh <Projektordner> [Version] [--images] [--renderings]`, Lagenbilder bzw. 3D-Renderings nur mit der jeweiligen Option) sowie Produktionsdaten (`gerber.sh <Projektordner> [Version]`, nach `<Projekt>_Gerber/`). Schaltplan und Platine werden von Hand in KiCad bearbeitet.
 - `tools/kicad_layout/` – Skripte zum Neuaufbau der PoC-Platine (Platzierung, GND-Vias, Routing mit Freerouting, Stitching). `layout.sh install` überschreibt die Platine im Projekt.
 - `firmware/development-notes.md` – Notizen für die spätere Firmware (Core-Einstellungen, Fuses, Timing). Software-relevante Erkenntnisse dort ergänzen.
 - `mechanics/cad/` – STEP- und PNG-Dateien; `docs/` – Logos und Hintergrund-Dokumente, Datenblätter in `docs/datasheets/`.
