@@ -11,7 +11,7 @@ Stückliste: [`bom.md`](bom.md)
 
 Schaltplan als PDF: [`SlowThrowDecoder_PoC_v1.0_schematics.pdf`](SlowThrowDecoder_PoC_v1.0_schematics.pdf)
 
-Produktionsdaten v1.0 (Gerber X2, Excellon-Bohrdaten, Gerber-Jobdatei): [`SlowThrowDecoder_PoC_Gerber/`](SlowThrowDecoder_PoC_Gerber/), gepackt als [`SlowThrowDecoder_PoC_v1.0.zip`](SlowThrowDecoder_PoC_Gerber/SlowThrowDecoder_PoC_v1.0.zip)
+Produktionsdaten v1.0 (Gerber X2, Excellon-Bohrdaten, Gerber-Jobdatei): [`SlowThrowDecoder_PoC_Gerber/`](SlowThrowDecoder_PoC_Gerber/), gepackt als [`SlowThrowDecoder_PoC_v1.0.zip`](SlowThrowDecoder_PoC_Gerber/SlowThrowDecoder_PoC_v1.0.zip), erzeugt mit [`tools/kicad_export/gerber.sh`](../../tools/kicad_export/)
 
 ## Ziele
 
