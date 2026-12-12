@@ -36,6 +36,15 @@ Erster eigener Prototyp des Weichendecoders. Er basiert direkt auf dem Eagle-Pro
 | Dicke | 0,84 mm (laut Board-Setup) |
 | Erstellt mit | KiCad 10.0.5 |
 
+### Gleisanschluss
+
+| Pad | Märklin | Kabelfarbe | Netz |
+|---|---|---|---|
+| B | Bahnstrom, Mittelleiter | rot | DCC-IN1 – über R9 (22 kΩ) als DCC-Signal zum ATtiny (PB2) |
+| 0 | Masse, Schienen | braun | DCC-IN2 |
+
+Beide Pads liegen am Brückengleichrichter, die Versorgung funktioniert in beiden Richtungen. Das DCC-Signal wird an B abgegriffen, deshalb rot an B anschließen.
+
 ### Programmieranschluss X4
 
 X4 (Footprint `TINA-ISP`, Unterseite) ist ein 2×4-Lötfeld im Raster 2,54 mm mit allen acht Pins des ATtiny85, angeordnet wie bei DIP-8 (gegenüberliegende Pads = gegenüberliegende Pins). Pad 1 ist eckig.
