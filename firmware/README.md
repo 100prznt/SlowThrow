@@ -101,12 +101,15 @@ Einstellungen beim Kompilieren im Sketch:
 1. Sicherstellen, dass keine DCC-Weichenbefehle gesendet werden
 2. PROG und P_GND verbinden
 3. Einschalten und die Brücke innerhalb von 3 Sekunden lösen → LED blinkt schnell
-4. Weichenbefehl für den Stepper senden (z. B. DCC-EX: `<a 5 1>`)
-   - Rot = normale Richtung, Grün = umgekehrt
+4. Weichenbefehl für den Stepper senden, z. B. DCC-EX `<a 27 0>`
+   - `0` (Rot) = normale Richtung, `1` (Grün) = umgekehrte Richtung
    - LED blinkt langsam
-5. Weichenbefehl für den LED-Ausgang senden
-   - Rot = normal, Grün = invertiert
+5. Weichenbefehl für den LED-Ausgang senden, z. B. DCC-EX `<a 28 0>`
+   - `0` (Rot) = normal: danach schaltet `1` die LED ein, `0` aus
+   - `1` (Grün) = invertiert: danach schaltet `1` die LED aus, `0` ein
    - Programmierung beendet
+
+Die Richtung des Befehls beim Anlernen wird im EEPROM gespeichert (`Step_Invers`, `LED_Invers`). Geht die LED mit `0` an und mit `1` aus, wurde sie mit `1` angelernt – mit `0` neu anlernen.
 
 Die PROG-Pins reagieren schon auf eine Berührung mit dem Finger. Nach dem Anlernen hilft ein Streifen Klebeband über den Pins gegen versehentliches Umprogrammieren.
 
