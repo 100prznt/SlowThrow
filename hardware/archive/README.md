@@ -93,9 +93,12 @@ Stand Dezember 2026, am DCC-EX-Testaufbau:
 | Vref A4988 | 0,22 V |
 | DCC-Adressen | 27 Motor, 28 LED (LED mit Richtung `0` angelernt, Motor _offen_) |
 | Motor | fährt hin und her, wird nur leicht warm |
+| Endlage | Motor brummt kurz, siehe unten |
 | LED | schaltet sauber ein und aus |
 | Hub und Endlagen an der Weiche | _offen_ |
 | R_sense des A4988-Moduls | _offen_ |
+
+Das kurze Brummen in der Endlage kommt von der Firmware: Ohne Endlagenerkennung fährt sie bei jedem Befehl fest `STEPS_TOTAL` = 1280 Vollschritte, nur mit Anfahr-, ohne Bremsrampe. Ist der mechanische Weg kürzer, läuft der Schlitten an den Anschlag und die restlichen Schritte werden übersprungen. So steht der Schlitten nach jeder Fahrt sicher in der Endlage; auf Dauer belastet das aber Mechanik und Gestänge. `STEPS_TOTAL` lässt sich verringern, bis das Brummen nur noch ganz kurz ist – den Wert erst am eingebauten Antrieb festlegen, da Zungen und Gestänge den Weg verkürzen können. Passender Wert: _offen_. Siehe auch [Stummiforum, Endlagen](../../docs/stummiforum-threads.md#2-endlagen-ungelöst).
 
 ### Dateien
 
