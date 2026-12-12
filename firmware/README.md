@@ -35,7 +35,7 @@ Bei 8 MHz ist der DCC-Interrupt so lang wie ein DCC-Halbbit (statische Analyse, 
 
 ## Programmieren über X4
 
-Gilt für den Prototyp [TurnoutDecoder Rev B v2.1](../hardware/archive/README.md#programmieranschluss-x4). Der ATtiny85 wird auf der Platine über das 2×4-Lötfeld X4 (Unterseite) per ISP programmiert. Belegung und Adapter auf den 6-poligen ISP-Stecker: [ISP-Adapter (PDF)](../hardware/archive/TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf).
+Gilt für den Prototyp [TurnoutDecoder Rev B v2.1](../hardware/archive/README.md#programmieranschluss-x4). Der ATtiny85 wird auf der Platine über das 2×4-Lötfeld X4 (Unterseite) per ISP programmiert. Belegung und Adapter vom 6-poligen ISP-Stecker über das 10-polige Flachbandkabel am Wannenstecker auf X4: [ISP-Adapter (PDF)](../hardware/archive/TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf). Die Belegung am Wannenstecker ist kein ISP-10-Standard – keinen Programmer mit 10-poligem ISP-Kabel (z. B. USBasp) direkt aufstecken.
 
 | ISP-Stecker | Signal | X4-Pad | ATtiny85-Pin |
 |---|---|---|---|

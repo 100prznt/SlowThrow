@@ -51,6 +51,8 @@ X4 (Footprint `TINA-ISP`, Unterseite) ist ein 2×4-Lötfeld im Raster 2,54 mm mi
 | 7 | 4 – GND | GND | GND |
 | 8 | 5 – PB0 | DIR / PROG | MOSI |
 
+Am aufgebauten Prototyp sitzt auf X4 ein Wannenstecker mit 10-poligem Flachbandkabel (US-Farbcode). Die IDC-Buchse wird verkehrt herum aufgesteckt: Kabel 1 (braun) liegt auf X4-7, Kabel 2 (rot) auf X4-8, Kabel 9/10 sind ohne Kontakt. Die Belegung entspricht nicht dem 10-poligen AVR-ISP-Standard. Farbzuordnung im PDF unten.
+
 RESET hat keinen externen Pull-up, nur den internen des ATtiny. Programmieren und Fehlerbilder: [Firmware-README](../../firmware/README.md#programmieren-über-x4); Adapter auf den 6-poligen ISP-Stecker: [`ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf`](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf).
 
 ### Dateien
@@ -61,7 +63,7 @@ RESET hat keinen externen Pull-up, nur den internen des ATtiny. Programmieren un
 | `ATTiny_Mini_Stepper_v2.1-eagle-import.kicad_sym` | Aus Eagle importierte Symbole |
 | `ATTiny_Mini_Stepper_v2.1_schematics.pdf` | Schaltplan als PDF |
 | `ATTiny_Mini_Stepper_v2.1_TOP.png` / `_BOT.png` | 3D-Ansicht Ober- und Unterseite |
-| `ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf` | Belegung des ISP-Adapters (AVRISP mkII → X4), zum Drucken |
+| `ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf` | Belegung des ISP-Adapters (AVRISP mkII → 10-pol. Kabel → Wannenstecker auf X4), zum Drucken |
 | `Gerber/` | Fertigungsdaten (Gerber, Bohrdaten, Job-Datei, ZIP für den Fertiger) |
 | `ATTiny_Mini_Stepper_Ver100.kicad_pro` | Projektdatei aus dem Eagle-Import (Altlast) |
 
