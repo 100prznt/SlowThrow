@@ -19,6 +19,10 @@ Erster eigener Prototyp des Weichendecoders. Er basiert direkt auf dem Eagle-Pro
 ![Oberseite](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_TOP.png)
 ![Unterseite](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_BOT.png)
 
+Erster Testaufbau (Dezember 2026): bestückt mit A4988-Modul, NCP1117, DF10S und 33 µF / 35 V, Gleisanschluss rot an B, braun an 0.
+
+![Erster Testaufbau](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_test_setup.jpg)
+
 ### Änderungen gegenüber dem Original
 
 - Platinenumriss an die Form einer C-Gleis-Weiche angepasst, mit Befestigungslöchern
@@ -72,6 +76,7 @@ RESET hat keinen externen Pull-up, nur den internen des ATtiny. Programmieren un
 | `ATTiny_Mini_Stepper_v2.1-eagle-import.kicad_sym` | Aus Eagle importierte Symbole |
 | `ATTiny_Mini_Stepper_v2.1_schematics.pdf` | Schaltplan als PDF |
 | `ATTiny_Mini_Stepper_v2.1_TOP.png` / `_BOT.png` | 3D-Ansicht Ober- und Unterseite |
+| `ATTiny_Mini_Stepper_v2.1_test_setup.jpg` | Foto des ersten Testaufbaus |
 | `ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf` | Belegung des ISP-Adapters (AVRISP mkII → 10-pol. Kabel → Wannenstecker auf X4), zum Drucken |
 | `Gerber/` | Fertigungsdaten (Gerber, Bohrdaten, Job-Datei, ZIP für den Fertiger) |
 | `ATTiny_Mini_Stepper_Ver100.kicad_pro` | Projektdatei aus dem Eagle-Import (Altlast) |
