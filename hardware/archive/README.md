@@ -19,7 +19,7 @@ Erster eigener Prototyp des Weichendecoders. Er basiert direkt auf dem Eagle-Pro
 ![Oberseite](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_TOP.png)
 ![Unterseite](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_BOT.png)
 
-Erster Testaufbau (Dezember 2026): bestückt mit A4988-Modul, NCP1117, DF10S und 33 µF / 35 V, Gleisanschluss rot an B, braun an 0.
+Erster Testaufbau (Dezember 2026): bestückt mit A4988-Modul, NCP1117, DF10S und 33 µF / 35 V, Gleisanschluss rot an B, braun an 0. Das A4988-Modul ist für die ersten Tests nur auf Buchsenleisten gesteckt, nicht eingelötet. In dieser Bauhöhe passt die Platine nicht in die Bettung einer C-Gleis-Weiche.
 
 ![Erster Testaufbau](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_test_setup.jpg)
 
