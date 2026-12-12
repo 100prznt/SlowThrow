@@ -95,7 +95,7 @@ Der Schaltplan enthält noch die Bauteilwerte aus Hardis Original. Für die Best
 | C1, C3, C4 | 100 nF | 0805 | Samsung CL21B104KBCNNNC (50 V, X7R) |
 | C2 | 47 µF / 25 V | 7343 | AVX TPS 33 µF / 35 V |
 | C5 | 10 µF / 16 V | 3528 (Bauform B) | AVX TAJ 10 µF / 16 V, Bauform A (3216) |
-| R1 | 1 kΩ | 0805 | |
+| R1 | 1 kΩ | 0805 | nicht bestücken, siehe [bekannter Fehler](#bekannter-fehler-led-ausgang-geht-nicht-aus) |
 | R9 | 22 kΩ | 0805 (Eagle-Footprint `M0805`, MELF-Pads) | Chip-Widerstand 0805 passt |
 
 ### Hinweise zur Bauteilwahl
@@ -104,6 +104,19 @@ Der Schaltplan enthält noch die Bauteilwerte aus Hardis Original. Für die Best
 - **C2:** Im Original 47 µF / 25 V. Hier 35 V für mehr Spannungsreserve beim Tantal; 33 µF senken außerdem den Einschaltstrom, wenn viele Decoder am Gleis hängen. Keine 6,3-V-Keramikkondensatoren verwenden – die waren im Forum bei einer Charge unbrauchbar.
 - **C5:** Die 1117-Regler brauchen am Ausgang einen Kondensator mit etwas ESR für stabilen Betrieb – Tantal verwenden, keinen Keramik-Kondensator.
 - **Q1:** SOT-23-Ersatz für den BS170 (TO-92). Pinbelegung SOT-23: 1 = Gate, 2 = Source, 3 = Drain.
+
+### Bekannter Fehler: LED-Ausgang geht nicht aus
+
+R1 (1 kΩ) liegt auf der Platine zwischen Gate (PB4, Netz N$3) und Drain von Q1 (N$5, LED−). Als Pull-down gehört er zwischen Gate und Source (GND).
+
+Folge: Bei gesperrtem FET fließt der LED-Strom über R1 in den auf low geschalteten Pin PB4. Die LED leuchtet dann nur etwas dunkler als im eingeschalteten Zustand, auch beim Blinken geht sie nicht aus. Am ersten Testaufbau so beobachtet.
+
+Abhilfe:
+
+1. R1 nicht bestücken bzw. auslöten. Das Gate hängt dann direkt an PB4, die LED schaltet sauber.
+2. Optional einen Widerstand von 10–100 kΩ zwischen Q1 Pin 1 (Gate) und Pin 2 (Source) nachrüsten, damit die LED während Reset und Programmierung aus bleibt.
+
+Die Platine [SlowThrowDecoder PoC](../SlowThrowDecoder_PoC/) ist davon nicht betroffen, dort liegt der Pull-down (100 kΩ) zwischen Gate und GND.
 
 ### Schrittmotor-Treibermodule
 
