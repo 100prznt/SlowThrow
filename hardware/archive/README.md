@@ -49,6 +49,19 @@ Erster Testaufbau (Dezember 2026): bestückt mit A4988-Modul, NCP1117, DF10S und
 
 Beide Pads liegen am Brückengleichrichter, die Versorgung funktioniert in beiden Richtungen. Das DCC-Signal wird an B abgegriffen, deshalb rot an B anschließen.
 
+### Motoranschluss
+
+Die Pads entsprechen den Ausgängen des Treibermoduls: 1A/1B = Spule 1, 2A/2B = Spule 2.
+
+| Motor | Pad |
+|---|---|
+| A+ | 1A |
+| A− | 1B |
+| B+ | 2A |
+| B− | 2B |
+
+Die beiden Anschlüsse einer Spule müssen auf dasselbe Pad-Paar. Vertauschte Spulen oder Polung ändern nur die Drehrichtung; die lässt sich auch beim Anlernen umkehren. Motor nur im stromlosen Zustand an- oder abstecken.
+
 ### Programmieranschluss X4
 
 X4 (Footprint `TINA-ISP`, Unterseite) ist ein 2×4-Lötfeld im Raster 2,54 mm mit allen acht Pins des ATtiny85, angeordnet wie bei DIP-8 (gegenüberliegende Pads = gegenüberliegende Pins). Pad 1 ist eckig.
@@ -67,6 +80,22 @@ X4 (Footprint `TINA-ISP`, Unterseite) ist ein 2×4-Lötfeld im Raster 2,54 mm mi
 Am aufgebauten Prototyp sitzt auf X4 ein Wannenstecker mit 10-poligem Flachbandkabel (US-Farbcode). Die IDC-Buchse wird verkehrt herum aufgesteckt: Kabel 1 (braun) liegt auf X4-7, Kabel 2 (rot) auf X4-8, Kabel 9/10 sind ohne Kontakt. Die Belegung entspricht nicht dem 10-poligen AVR-ISP-Standard. Farbzuordnung im PDF unten.
 
 RESET hat keinen externen Pull-up, nur den internen des ATtiny. Programmieren und Fehlerbilder: [Firmware-README](../../firmware/README.md#programmieren-über-x4); Adapter auf den 6-poligen ISP-Stecker: [`ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf`](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf).
+
+### Inbetriebnahme des ersten Testaufbaus
+
+Stand Dezember 2026, am DCC-EX-Testaufbau:
+
+| Schritt | Ergebnis |
+|---|---|
+| Fuses und Sketch mit AVRISP mkII über X4 | erfolgreich, siehe [Firmware-README](../../firmware/README.md#programmieren-über-x4) |
+| R1 | ausgelötet, siehe [bekannter Fehler](#bekannter-fehler-led-ausgang-geht-nicht-aus) |
+| Mikroschritt | MS1 und MS2 gebrückt, MS3 offen (1/8-Schritt, passend zu `MODE 8`) |
+| Vref A4988 | 0,22 V |
+| DCC-Adressen | 27 Motor, 28 LED (LED mit Richtung `0` angelernt, Motor _offen_) |
+| Motor | fährt hin und her, wird nur leicht warm |
+| LED | schaltet sauber ein und aus |
+| Hub und Endlagen an der Weiche | _offen_ |
+| R_sense des A4988-Moduls | _offen_ |
 
 ### Dateien
 
