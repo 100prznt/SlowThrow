@@ -90,6 +90,10 @@ Zum Programmieren des Prototyps gibt es den 3D-gedruckten Adapter [ProgRig](hard
 
 ![Programmieradapter ProgRig für den Prototyp](hardware/archive/TurnoutDecoder/ATTiny_Mini_Stepper_ProgRig.png)
 
+Fertiger Aufbau mit eingelegter Platine (noch ohne Schrittmotor-Modul). Ein schwenkbarer Niederhalter drückt die Platine auf die Pogo-Pins:
+
+![Programmieradapter ProgRig mit eingelegter Platine](hardware/archive/TurnoutDecoder/ATTiny_Mini_Stepper_ProgRig_photo.jpg)
+
 Für die neuen Platinen (PoC, C-Gleis-Decoder) muss ein eigener Adapter konstruiert werden, passend zu Umriss und Programmieranschluss der jeweiligen Platine: _offen_.
 
 Testplatine SlowThrowDecoder_PoC v1.0 (3D-Ansicht aus KiCad):

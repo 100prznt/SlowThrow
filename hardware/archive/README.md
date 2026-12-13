@@ -87,10 +87,17 @@ RESET hat keinen externen Pull-up, nur den internen des ATtiny. Programmieren un
 
 ![ProgRig](TurnoutDecoder/ATTiny_Mini_Stepper_ProgRig.png)
 
+Ein schwenkbarer Niederhalter, mit einer Schraube am Oberteil befestigt, drückt die Platine auf die Pogo-Pins, sodass sie beim Programmieren nicht mit den Fingern gehalten werden muss.
+
+Fertiger Aufbau mit eingelegter Platine (noch ohne Schrittmotor-Modul), angeschlossenem AVRISP mkII und 5-V-Einspeisung:
+
+![ProgRig mit eingelegter Platine](TurnoutDecoder/ATTiny_Mini_Stepper_ProgRig_photo.jpg)
+
 | Teil | Datei | Maße (L × B × H) |
 |---|---|---|
 | Oberteil mit Platinenaufnahme und Pogo-Pins | `ProgRig_Top.stl` | 75,0 × 33,1 × 10,8 mm |
 | Bodendeckel | `ProgRig_BottomCover.stl` | 75,0 × 33,1 × 7,0 mm |
+| Niederhalter | `Niederhalter_ProgRig.stl` | 44,0 × 12,0 × 10,0 mm |
 | Baugruppe | `ATTiny_Mini_Stepper_ProgRig.step` | – |
 
 Pogo-Pins: INGUN GKS-064 305 193 A 0400 L.
@@ -145,7 +152,8 @@ Das kurze Brummen in der Endlage kommt von der Firmware: Ohne Endlagenerkennung 
 | `ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf` | Belegung des ISP-Adapters (AVRISP mkII → 10-pol. Kabel → Wannenstecker auf X4), zum Drucken |
 | `ATTiny_Mini_Stepper_v2.1.step` | 3D-Modell der bestückten Platine |
 | `ATTiny_Mini_Stepper_ProgRig.step` / `.png` | Programmieradapter: Baugruppe und Rendering |
-| `ProgRig_Top.stl` / `ProgRig_BottomCover.stl` | Programmieradapter: Druckdateien Oberteil und Bodendeckel |
+| `ProgRig_Top.stl` / `ProgRig_BottomCover.stl` / `Niederhalter_ProgRig.stl` | Programmieradapter: Druckdateien Oberteil, Bodendeckel und Niederhalter |
+| `ATTiny_Mini_Stepper_ProgRig_photo.jpg` | Foto des fertigen Programmieradapters |
 | `Gerber/` | Fertigungsdaten (Gerber, Bohrdaten, Job-Datei, ZIP für den Fertiger) |
 | `ATTiny_Mini_Stepper_Ver100.kicad_pro` | Projektdatei aus dem Eagle-Import (Altlast) |
 
