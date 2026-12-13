@@ -544,7 +544,7 @@
       "netlist": "",
       "plot": "Gerber/",
       "specctra_dsn": "",
-      "step": "",
+      "step": "ATTiny_Mini_Stepper_v2.1.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""
