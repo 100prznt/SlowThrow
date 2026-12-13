@@ -83,7 +83,7 @@ RESET hat keinen externen Pull-up, nur den internen des ATtiny. Programmieren un
 
 ### Programmieradapter (ProgRig)
 
-3D-druckbarer Adapter zum Programmieren ohne Lötverbindung an X4: Die Platine wird in die Aussparung des Oberteils gelegt, Pogo-Pins im Oberteil kontaktieren die Pads von X4. Das Kabel zum Programmer wird seitlich durch den Bodendeckel geführt.
+3D-druckbarer Adapter zum Programmieren ohne Lötverbindung an X4: Die Platine wird in die Aussparung des Oberteils gelegt, Pogo-Pins im Oberteil kontaktieren die Pads von X4. Im Druckteil ist ein 6-poliger Wannenstecker (ISP-6) integriert, an den der AVRISP mkII direkt angeschlossen wird. Auf der gegenüberliegenden Seite kommen zwei Kabel heraus, über die 5 V von einem Netzteil eingespeist werden – der AVRISP mkII versorgt die Platine nicht.
 
 ![ProgRig](TurnoutDecoder/ATTiny_Mini_Stepper_ProgRig.png)
 
@@ -93,7 +93,20 @@ RESET hat keinen externen Pull-up, nur den internen des ATtiny. Programmieren un
 | Bodendeckel | `ProgRig_BottomCover.stl` | 75,0 × 33,1 × 7,0 mm |
 | Baugruppe | `ATTiny_Mini_Stepper_ProgRig.step` | – |
 
-Pogo-Pin-Typ, Druckeinstellungen und Verkabelung zum Programmer: _offen_.
+Pogo-Pins: INGUN GKS-064 305 193 A 0400 L.
+
+Verdrahtung im Adapter laut Schaltplan, Wannenstecker ISP-6 → Pogo-Pin auf X4:
+
+| ISP-6 | Signal | X4-Pad |
+|---|---|---|
+| 1 | MISO | 6 |
+| 2 | VCC | 2 |
+| 3 | SCK | 4 |
+| 4 | MOSI | 8 |
+| 5 | RESET | 1 |
+| 6 | GND | 7 |
+
+Die beiden Einspeisekabel liegen an VCC (X4-2) und GND (X4-7). Kabelfarben und Druckeinstellungen: _offen_.
 
 ### Inbetriebnahme des ersten Testaufbaus
 
