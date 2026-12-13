@@ -14,7 +14,7 @@ Abgeschlossene Prototypen und ältere Entwicklungsstände. Die Projekte hier wer
 
 ## TurnoutDecoder – erster Prototyp
 
-Erster eigener Prototyp des Weichendecoders. Er basiert direkt auf dem Eagle-Projekt **ATTiny Mini Stepper** (Platine 552, Ver. 1.0) von Dominik und Hardi aus der [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu/tree/master/Platinen/552_MiniStepper). Das Eagle-Projekt wurde in KiCad importiert; die Schaltung blieb unverändert, angepasst wurde im Wesentlichen das Layout.
+Erster eigener Prototyp des Weichendecoders. Er basiert direkt auf dem Eagle-Projekt **ATTiny Mini Stepper** (Platine 552, Ver. 1.0) von Dominik und Hardi aus der [MobaLedLib](https://github.com/Hardi-St/MobaLedLib_Docu/tree/master/Platinen/552_MiniStepper). Das Eagle-Projekt wurde in KiCad importiert; die Schaltung blieb unverändert, überarbeitet wurde das Routing.
 
 ![Oberseite](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_TOP.png)
 ![Unterseite](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_BOT.png)
@@ -25,8 +25,12 @@ Erster Testaufbau (Dezember 2026): bestückt mit A4988-Modul, NCP1117, DF10S und
 
 ### Änderungen gegenüber dem Original
 
-- Platinenumriss an die Form einer C-Gleis-Weiche angepasst, mit Befestigungslöchern
-- Bauteile neu platziert, Anschlüsse für Gleis (`TRACK 0/B`), Motor (`2B 2A 1A 1B`) und LED (`+ −`) als SMD-Lötpads am Rand
+- Routing aufgeräumt. Die Leiterbahnführung des Originals war ungewöhnlich, möglicherweise per Autorouter erstellt.
+
+### Merkmale der Platine
+
+- Platinenumriss in Form einer C-Gleis-Weiche, mit Befestigungslöchern
+- Anschlüsse für Gleis (`TRACK 0/B`), Motor (`2B 2A 1A 1B`) und LED (`+ −`) als SMD-Lötpads am Rand
 - Mikroschritt-Einstellung MS1–MS3 als Lötbrücken auf der Unterseite
 - Jumper zum Anlernen der DCC-Adresse (`Teach Adr.`) auf der Unterseite
 - Beschriftungsfeld für die DCC-Adresse auf der Unterseite

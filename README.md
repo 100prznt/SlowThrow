@@ -76,7 +76,7 @@ CAD-Daten: [`mechanics/cad/TemplateFreeSpace_CTrack_24611.step`](mechanics/cad/T
 
 | Stand | Beschreibung |
 |---|---|
-| [TurnoutDecoder (Rev B v2.1)](hardware/archive/) | Erster Prototyp: Hardis Eagle-Projekt in KiCad importiert, Schaltung unverändert, Layout an die Form der C-Gleis-Weiche angepasst |
+| [TurnoutDecoder (Rev B v2.1)](hardware/archive/) | Erster Prototyp: Hardis Eagle-Projekt in KiCad importiert, Schaltung unverändert, Routing aufgeräumt |
 | [SlowThrowDecoder_PoC (v1.0)](hardware/SlowThrowDecoder_PoC/) | Testplatine mit ATtiny und TMC2226, noch ohne Weichenform: DCC-Empfang, UART-Konfiguration, StealthChop und StallGuard testen. Layout fertig, Platine bestellt |
 | [SlowThrowDecoder_CTrack](hardware/SlowThrowDecoder_CTrack/) | Weiterentwicklung als eigener SlowThrow-Decoder in der Form der C-Gleis-Weiche, in Entwicklung |
 
