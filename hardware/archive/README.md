@@ -106,7 +106,13 @@ Verdrahtung im Adapter laut Schaltplan, Wannenstecker ISP-6 → Pogo-Pin auf X4:
 | 5 | RESET | 1 |
 | 6 | GND | 7 |
 
-Die beiden Einspeisekabel liegen an VCC (X4-2) und GND (X4-7). Kabelfarben und Druckeinstellungen: _offen_.
+Die beiden Einspeisekabel liegen an VCC (X4-2) und GND (X4-7). Im Muster sind alle Leitungen in einer Farbe verdrahtet; Polarität der Einspeisung daher vor dem Anschließen prüfen.
+
+Druck und Montage:
+
+- Druck in PETG, Standardprofil mit 0,16 mm Schichthöhe. Eine feinere Schicht verbessert die Passgenauigkeit der Platinenaufnahme und der Pogo-Pin-Bohrungen.
+- PETG statt PLA, damit das Gehäuse beim Anlöten der Pogo-Pins nicht so schnell weich wird.
+- Pogo-Pins nach dem Löten zusätzlich mit Sekundenkleber gesichert.
 
 ### Inbetriebnahme des ersten Testaufbaus
 
