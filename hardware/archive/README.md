@@ -81,6 +81,20 @@ Am aufgebauten Prototyp sitzt auf X4 ein Wannenstecker mit 10-poligem Flachbandk
 
 RESET hat keinen externen Pull-up, nur den internen des ATtiny. Programmieren und Fehlerbilder: [Firmware-README](../../firmware/README.md#programmieren-über-x4); Adapter auf den 6-poligen ISP-Stecker: [`ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf`](TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf).
 
+### Programmieradapter (ProgRig)
+
+3D-druckbarer Adapter zum Programmieren ohne Lötverbindung an X4: Die Platine wird in die Aussparung des Oberteils gelegt, Pogo-Pins im Oberteil kontaktieren die Pads von X4. Das Kabel zum Programmer wird seitlich durch den Bodendeckel geführt.
+
+![ProgRig](TurnoutDecoder/ATTiny_Mini_Stepper_ProgRig.png)
+
+| Teil | Datei | Maße (L × B × H) |
+|---|---|---|
+| Oberteil mit Platinenaufnahme und Pogo-Pins | `ProgRig_Top.stl` | 75,0 × 33,1 × 10,8 mm |
+| Bodendeckel | `ProgRig_BottomCover.stl` | 75,0 × 33,1 × 7,0 mm |
+| Baugruppe | `ATTiny_Mini_Stepper_ProgRig.step` | – |
+
+Pogo-Pin-Typ, Druckeinstellungen und Verkabelung zum Programmer: _offen_.
+
 ### Inbetriebnahme des ersten Testaufbaus
 
 Stand Dezember 2026, am DCC-EX-Testaufbau:
@@ -110,6 +124,9 @@ Das kurze Brummen in der Endlage kommt von der Firmware: Ohne Endlagenerkennung 
 | `ATTiny_Mini_Stepper_v2.1_TOP.png` / `_BOT.png` | 3D-Ansicht Ober- und Unterseite |
 | `ATTiny_Mini_Stepper_v2.1_test_setup.jpg` | Foto des ersten Testaufbaus |
 | `ATTiny_Mini_Stepper_v2.1_isp_adapter.pdf` | Belegung des ISP-Adapters (AVRISP mkII → 10-pol. Kabel → Wannenstecker auf X4), zum Drucken |
+| `ATTiny_Mini_Stepper_v2.1.step` | 3D-Modell der bestückten Platine |
+| `ATTiny_Mini_Stepper_ProgRig.step` / `.png` | Programmieradapter: Baugruppe und Rendering |
+| `ProgRig_Top.stl` / `ProgRig_BottomCover.stl` | Programmieradapter: Druckdateien Oberteil und Bodendeckel |
 | `Gerber/` | Fertigungsdaten (Gerber, Bohrdaten, Job-Datei, ZIP für den Fertiger) |
 | `ATTiny_Mini_Stepper_Ver100.kicad_pro` | Projektdatei aus dem Eagle-Import (Altlast) |
 
