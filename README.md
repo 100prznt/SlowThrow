@@ -80,6 +80,8 @@ CAD-Daten: [`mechanics/cad/TemplateFreeSpace_CTrack_24611.step`](mechanics/cad/T
 | [SlowThrowDecoder_PoC (v1.0)](hardware/SlowThrowDecoder_PoC/) | Testplatine mit ATtiny und TMC2226, noch ohne Weichenform: DCC-Empfang, UART-Konfiguration, StealthChop und StallGuard testen. Layout fertig, Platine bestellt |
 | [SlowThrowDecoder_CTrack](hardware/SlowThrowDecoder_CTrack/) | Weiterentwicklung als eigener SlowThrow-Decoder in der Form der C-Gleis-Weiche, in Entwicklung |
 
+Warum der Umweg über den Prototyp: Der Einstieg erfolgt bewusst mit erprobter Hardware – Hardis Schaltung, die im Stummiforum bereits nachgebaut wurde. Damit fällt die eigene Platine als Fehlerquelle weitgehend weg, und es lässt sich gefahrlos mit der Firmware experimentieren: DCC-Empfang, Anlernen, Ansteuerung des Motors. Die Erkenntnisse fließen in die eigenen Platinen ein.
+
 Erster Testaufbau des Prototyps [TurnoutDecoder Rev B v2.1](hardware/archive/). Das A4988-Modul ist für die ersten Tests nur auf Buchsenleisten gesteckt, nicht eingelötet. In dieser Bauhöhe passt die Platine nicht in die Bettung einer C-Gleis-Weiche.
 
 ![Erster Testaufbau des Prototyps TurnoutDecoder Rev B v2.1](hardware/archive/TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_test_setup.jpg)
