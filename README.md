@@ -84,6 +84,12 @@ Erster Testaufbau des Prototyps [TurnoutDecoder Rev B v2.1](hardware/archive/). 
 
 ![Erster Testaufbau des Prototyps TurnoutDecoder Rev B v2.1](hardware/archive/TurnoutDecoder/ATTiny_Mini_Stepper_v2.1_test_setup.jpg)
 
+Zum Programmieren des Prototyps gibt es den 3D-gedruckten Adapter [ProgRig](hardware/archive/#programmieradapter-progrig): Die Platine wird eingelegt, Pogo-Pins kontaktieren den Programmieranschluss X4, der AVRISP mkII wird direkt am integrierten Wannenstecker angeschlossen, 5 V kommen von einem Netzteil.
+
+![Programmieradapter ProgRig für den Prototyp](hardware/archive/TurnoutDecoder/ATTiny_Mini_Stepper_ProgRig.png)
+
+Für die neuen Platinen (PoC, C-Gleis-Decoder) muss ein eigener Adapter konstruiert werden, passend zu Umriss und Programmieranschluss der jeweiligen Platine: _offen_.
+
 Testplatine SlowThrowDecoder_PoC v1.0 (3D-Ansicht aus KiCad):
 
 | Oberseite | Unterseite |
