@@ -117,7 +117,7 @@ Verdrahtung im Adapter laut Schaltplan, Wannenstecker ISP-6 → Pogo-Pin auf X4:
 | 5 | RESET | 1 |
 | 6 | GND | 7 |
 
-Die beiden Einspeisekabel liegen an VCC (X4-2) und GND (X4-7). Im Muster sind alle Leitungen in einer Farbe verdrahtet; Polarität der Einspeisung daher vor dem Anschließen prüfen.
+Die beiden Einspeisekabel liegen an VCC (X4-2) und GND (X4-7). Zum Drucken mit Pins am ATtiny85 und Tabelle für die Durchgangsprüfung: [`ATTiny_Mini_Stepper_ProgRig_pinout.pdf`](TurnoutDecoder/ATTiny_Mini_Stepper_ProgRig_pinout.pdf). Im Muster sind alle Leitungen in einer Farbe verdrahtet; Polarität der Einspeisung daher vor dem Anschließen prüfen.
 
 Druck und Montage:
 
@@ -158,6 +158,7 @@ Das kurze Brummen in der Endlage kommt von der Firmware: Ohne Endlagenerkennung 
 | `ATTiny_Mini_Stepper_ProgRig.step` / `.png` | Programmieradapter: Baugruppe und Rendering |
 | `ProgRig_Top.stl` / `ProgRig_BottomCover.stl` / `Niederhalter_ProgRig.stl` | Programmieradapter: Druckdateien Oberteil, Bodendeckel und Niederhalter |
 | `ATTiny_Mini_Stepper_ProgRig_photo.jpg` | Foto des fertigen Programmieradapters |
+| `ATTiny_Mini_Stepper_ProgRig_pinout.pdf` | Programmieradapter: Pinbelegung ISP-6 → X4 → ATtiny85 mit Prüftabelle, zum Drucken |
 | `Gerber/` | Fertigungsdaten (Gerber, Bohrdaten, Job-Datei, ZIP für den Fertiger) |
 | `ATTiny_Mini_Stepper_Ver100.kicad_pro` | Projektdatei aus dem Eagle-Import (Altlast) |
 
