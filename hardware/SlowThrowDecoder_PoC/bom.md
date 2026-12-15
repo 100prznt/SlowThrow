@@ -21,10 +21,10 @@ Bauteile für die Testplatine. Schaltplan, Ziele und Hinweise: [`README.md`](REA
 | Anz. | Bauteil | Typ | Hinweis |
 |---|---|---|---|
 | 1 | Brückengleichrichter | Vishay DF10S | wie Prototyp |
-| 1 | Spannungsregler 5 V | onsemi NCP1117ST50T3G | max. 20 V Eingang |
-| 1 | MOSFET LED-Ausgang | onsemi 2N7002K | |
+| 1 | Spannungsregler 5 V | onsemi NCP1117ST50T3G | U1, SOT-223, max. 20 V Eingang |
+| 1 | MOSFET LED-Ausgang | onsemi 2N7002KT1G | Q1, SOT-23 |
 | 1 | Mini-Linear-Stepper | 15 mm, M3-Spindel | Nennstrom und Schritte/Umdrehung _offen_ |
-| 1 | Taster | beliebig | PROG |
+| 1 | Taster | Omron B3F-1000 | SW1, PROG; 6 × 6 mm THT, Raster 6,5 × 4,5 mm |
 | 1 | LED mit Vorwiderstand | beliebig | Weichenlaterne / Status |
 | 1 | LED 0805 | Farbe _offen_ | D3, Onboard-LED am LED-Ausgang, per Jumper zuschaltbar |
 | 2 | LED 0805 | Farbe _offen_ | D4/D5, Kontroll-LEDs an VS und +5V, siehe [README](README.md#kontroll-leds-der-versorgung) |
@@ -35,13 +35,13 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 
 | Anz. | Wert | Spannung | Einsatz |
 |---|---|---|---|
-| 1 | 22 nF, X7R | 50 V | TMC2226 Ladungspumpe CPO–CPI |
+| 1 | 22 nF, X7R, 0805 | 50 V | C5, TMC2226 Ladungspumpe CPO–CPI – Samsung CL21B223KBANNNC |
 | 1 | 100 nF, X7R | 50 V | TMC2226 VCP nach VS |
 | 1 | 100 nF, X7R | 50 V | C11, Spannungsmessung VS (Teilerpunkt) |
-| 1 | 2,2–4,7 µF, X7R | ≥ 6,3 V | TMC2226 5VOUT |
+| 1 | 2,2 µF, X7R, 0805 | 25 V | C7, TMC2226 5VOUT – Samsung CL21B225KAFNNNE (25 V wegen Kapazitätsverlust unter Gleichspannung) |
 | 2 | 100 nF, X7R | 50 V | TMC2226 VS (Pin 3 und 26) |
-| 1 | ≥ 47 µF Elko oder Tantal | ≥ 35 V | VS bzw. hinter dem Gleichrichter |
-| 1 | 10 µF Tantal | ≥ 10 V | NCP1117 Ausgang (braucht etwas ESR, kein Keramik) |
+| 1 | 47 µF Elko, radial Ø 6,3 mm, Raster 2,5 mm | 35 V | C1, VS bzw. hinter dem Gleichrichter – Würth 860160573007 |
+| 1 | 10 µF Tantal, Bauform B (3528) | 16 V | C3, NCP1117 Ausgang (braucht etwas ESR, kein Keramik) – KYOCERA AVX TAJB106K016RNJ |
 | 3 | 100 nF, X7R | ≥ 16 V | ATtiny1614 VCC, NCP1117 Eingang, TMC2226 VCC_IO |
 | 1 | 22 kΩ | – | DCC-Eingang zum ATtiny, Variante A |
 | 1 | 47 kΩ | – | DCC-Eingang zum ATtiny, Variante B |
