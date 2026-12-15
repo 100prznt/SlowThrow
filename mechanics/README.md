@@ -34,6 +34,17 @@ Erfahrungen anderer Nachbauer, Details in der [Auswertung der Stummiforum-Thread
 
 CAD-Daten: [`cad/MicroStepper.step`](cad/MicroStepper.step)
 
+| Maß | Wert |
+|---|---|
+| Gesamtlänge (Motor bis Rahmenende) | 29,5 mm |
+| Durchmesser Motor | 4,5 mm |
+| Durchmesser Getriebe-/Lagerteil | 4,25 mm |
+| Breite Rahmen (Befestigungslöcher) | 6 mm |
+| Abstand Befestigungslöcher (Längsrichtung) | 17,5 mm |
+| Anschluss | Flexleiter (Kontaktzahl _offen_) |
+
+Maße laut Händlerfoto, nicht selbst nachgemessen. Nennstrom und Schritte pro Umdrehung: _offen_.
+
 ## Wichtige Maße
 
 | Parameter | Wert |

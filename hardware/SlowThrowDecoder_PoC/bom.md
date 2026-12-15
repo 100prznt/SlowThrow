@@ -13,8 +13,8 @@ Bauteile für die Testplatine. Schaltplan, Ziele und Hinweise: [`README.md`](REA
 |---|---|---|---|---|
 | 2 | Mikrocontroller | Microchip ATTINY1614-SSNR | SOIC-14 schmal | einer als Reserve |
 | 2 | Schrittmotor-Treiber | ADI Trinamic TMC2226-SA | HTSSOP-28 | einer als Reserve |
-| je 4 | Sense-Widerstand | 1,0 Ω / 2,2 Ω / 3,3 Ω, 1 %, Dickschicht, ≥ 0,25 W | 1206 | je Spule 1,0 Ω fest, 2,2 Ω und 3,3 Ω per Jumper parallel; zwei pro Aufbau, siehe [README](README.md#sense-widerstände) |
-| 2 | TVS-Diode | SMBJ18A (unidirektional) | SMB | Werte im Datenblatt prüfen, siehe [Hinweis](README.md#tvs-diode) |
+| je 4 | Sense-Widerstand | 1,0 Ω / 2,2 Ω / 3,3 Ω, 1 %, Dickschicht, ≥ 0,25 W: Yageo RC1206FR-071RL / -072R2L / -073R3L | 1206 | je Spule 1,0 Ω fest, 2,2 Ω und 3,3 Ω per Jumper parallel; zwei pro Aufbau, siehe [README](README.md#sense-widerstände) |
+| 2 | TVS-Diode | Littelfuse SMBJ18A (unidirektional) | SMB | Werte im Datenblatt prüfen, siehe [Hinweis](README.md#tvs-diode) |
 
 ## Aus dem Prototyp oder vorhanden
 
@@ -23,15 +23,15 @@ Bauteile für die Testplatine. Schaltplan, Ziele und Hinweise: [`README.md`](REA
 | 1 | Brückengleichrichter | Vishay DF10S | wie Prototyp |
 | 1 | Spannungsregler 5 V | onsemi NCP1117ST50T3G | U1, SOT-223, max. 20 V Eingang |
 | 1 | MOSFET LED-Ausgang | onsemi 2N7002KT1G | Q1, SOT-23 |
-| 1 | Mini-Linear-Stepper | 15 mm, M3-Spindel | Nennstrom und Schritte/Umdrehung _offen_ |
+| 1 | Mini-Linear-Stepper | 15 mm, M3-Spindel | Motor Ø 4,5 mm, Gesamtlänge 29,5 mm, Rahmen 6 mm breit, Befestigungsabstand 17,5 mm, Anschluss über Flexleiter; Nennstrom und Schritte/Umdrehung _offen_ |
 | 1 | Taster | Omron B3F-1000 | SW1, PROG; 6 × 6 mm THT, Raster 6,5 × 4,5 mm |
 | 1 | LED mit Vorwiderstand | beliebig | Weichenlaterne / Status |
-| 1 | LED 0805 | Farbe _offen_ | D3, Onboard-LED am LED-Ausgang, per Jumper zuschaltbar |
-| 2 | LED 0805 | Farbe _offen_ | D4/D5, Kontroll-LEDs an VS und +5V, siehe [README](README.md#kontroll-leds-der-versorgung) |
+| 1 | LED 0805 | Kingbright APT2012SGC (grün) | D3, Onboard-LED am LED-Ausgang, per Jumper zuschaltbar |
+| 2 | LED 0805 | Kingbright APT2012SGC (grün) | D4/D5, Kontroll-LEDs an VS und +5V, siehe [README](README.md#kontroll-leds-der-versorgung) |
 
 ## Kondensatoren und Widerstände
 
-Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alles an VS bzw. hinter dem Gleichrichter mindestens 35 V, besser 50 V.
+Standardwerte, vorrätig: Widerstände 0805, 100 nF / 50 V 0805 und Stiftleisten müssen nicht bestellt werden. Spannungsfestigkeit beachten: alles an VS bzw. hinter dem Gleichrichter mindestens 35 V, besser 50 V.
 
 | Anz. | Wert | Spannung | Einsatz |
 |---|---|---|---|
@@ -53,6 +53,9 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 | 1 | Stiftleiste 1 × 2 + Jumper | Raster 2,54 mm | J14 MEAS_VS: Spannungsteiler an PA1, siehe [README](README.md#spannungsmessung-vs-an-pa1) |
 | 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | J15 STEP/INDEX: PB0 an STEP (2–3) oder INDEX (1–2), siehe [README](README.md#step-oder-index-an-pb0) |
 | 1 | Stiftleiste 1 × 3 | Raster 2,54 mm | J16 UART: Mithören der TMC-UART und Debug-Ausgabe, siehe [README](README.md#uart-mithören-j16) |
+| 1 | Stiftleiste 1 × 3 | Raster 2,54 mm | J3 UPDI, Programmieranschluss |
+| 1 | Stiftleiste 1 × 4 | Raster 2,54 mm | J4 EXT |
+| 1 | Stiftleiste 1 × 4 | Raster 2,54 mm | J6 MOTOR |
 | 4 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | J8–J11, Konfiguration TMC2226: MS1, MS2, SPREAD, STDBY (GND/+5 V), siehe [README](README.md#konfigurations-jumper-des-tmc2226) |
 | 1 | 1 kΩ | – | UART: TXD des ATtiny zu PDN_UART |
 | 1 | 10 kΩ | – | Pull-up ENN (Endstufe aus bis zur Konfiguration) |
