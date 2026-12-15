@@ -45,7 +45,7 @@ Standardwerte, die vermutlich vorhanden sind. Spannungsfestigkeit beachten: alle
 | 3 | 100 nF, X7R | ≥ 16 V | ATtiny1614 VCC, NCP1117 Eingang, TMC2226 VCC_IO |
 | 1 | 22 kΩ | – | DCC-Eingang zum ATtiny, Variante A |
 | 1 | 47 kΩ | – | DCC-Eingang zum ATtiny, Variante B |
-| 1 | Schraubklemme 2-polig | Raster 5,08 mm | Gleisanschluss J1 (Footprint Phoenix MKDS 1,5/2-5,08) |
+| 1 | Schraubklemme 2-polig | Raster 5,08 mm | Gleisanschluss J1 – Phoenix Contact MKDS 1,5/ 2-5,08, Art.-Nr. 1715721 |
 | 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | JP1, Auswahl des DCC-Eingangswiderstands |
 | 2 | Stiftleiste 2 × 2 + 2 Jumper | Raster 2,54 mm | Auswahl der Sense-Widerstände (JP2, JP3) |
 | 1 | Stiftleiste 1 × 3 + Jumper | Raster 2,54 mm | J12, VREF: R14 zuschalten oder externen Widerstand stecken |
